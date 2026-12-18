@@ -6,12 +6,14 @@ const CASCARA = ["/", "/manifest.webmanifest", "/iconos/icono-192.png", "/iconos
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CASCARA)).then(() => self.skipWaiting())); });
 
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(L => Promise.all(L.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(L => Promise.all(L.filter(k => /^sp-puerta-/.test(k) && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 self.addEventListener("fetch", e => {
   const u = new URL(e.request.url);
   if (e.request.method !== "GET" || u.origin !== location.origin) return;
+  // Punto 229: la puerta de SP CORE (/core/) tiene su propio service worker; esta no la toca
+  if (u.pathname.indexOf("/core/") === 0 || u.pathname === "/core") return;
   // Una página abierta con ?gm= no se guarda: la cáscara siempre es «/»
   const clave = e.request.mode === "navigate" ? "/" : u.pathname;
   if (!CASCARA.includes(clave)) return;

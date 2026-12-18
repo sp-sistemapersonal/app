@@ -1,0 +1,17 @@
+{
+  "id": "/core/",
+  "name": "SP CORE",
+  "short_name": "SP CORE",
+  "description": "Tu App personal de SP.",
+  "lang": "es",
+  "start_url": "/core/",
+  "scope": "/core/",
+  "display": "standalone",
+  "background_color": "#05070C",
+  "theme_color": "#05070C",
+  "icons": [
+    { "src": "/core/iconos/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/core/iconos/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/core/iconos/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
