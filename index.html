@@ -128,6 +128,11 @@
 .para li b { color: #fff; }
 .perm-v { margin-top: 10px; font-size: 13px; line-height: 19px; color: #5ee596; }
 .perm-enl { text-decoration: none; padding: 10px 12px; border: 1px dashed rgba(245,195,68,.5); border-radius: 12px; line-height: 19px; }
+/* Punto 227 (diseño 364): permitir los avisos de SHAP en este celular */
+.av-lista { margin: 0; padding: 12px 0 0 18px; }
+.av-lista li { padding: 2px 0; font-size: 13px; line-height: 19px; color: #cbd5e1; }
+.av-nota { text-align: center; font-size: 12px; color: #94a3b8; }
+.av-tit { display: block; font-size: 17px; color: #fff; font-weight: 700; padding-bottom: 4px; }
 </style>
 </head>
 <body>
@@ -213,6 +218,50 @@
       <p class="sub" style="text-align:center"><span class="appNom">Esta app</span> no deja abrir la App. Te llevamos a Chrome.</p>
       <a class="crear" id="irChrome" href="#">Abrir en Chrome</a>
     </div>
+    <!-- Punto 227 (diseño 364): permitir los avisos de SHAP. Se llega desde «Permitir avisos» de SHAP (#avisos=<ficha>) -->
+    <div class="vista oculto" id="vAvPedir">
+      <div class="perm">
+        <small class="perm-k">Avisos de SHAP · una sola vez en este celular</small>
+        <b class="perm-t">Permite que SP te avise</b>
+        <p class="perm-s">Tu celular te va a preguntar:</p>
+        <div class="paso"><span class="n">1</span><div><b>«¿Permitir notificaciones de SP?»</b><p>Toca:</p><span class="gbt">Permitir</span></div></div>
+        <ul class="av-lista">
+          <li>El aviso nunca dice el nombre del hábito.</li>
+          <li>No llega si ya marcaste el hábito ni en tu silencio de noche.</li>
+          <li>Lo apagas cuando quieras en SHAP → Ajustes.</li>
+        </ul>
+      </div>
+      <div class="aviso mal oculto" id="avErr" role="alert"></div>
+      <button class="crear" type="button" id="avPermitir">Permitir avisos</button>
+      <button class="borde blanco" type="button" id="avAhoraNo">Ahora no</button>
+    </div>
+    <div class="vista oculto" id="vAvListo">
+      <div class="aviso si"><span class="ic " style="width:16px;height:16px"><svg viewBox="0 0 960 960" fill="currentColor" aria-hidden="true"><path d="M389 693 195 500 246 448 389 591 714 267 765 318Z"/></svg></span> <b>Listo.</b> Este celular recibirá tus avisos de SHAP.</div>
+      <p class="av-nota">Para que lleguen en otro celular, enciéndelos también ahí.</p>
+      <button class="crear" type="button" id="avVolver1">Volver a SHAP</button>
+    </div>
+    <div class="vista oculto" id="vAvBloq">
+      <div class="aviso no">Bloqueaste los avisos de SP en este celular.</div>
+      <div class="perm">
+        <b class="av-tit">Cómo volver a permitirlos</b>
+        <div class="paso"><span class="n">1</span><div><b>Abre los ajustes de tu celular</b><p>Aplicaciones → SP (o Chrome) → Notificaciones.</p></div></div>
+        <div class="paso"><span class="n">2</span><div><b>Enciende «Permitir notificaciones»</b><p>Luego vuelve aquí y toca «Probar otra vez».</p></div></div>
+      </div>
+      <div class="aviso mal oculto" id="avErr2" role="alert"></div>
+      <button class="crear" type="button" id="avOtraVez">Probar otra vez</button>
+      <button class="borde blanco" type="button" id="avVolver2">Volver a SHAP</button>
+    </div>
+    <div class="vista oculto" id="vAvIos">
+      <div class="perm">
+        <small class="perm-k">En iPhone</small>
+        <b class="perm-t">Primero instala SP en tu pantalla de inicio</b>
+        <p class="perm-s">Apple solo deja avisar a las apps instaladas (iPhone con iOS 16.4 o más).</p>
+        <div class="paso"><span class="n">1</span><div><b>Toca «Compartir»</b><p>El cuadrado con la flecha, abajo en Safari.</p></div></div>
+        <div class="paso"><span class="n">2</span><div><b>Elige «Agregar a inicio»</b><p>Y toca «Agregar».</p></div></div>
+        <div class="paso"><span class="n">3</span><div><b>Abre SP desde su ícono</b><p>Ve a SHAP → Ajustes → Mis avisos y toca «Permitir avisos».</p></div></div>
+      </div>
+      <button class="borde blanco" type="button" id="avVolver3">Volver a SHAP</button>
+    </div>
     <div class="vista oculto" id="vIos">
       <h1 class="grande oro">Ábrelo en Safari</h1>
       <p class="sub"><span class="appNom">Esta app</span> no deja abrir la App. Toca los tres puntos ⋯ y luego «Abrir en Safari» o «Abrir en el navegador».</p>
@@ -226,7 +275,7 @@
   var WEB = "https://script.google.com/macros/s/AKfycbyDY7e6pd_-rVcpRUT7Uzsd-2z3gxoo5sZZxbMxWU5VzJvTRqtM34zCwa3QulXBTQ_jfA/exec", PAGINA = "https://sistemapersonal.com/";
   var $ = function (id) { return document.getElementById(id); };
   var APP = "", CONTACTO = "hola@sistemapersonal.com", gmail = "";
-  var VISTAS = ["vEntrada", "vSi", "vNo", "vConsultar", "vAndroid", "vIos"];
+  var VISTAS = ["vEntrada", "vSi", "vNo", "vConsultar", "vAndroid", "vIos", "vAvPedir", "vAvListo", "vAvBloq", "vAvIos"];
   var ver = function (v) { VISTAS.forEach(function (k) { $(k).classList.toggle("oculto", k !== v); }); window.scrollTo(0, 0); };
   var valido = function (e) { return /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(e) && e.length <= 130; };
   var esc = function (x) { var e = document.createElement("span"); e.textContent = String(x === undefined || x === null ? "" : x); return e.innerHTML; };
@@ -237,7 +286,10 @@
   var error = function (id, t) { $(id).textContent = t || ""; $(id).classList.toggle("oculto", !t); };
 
   var linkPedir = function (e) { return PAGINA + (valido(e) ? "?gm=" + encodeURIComponent(e) : "") + "#pide"; };
-  var linkApp = function (e) { return "https://accounts.google.com/AccountChooser?Email=" + e.replace(/\+/g, "%2B") + "&continue=" + APP; };
+  // (punto 227: «SHAP» abre la App directo en SHAP después del PIN; «listo» además le dice que este celular ya recibe avisos)
+  var IR = "";
+  var destino = function () { return IR === "listo" ? APP + "?m=SHAP&avisos=listo" : IR ? APP + "?m=SHAP" : APP; };
+  var linkApp = function (e) { return "https://accounts.google.com/AccountChooser?Email=" + e.replace(/\+/g, "%2B") + "&continue=" + (IR ? encodeURIComponent(destino()) : APP); };
   var ponerEntrar = function () {
     var ok = valido(gmail) && /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(APP);
     $("ir").classList.toggle("apagado", !ok);
@@ -258,10 +310,12 @@
   $("permAbrir").addEventListener("click", function () { $("perm").classList.remove("oculto"); $("permOtra").classList.add("oculto"); });
   var verNo = function (e) { gmail = e; $("noGm").textContent = e; $("pedir").href = linkPedir(e); ver("vNo"); };
 
-  // Datos de hoy: el link de la App y el correo de contacto vienen de SP WEB
-  fetch(WEB + "?api=datos", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
+  // Datos de hoy: el link de la App, el correo de contacto y la llave pública de los avisos vienen de SP WEB
+  var VAPID = "", datosListos = null;
+  var datos = fetch(WEB + "?api=datos", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
     if (d && /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(d.app || "")) APP = d.app;
     if (d && /^[^@\s<>"'?&]+@[^@\s<>"'?&]+\.[a-z]{2,}$/i.test(String(d.contacto || ""))) CONTACTO = d.contacto;
+    if (d && /^[A-Za-z0-9_-]{87}$/.test(String(d.vapid || ""))) VAPID = d.vapid;
     ponerEntrar(); if (gmail) ponerAyuda();
   }, function () {});
 
@@ -335,6 +389,71 @@
   var recordado = leer("sp_gmail");
   if (valido(gm0)) { $("gm").value = gm0; $("aPedir").href = linkPedir(gm0); }
   else if (valido(recordado)) verSi(recordado, true);
+
+  // ---- Punto 227 (diseño 364): los avisos de SHAP en este celular ----
+  // Todo el código va aquí (nada de otro sitio). La ficha la firmó SP APP: un solo uso, 10 minutos, ligada al Gmail.
+  var FICHA = "", AV_GM = "";
+  var b64aBytes = function (s) { s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
+  var aShap = function (listo) {
+    IR = listo ? "listo" : "shap";
+    var e = valido(AV_GM) ? AV_GM : (valido(gmail) ? gmail : recordado);
+    var ir = function () { if (APP && valido(e)) location.href = linkApp(e); else if (APP) location.href = destino(); else verSi(e, true); };
+    if (APP) ir(); else datos.then(ir, ir);
+  };
+  var avError = function (id, t) { error(id, t); };
+  var soportaAvisos = function () { return "serviceWorker" in navigator && "PushManager" in window && "Notification" in window; };
+  var avSuscribir = function (idErr) {
+    var b = $("avPermitir"), b2 = $("avOtraVez"); b.disabled = true; b2.disabled = true;
+    var fin = function (t) { b.disabled = false; b2.disabled = false; if (t) avError(idErr, t); };
+    datos.then(function () {
+      if (!VAPID) return fin("Los avisos todavía no están listos. Intenta más tarde.");
+      return navigator.serviceWorker.register("/sw.js").then(function () { return navigator.serviceWorker.ready; }).then(function (reg) {
+        return reg.pushManager.getSubscription().then(function (s) { return s || reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64aBytes(VAPID) }); });
+      }).then(function (sub) {
+        var j = sub.toJSON();
+        return enviar("avisos", { ficha: FICHA, sub: { endpoint: j.endpoint, keys: { p256dh: (j.keys || {}).p256dh, auth: (j.keys || {}).auth } } });
+      }).then(function (r) {
+        if (r && r.ok) { fin(""); guardar("sp_avisos", "1"); ver("vAvListo"); }
+        else fin((r && r.error) || "No pudimos activar los avisos. Intenta de nuevo.");
+      });
+    }).catch(function () { fin("No pudimos activar los avisos. Revisa tu internet e intenta de nuevo."); });
+  };
+  var avPedir = function (idErr) {
+    error(idErr, "");
+    if (!soportaAvisos()) return esIos && !instalada ? ver("vAvIos") : avError(idErr, "Este navegador no puede recibir avisos. Ábrelo en Chrome.");
+    var p = Notification.permission;
+    if (p === "granted") return avSuscribir(idErr);
+    if (p === "denied") return ver("vAvBloq");
+    var hecho = false;   // (unos navegadores responden por la función y otros por la promesa: se sigue una sola vez)
+    var seguir = function (x) { if (hecho) return; hecho = true; if (x === "granted") avSuscribir(idErr); else if (x === "denied") ver("vAvBloq"); };
+    var r = Notification.requestPermission(seguir);
+    if (r && r.then) r.then(seguir);
+  };
+  $("avPermitir").addEventListener("click", function () { avPedir("avErr"); });
+  $("avOtraVez").addEventListener("click", function () { if (soportaAvisos() && Notification.permission === "denied") return avError("avErr2", "Todavía están bloqueados. Sigue los 2 pasos y vuelve a tocar «Probar otra vez»."); avPedir("avErr2"); });
+  $("avAhoraNo").addEventListener("click", function () { aShap(false); });
+  $("avVolver1").addEventListener("click", function () { aShap(true); });
+  $("avVolver2").addEventListener("click", function () { aShap(false); });
+  $("avVolver3").addEventListener("click", function () { aShap(false); });
+  var h0 = ""; try { h0 = String(location.hash || ""); } catch (e) {}
+  var mAv = /^#avisos=([A-Za-z0-9_-]{20,400}\.[A-Za-z0-9_-]{43})$/.exec(h0);
+  if (mAv) {
+    FICHA = mAv[1];
+    try { AV_GM = String(JSON.parse(new TextDecoder().decode(b64aBytes(FICHA.split(".")[0]))).g || "").toLowerCase(); } catch (e) { AV_GM = ""; }
+    try { history.replaceState(null, "", "/"); } catch (e) {}   // (la ficha no queda en el historial)
+    if (!soportaAvisos() && esIos && !instalada) ver("vAvIos");
+    else if (soportaAvisos() && Notification.permission === "denied") ver("vAvBloq");
+    else if (soportaAvisos() && Notification.permission === "granted") { ver("vAvPedir"); avSuscribir("avErr"); }
+    else ver("vAvPedir");
+  } else {
+    // Al tocar un aviso (sw.js abre «/?ir=shap»): directo a SHAP después del PIN
+    var ir0 = ""; try { ir0 = new URLSearchParams(location.search).get("ir") || ""; } catch (e) {}
+    if (ir0 === "shap") {
+      IR = "shap";
+      try { history.replaceState(null, "", "/"); } catch (e) {}
+      if (valido(recordado)) datos.then(function () { if (APP) location.replace(linkApp(recordado)); }, function () {});
+    }
+  }
 
   // Dentro de WhatsApp, Instagram, Facebook u otro navegador de una app
   if (/FBAN|FBAV|FB_IAB|FBIOS|Instagram|WhatsApp|Line\/|Snapchat|TikTok|musical_ly|; wv\)/i.test(ua)) {
