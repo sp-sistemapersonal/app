@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>SP · prueba de entrada</title>
+<link rel="manifest" href="/prueba-entrada/manifest.webmanifest">
+<link rel="icon" href="/iconos/favicon-48.png">
+<!--
+  Punto 231 · Prueba pequeña de la entrada nueva (cimiento puerta/CIMIENTO_ENTRADA_GOOGLE.md, sección 6).
+  NO es la App ni la puerta de los clientes: es una página aparte para medir, en celulares con dos cuentas:
+    1. que la cuenta que vale es la que se elige en la ventana de Google (no la principal del celular);
+    2. que se ve la MISMA carpeta oculta de SP APP (solo se listan nombres; nunca se abren ni se tocan esos archivos);
+    3. escribir, leer y borrar un archivo propio (sp_prueba_231.json);
+    4. renovar el permiso sin volver a preguntar (Google lo da por una hora).
+  Dos formas: A = la entrada de Google directa (Google Identity Services) y B = Firebase.
+  La configuración (número del cliente OAuth y datos de Firebase, que no son secretos) la pone tools/armar_puerta.py
+  desde puerta/prueba_entrada/CONFIG.json (local, fuera de git).
+-->
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #05080f; color: #e6e9f0; font: 15px/22px Inter, system-ui, -apple-system, Roboto, sans-serif; padding: 20px 16px 40px; }
+  h1 { font-size: 20px; margin: 0 0 4px; color: #F2CA50; }
+  .sub { color: #9aa3b5; font-size: 13px; margin: 0 0 16px; }
+  .caja { border: 1px solid rgba(242,202,80,.35); border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+  .caja h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #F2CA50; margin: 0 0 10px; }
+  button { width: 100%; padding: 13px; border-radius: 12px; border: 0; font: 600 15px Inter, system-ui, sans-serif; margin-top: 8px; cursor: pointer; }
+  .oro { background: #F2CA50; color: #1a1406; }
+  .gris { background: #1b2232; color: #e6e9f0; border: 1px solid #2c3550; }
+  button:disabled { opacity: .45; }
+  .fila { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid #141b2a; font-size: 14px; }
+  .fila:last-child { border-bottom: 0; }
+  .bien { color: #4ade80; } .mal { color: #f87171; } .esp { color: #9aa3b5; }
+  #registro { font: 12px/17px ui-monospace, Menlo, monospace; white-space: pre-wrap; color: #b8c0d0; max-height: 260px; overflow: auto; }
+  .aviso { background: rgba(120,84,10,.3); border: 1px solid rgba(245,195,68,.32); color: #f5d98a; padding: 10px 12px; border-radius: 10px; font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>Prueba de entrada · SP</h1>
+<p class="sub">Página de prueba (punto 231). No es la App. Solo usa un archivo propio de prueba en la carpeta oculta de SP.</p>
+
+<div class="aviso" id="sinConfig" hidden>Falta la configuración (CONFIG.json). Esta página todavía no puede entrar.</div>
+
+<div class="caja">
+  <h2>Este celular</h2>
+  <div class="fila"><span>Dónde se abrió</span><b id="dEnd"></b></div>
+  <div class="fila"><span>Instalada como app</span><b id="dInst"></b></div>
+</div>
+
+<div class="caja">
+  <h2>1 · Elegir la cuenta</h2>
+  <button class="oro" id="bA">A · Continuar con Google (entrada directa)</button>
+  <button class="gris" id="bB">B · Continuar con Google (Firebase)</button>
+  <div class="fila" style="margin-top:10px"><span>Forma usada</span><b id="rForma" class="esp">—</b></div>
+  <div class="fila"><span>Cuenta que quedó</span><b id="rCuenta" class="esp">—</b></div>
+  <div class="fila"><span>Permiso vence en</span><b id="rVence" class="esp">—</b></div>
+</div>
+
+<div class="caja">
+  <h2>2 · La carpeta oculta de SP</h2>
+  <button class="gris" id="bListar" disabled>Ver qué archivos hay (solo los nombres)</button>
+  <div class="fila" style="margin-top:10px"><span>¿Está la carpeta de SP APP? (sp_datos.json.gz)</span><b id="rCarpeta" class="esp">—</b></div>
+  <div class="fila"><span>Archivos en la carpeta</span><b id="rCuantos" class="esp">—</b></div>
+</div>
+
+<div class="caja">
+  <h2>3 · Escribir, leer y borrar</h2>
+  <button class="gris" id="bArchivo" disabled>Probar con sp_prueba_231.json</button>
+  <div class="fila" style="margin-top:10px"><span>Escribir</span><b id="rEsc" class="esp">—</b></div>
+  <div class="fila"><span>Leer (lo mismo que se escribió)</span><b id="rLee" class="esp">—</b></div>
+  <div class="fila"><span>Borrar</span><b id="rBor" class="esp">—</b></div>
+</div>
+
+<div class="caja">
+  <h2>4 · Renovar sin preguntar</h2>
+  <p class="sub" style="margin:0">Deje esta página abierta más de una hora. Al volver, toque el botón: si renueva sin mostrar la ventana de Google, está bien.</p>
+  <button class="gris" id="bRenovar" disabled>Renovar el permiso ahora</button>
+  <div class="fila" style="margin-top:10px"><span>Renovó sin preguntar</span><b id="rRen" class="esp">—</b></div>
+</div>
+
+<div class="caja">
+  <h2>Resultado</h2>
+  <div id="registro"></div>
+  <button class="oro" id="bCopiar">Copiar el resultado</button>
+</div>
+
+<script>
+  // La configuración la pone tools/armar_puerta.py (no son secretos; viven fuera de git por la regla de los ID).
+  window.PRUEBA_CFG = {"clientId": "527047549905-gt0j529i0cr8h0udn650i45uakprbfll.apps.googleusercontent.com", "firebase": {"apiKey": "AIzaSyC2NsRfZmtP3u-JWcxgcg9Tqawgbc8a318", "authDomain": "sp-sistema-personal.firebaseapp.com", "projectId": "sp-sistema-personal", "appId": "1:527047549905:web:cb8eb7523a43601ae036f0"}};
+</script>
+<script src="https://accounts.google.com/gsi/client" async></script>
+<script type="module">
+const CFG = window.PRUEBA_CFG || {};
+const ALCANCE = "https://www.googleapis.com/auth/drive.appdata";
+const DRIVE = "https://www.googleapis.com/drive/v3/files", SUBIR = "https://www.googleapis.com/upload/drive/v3/files";
+const NOMBRE = "sp_prueba_231.json";
+const $ = id => document.getElementById(id);
+const S = { forma: "", token: "", vence: 0, correo: "", resultados: {} };
+
+// --- registro (el correo nunca sale completo en lo que se copia) ---
+const tapar = c => !c ? "" : c.replace(/^(.{2}).*(@.*)$/, "$1…$2");
+const log = t => { const l = new Date().toLocaleTimeString() + "  " + t; $("registro").textContent += l + "\n"; console.log(l); };
+const marcar = (id, ok, texto) => { const e = $(id); e.textContent = texto || (ok ? "Sí" : "No"); e.className = ok ? "bien" : "mal"; S.resultados[id] = e.textContent; };
+
+// --- el celular ---
+const inst = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+const ua = navigator.userAgent;
+const sistema = /iPhone|iPad/.test(ua) ? "iPhone/iPad" : /Android/.test(ua) ? "Android" : "Computadora";
+const nav = /CriOS|Chrome/.test(ua) ? "Chrome" : /FxiOS|Firefox/.test(ua) ? "Firefox" : /Safari/.test(ua) ? "Safari" : "Otro";
+$("dEnd").textContent = sistema + " · " + nav; $("dInst").textContent = inst ? "Sí" : "No";
+log("Celular: " + sistema + " · " + nav + " · instalada: " + (inst ? "sí" : "no"));
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("/prueba-entrada/sw.js", { scope: "/prueba-entrada/" }).catch(() => {});
+if (!CFG.clientId) { $("sinConfig").hidden = false; $("bA").disabled = true; }
+if (!CFG.firebase || !CFG.firebase.apiKey) $("bB").disabled = true;
+
+// --- reloj del permiso ---
+setInterval(() => {
+  if (!S.vence) return;
+  const s = Math.round((S.vence - Date.now()) / 1000);
+  $("rVence").textContent = s > 0 ? Math.floor(s / 60) + " min " + (s % 60) + " s" : "vencido";
+  $("rVence").className = s > 0 ? "esp" : "mal";
+}, 1000);
+
+async function quienSoy() {
+  const r = await fetch("https://www.googleapis.com/oauth2/v3/userinfo", { headers: { Authorization: "Bearer " + S.token } });
+  if (!r.ok) throw new Error("userinfo " + r.status);
+  return (await r.json()).email || "";
+}
+function listo(forma, token, segundos, correo) {
+  S.forma = forma; S.token = token; S.vence = Date.now() + (Number(segundos) || 3600) * 1000;
+  $("rForma").textContent = forma; $("rForma").className = "bien";
+  ["bListar", "bArchivo", "bRenovar"].forEach(b => $(b).disabled = false);
+  const poner = c => { S.correo = c; $("rCuenta").textContent = c || "(no se supo)"; $("rCuenta").className = c ? "bien" : "mal"; log(forma + ": entró con " + tapar(c)); };
+  if (correo) poner(correo); else quienSoy().then(poner).catch(e => { poner(""); log("No se supo la cuenta: " + e.message); });
+}
+
+// --- A · la entrada de Google directa (Google Identity Services) ---
+let clienteA = null;
+function pedirA(prompt) {
+  return new Promise((ok, mal) => {
+    if (!window.google || !google.accounts || !google.accounts.oauth2) return mal(new Error("la librería de Google no cargó"));
+    clienteA = google.accounts.oauth2.initTokenClient({
+      client_id: CFG.clientId, scope: ALCANCE + " openid email profile",
+      callback: r => r && r.access_token ? ok(r) : mal(new Error((r && (r.error_description || r.error)) || "sin permiso")),
+      error_callback: e => mal(new Error((e && (e.message || e.type)) || "ventana cerrada")),
+    });
+    const op = { prompt };
+    if (S.correo) op.login_hint = S.correo;
+    clienteA.requestAccessToken(op);
+  });
+}
+$("bA").onclick = async () => {
+  log("A: abriendo la ventana de Google…");
+  try { const r = await pedirA("select_account"); listo("A · entrada directa", r.access_token, r.expires_in); }
+  catch (e) { log("A falló: " + e.message); marcar("rForma", false, "A falló"); }
+};
+
+// --- B · Firebase ---
+$("bB").onclick = async () => {
+  log("B: cargando Firebase…");
+  try {
+    const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
+    const fa = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js");
+    const app = initializeApp(CFG.firebase), auth = fa.getAuth(app);
+    const prov = new fa.GoogleAuthProvider();
+    prov.addScope(ALCANCE); prov.setCustomParameters({ prompt: "select_account" });
+    const res = await fa.signInWithPopup(auth, prov);
+    const cred = fa.GoogleAuthProvider.credentialFromResult(res);
+    if (!cred || !cred.accessToken) throw new Error("Firebase no dio el permiso del Drive");
+    listo("B · Firebase", cred.accessToken, 3600, res.user && res.user.email);
+  } catch (e) { log("B falló: " + (e.code || "") + " " + e.message); marcar("rForma", false, "B falló"); }
+};
+
+// --- 2 · la carpeta oculta: solo los nombres ---
+async function drive(url, op) {
+  op = op || {}; op.headers = Object.assign({ Authorization: "Bearer " + S.token }, op.headers || {});
+  const r = await fetch(url, op);
+  if (!r.ok) throw new Error(r.status + " " + (await r.text()).slice(0, 160));
+  return r;
+}
+async function nombres() {
+  const r = await drive(DRIVE + "?spaces=appDataFolder&pageSize=200&fields=files(id,name)");
+  return (await r.json()).files || [];
+}
+$("bListar").onclick = async () => {
+  try {
+    const f = await nombres();
+    marcar("rCuantos", true, String(f.length));
+    marcar("rCarpeta", f.some(x => x.name === "sp_datos.json.gz"));
+    log("Carpeta oculta: " + f.length + " archivo(s): " + f.map(x => x.name).join(", "));
+  } catch (e) { marcar("rCarpeta", false, "error"); log("Listar falló: " + e.message); }
+};
+
+// --- 3 · escribir, leer y borrar el archivo propio de la prueba ---
+$("bArchivo").onclick = async () => {
+  const sello = "prueba-" + Date.now();
+  let id = "";
+  try {
+    const meta = { name: NOMBRE, parents: ["appDataFolder"], mimeType: "application/json" };
+    const cuerpo = new FormData();
+    cuerpo.append("metadata", new Blob([JSON.stringify(meta)], { type: "application/json" }));
+    cuerpo.append("file", new Blob([JSON.stringify({ sello })], { type: "application/json" }));
+    const r = await drive(SUBIR + "?uploadType=multipart&fields=id", { method: "POST", body: cuerpo });
+    id = (await r.json()).id; marcar("rEsc", !!id); log("Escribió " + NOMBRE);
+  } catch (e) { marcar("rEsc", false, "error"); log("Escribir falló: " + e.message); return; }
+  try {
+    const r = await drive(DRIVE + "/" + id + "?alt=media"), j = await r.json();
+    marcar("rLee", j.sello === sello); log("Leyó: " + (j.sello === sello ? "igual" : "distinto"));
+  } catch (e) { marcar("rLee", false, "error"); log("Leer falló: " + e.message); }
+  try { await drive(DRIVE + "/" + id, { method: "DELETE" }); marcar("rBor", true); log("Borró " + NOMBRE); }
+  catch (e) { marcar("rBor", false, "error"); log("Borrar falló: " + e.message); }
+};
+
+// --- 4 · renovar sin preguntar ---
+$("bRenovar").onclick = async () => {
+  const antes = S.token;
+  log("Renovar: pidiendo un permiso nuevo sin ventana (" + S.forma + ")…");
+  try {
+    if (!CFG.clientId) throw new Error("sin cliente de la entrada directa");
+    const r = await pedirA("");   // (también para B: Firebase solo no renueva el permiso del Drive)
+    S.token = r.access_token; S.vence = Date.now() + (Number(r.expires_in) || 3600) * 1000;
+    const c = await quienSoy();
+    marcar("rRen", r.access_token !== antes && c === S.correo, c === S.correo ? "Sí" : "Otra cuenta: " + tapar(c));
+    log("Renovó. Cuenta: " + tapar(c) + (c === S.correo ? " (la misma)" : " (¡OTRA!)"));
+  } catch (e) { marcar("rRen", false, "No"); log("Renovar falló: " + e.message); }
+};
+
+// --- copiar el resultado (sin el correo completo) ---
+$("bCopiar").onclick = async () => {
+  const filas = [["Celular", $("dEnd").textContent], ["Instalada", $("dInst").textContent], ["Forma", $("rForma").textContent],
+    ["Cuenta", tapar(S.correo)], ["Carpeta de SP APP", $("rCarpeta").textContent], ["Archivos", $("rCuantos").textContent],
+    ["Escribir", $("rEsc").textContent], ["Leer", $("rLee").textContent], ["Borrar", $("rBor").textContent], ["Renovar", $("rRen").textContent]];
+  const t = "Prueba 231\n" + filas.map(f => f[0] + ": " + f[1]).join("\n") + "\n\n" + $("registro").textContent.replace(/[^\s@]+@[^\s@]+/g, m => tapar(m));
+  try { await navigator.clipboard.writeText(t); log("Resultado copiado"); } catch (e) { prompt("Copie el resultado:", t); }
+};
+</script>
+</body>
+</html>
