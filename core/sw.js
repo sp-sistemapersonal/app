@@ -1,6 +1,6 @@
 /* SP CORE · puerta (punto 229, diseño 366): guarda solo la cáscara de la puerta de SP CORE (alcance /core/), para
    abrirla rápido. Nunca datos: lo que va a Google pasa directo y no se guarda. */
-const CACHE = "sp-core-c5164650ce";
+const CACHE = "sp-core-cc133a5a98";
 const CASCARA = ["/core/", "/core/manifest.webmanifest", "/core/iconos/icono-192.png", "/core/iconos/icono-512.png", "/core/iconos/favicon-48.png"];
 
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CASCARA)).then(() => self.skipWaiting())); });
