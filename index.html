@@ -133,6 +133,43 @@
 .av-lista li { padding: 2px 0; font-size: 13px; line-height: 19px; color: #cbd5e1; }
 .av-nota { text-align: center; font-size: 12px; color: #94a3b8; }
 .av-tit { display: block; font-size: 17px; color: #fff; font-weight: 700; padding-bottom: 4px; }
+/* Punto 232 (diseño 372; 370c y 370d): comprobar el acceso con Google e instalar */
+body.limpio .cabeza { display: none; }
+.v372 { align-items: center; text-align: center; margin-top: 0; min-height: calc(100vh - 40px); min-height: calc(100dvh - 40px); }
+.v372 .arriba { flex: 1; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding-top: 24px; }
+.v372 .abajo { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; padding-bottom: 8px; }
+.icoSP { position: relative; width: 104px; height: 104px; border-radius: 28px; background: #0E1422; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 90px 40px rgba(212,175,55,.06); flex-shrink: 0; }
+.icoSP i { position: absolute; inset: 9px; border-radius: 50%; border: 1.5px solid rgba(212,175,55,.6); }
+.icoSP i::before { content: ""; position: absolute; inset: 9px; border-radius: 50%; border: 1px dashed rgba(212,175,55,.5); }
+.icoSP i::after { content: ""; position: absolute; top: -4px; left: 50%; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: #F5C344; }
+.icoSP b { position: relative; font: 800 34px Inter, sans-serif; letter-spacing: -.03em; color: #F2CE5E; }
+.icoSP.chico { width: 60px; height: 60px; border-radius: 17px; }
+.icoSP.chico i { inset: 5px; } .icoSP.chico i::before { inset: 5px; } .icoSP.chico b { font-size: 20px; }
+.t372 { font-size: 28px; line-height: 34px; font-weight: 800; letter-spacing: -.02em; color: #fff; }
+.t372 em { font-style: normal; color: #F2CE5E; }
+.s372 { max-width: 330px; color: #94a3b8; font-size: 15px; line-height: 22px; }
+.cuenta { width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; border: 1px solid #1E2638; background: rgba(14,20,34,.85); text-align: left; }
+.cuenta .ini { width: 42px; height: 42px; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #7C3AED; color: #fff; font-weight: 700; font-size: 17px; }
+.cuenta.no .ini { background: #16A34A; }
+.cuenta .tx { flex: 1; min-width: 0; }
+.cuenta .tx b { display: block; color: #fff; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cuenta .tx small { display: block; margin-top: 2px; color: #94a3b8; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cuenta .ok { color: #4ADE80; flex-shrink: 0; }
+.pasos3 { width: 100%; padding: 4px 14px; border-radius: 16px; border: 1px solid #1E2638; background: rgba(14,20,34,.85); text-align: left; }
+.pasos3 .p { display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.06); font-size: 14.5px; line-height: 20px; color: #e2e8f0; }
+.pasos3 .p:last-child { border-bottom: 0; }
+.pasos3 .p b { color: #fff; }
+.pasos3 .n { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(245,195,68,.14); color: #F5C344; font-weight: 700; font-size: 13px; }
+.pasos3 .k { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; padding: 0 4px; margin: 0 3px; border-radius: 7px; background: #1B2436; color: #60A5FA; font-weight: 700; vertical-align: middle; }
+.gHueco { width: 100%; min-height: 52px; display: flex; justify-content: center; }
+.btnG { width: 100%; min-height: 52px; display: flex; align-items: center; justify-content: center; gap: 10px; border: 0; border-radius: 999px; background: #fff; color: #1f2937; font: 700 16px Inter, sans-serif; cursor: pointer; }
+.btnG svg { width: 20px; height: 20px; }
+.btnG[disabled] { cursor: default; }
+.btnOro { width: 100%; min-height: 52px; border: 0; border-radius: 16px; background: #F2CE5E; color: #2a2100; font: 700 16px Inter, sans-serif; cursor: pointer; }
+.enl2 { padding: 4px; border: 0; background: none; color: #cbd5e1; font: 500 14px Inter, sans-serif; text-decoration: underline; cursor: pointer; }
+.nota372 { font-size: 13px; line-height: 19px; color: #94a3b8; }
+.rojo372 { width: 100%; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(248,113,113,.4); background: rgba(120,20,20,.18); color: #fecaca; font-size: 14px; line-height: 20px; text-align: left; }
+.v372 .aviso { width: 100%; text-align: left; }
 </style>
 </head>
 <body>
@@ -141,19 +178,43 @@
   <div class="capa">
     <div class="cabeza"><span class="anillo"><span>SP</span></span><div><b>SP · Sistema Personal</b><small>Tu dinero claro, en tu Google Drive</small></div></div>
 
-    <!-- 1. Entrada -->
-    <form class="vista" id="vEntrada" autocomplete="on" novalidate>
-      <h1 class="grande oro">Entra a tu App</h1>
-      <p class="sub">Escribe el Gmail con el que te activamos.</p>
-      <div><label class="et" for="gm">Gmail</label><input class="caja" id="gm" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="130" placeholder="tucorreo@gmail.com"></div>
-      <div class="aviso mal oculto" id="err" role="alert"></div>
-      <button class="crear" type="submit" id="seguir">Continuar <span class="ic " style="width:18px;height:18px"><svg viewBox="0 0 960 960" fill="currentColor" aria-hidden="true"><path d="M630 516H192V444H630L429 243L480 192L768 480L480 768L429 717Z"/></svg></span></button>
-      <p class="centro">¿Todavía no tienes acceso? <a class="enl" id="aPedir" href="#">Quiero mi acceso</a><br>¿Ya pagaste? <button class="enl" type="button" id="aConsultar">Consultar mi pedido</button></p>
-      <div class="instala oculto" id="instala"><span class="anillo"><span>SP</span></span><div class="tx"><b>Instala SP en tu celular</b><span id="instalaT">Ábrela como una app, con su ícono</span></div><button type="button" id="instalar">Instalar</button></div>
-      <p class="fino">Nunca te pedimos tu contraseña aquí: si hace falta, te la pide Google.</p>
-    </form>
+    <!-- Punto 232 (diseño 372): 1 · Comprobar. La cuenta se elige con Google (solo nombre y correo); SP WEB revisa la
+         prueba de Google y responde solo sí o no. Nunca se escribe el Gmail a mano. -->
+    <div class="vista v372" id="vEntrada">
+      <div class="arriba">
+        <span class="icoSP"><i></i><b>SP</b></span>
+        <h1 class="t372">Comprueba tu <em>acceso</em></h1>
+        <p class="s372">Elige la cuenta de Google con la que compraste. Si está activa, instalas SP al toque.</p>
+      </div>
+      <div class="abajo">
+        <div class="aviso mal oculto" id="err" role="alert"></div>
+        <div class="gHueco" id="gBoton"><button type="button" class="btnG" id="gFalso" disabled><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.9 6.2C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>Comprobar con Google</button></div>
+        <p class="nota372">🔒 Tus datos quedan en tu propio Google Drive</p>
+      </div>
+    </div>
 
-    <!-- 2. Tiene acceso -->
+    <!-- 2 · Activo: recién aquí se instala (Android con el aviso del navegador, iPhone con 3 pasos, computadora 370d) -->
+    <div class="vista v372 oculto" id="vActivo">
+      <div class="arriba">
+        <span class="icoSP" id="actIco"><i></i><b>SP</b></span>
+        <h1 class="t372">Tu acceso está <em>activo</em></h1>
+        <div class="cuenta"><span class="ini" id="actIni"></span><span class="tx"><b id="actNom"></b><small id="actMail"></small></span><span class="ok"><span class="ic " style="width:22px;height:22px"><svg viewBox="0 0 960 960" fill="currentColor" aria-hidden="true"><path d="M385.5 706.5 174.5 496.0 228.5 441.5 385.5 598.5 731.5 253.0 785.5 307.0Z"/></svg></span></span></div>
+        <p class="s372" id="actTxt">Instala SP y ábrela desde su ícono, como cualquier app.</p>
+        <div class="pasos3 oculto" id="actIos">
+          <div class="p"><span class="n">1</span><span>Toca <span class="k">⬆</span><b>Compartir</b>, abajo en Safari</span></div>
+          <div class="p"><span class="n">2</span><span>Elige <b>«Agregar a inicio»</b></span></div>
+          <div class="p"><span class="n">3</span><span>Toca <b>«Agregar»</b> y abre SP desde su ícono</span></div>
+        </div>
+        <div class="aviso si oculto" id="actListo"><span class="ic " style="width:16px;height:16px"><svg viewBox="0 0 960 960" fill="currentColor" aria-hidden="true"><path d="M389 693 195 500 246 448 389 591 714 267 765 318Z"/></svg></span> <b>Listo.</b> Abre SP desde su ícono.</div>
+      </div>
+      <div class="abajo">
+        <button class="btnOro" type="button" id="actInstalar">Instalar SP</button>
+        <button class="enl2 oculto" type="button" id="actNavegador">Seguir en el navegador</button>
+        <button class="enl2" type="button" id="actOtra">No es mi cuenta · Usar otra</button>
+      </div>
+    </div>
+
+    <!-- Entrar (como hoy): al abrir SP instalada, con «Seguir en el navegador» o con el Gmail ya comprobado en este celular -->
     <div class="vista oculto" id="vSi">
       <p class="sub oculto" id="hola">Hola de nuevo</p>
       <div class="aviso si"><span class="ic " style="width:16px;height:16px"><svg viewBox="0 0 960 960" fill="currentColor" aria-hidden="true"><path d="M389 693 195 500 246 448 389 591 714 267 765 318Z"/></svg></span> <b id="siGm"></b> tiene acceso.</div>
@@ -186,16 +247,21 @@
         <div class="sal"><span class="n">2</span><div><b>Ventana de incógnito.</b> Abre Chrome → ⋮ → «Nueva pestaña de incógnito», pega este link y entra con <b class="gmC"></b>.<br><button class="borde" type="button" id="copiar">Copiar link</button><div class="linkM oculto" id="linkM" style="margin-top:8px"></div></div></div>
         <div class="sal"><span class="n">3</span><div><b>¿No recuerdas la contraseña de ese Gmail?</b> Te pasamos el acceso al Gmail de tu celular.<br><a class="borde" id="escribir" href="#">✉ Escríbenos a <span id="correoE"></span></a></div></div>
       </details>
-      <p class="centro"><button class="enl" type="button" id="otroGm">Usar otro Gmail</button></p>
+      <p class="centro"><button class="enl" type="button" id="otroGm">Usar otra cuenta</button></p>
     </div>
 
-    <!-- 3. No tiene acceso -->
-    <div class="vista oculto" id="vNo">
-      <div class="aviso no"><b id="noGm"></b> todavía no tiene acceso.</div>
-      <a class="crear" id="pedir" href="#">Quiero mi acceso <span class="ic " style="width:18px;height:18px"><svg viewBox="0 0 960 960" fill="currentColor" aria-hidden="true"><path d="M630 516H192V444H630L429 243L480 192L768 480L480 768L429 717Z"/></svg></span></a>
-      <p class="fino">Te llevamos al pedido con este Gmail ya escrito.</p>
-      <button class="borde" type="button" id="noConsultar">Ya pagué · Consultar mi pedido</button>
-      <button class="borde" type="button" id="noOtro">¿Te activamos con otro Gmail? Escríbelo</button>
+    <!-- 372 · Sin acceso: no dice nada más de esa cuenta -->
+    <div class="vista v372 oculto" id="vNo">
+      <div class="arriba">
+        <span class="icoSP chico"><i></i><b>SP</b></span>
+        <h1 class="t372">Esta cuenta no tiene acceso</h1>
+        <div class="cuenta no"><span class="ini" id="noIni"></span><span class="tx"><b id="noNom"></b><small id="noMail"></small></span></div>
+        <div class="rojo372">Si ya pagaste, puede que tu acceso esté en otra cuenta, o que tu pago aún se esté revisando.</div>
+      </div>
+      <div class="abajo">
+        <button class="btnG" type="button" id="noOtra"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.9 6.2C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>Probar con otra cuenta</button>
+        <p class="centro"><button class="enl2" type="button" id="noConsultar">Consultar mi pedido</button> · <a class="enl2" id="pedir" href="#">Quiero mi acceso</a></p>
+      </div>
     </div>
 
     <!-- Consultar mi pedido (diseño 190) -->
@@ -262,21 +328,35 @@
       </div>
       <button class="borde blanco" type="button" id="avVolver3">Volver a SHAP</button>
     </div>
-    <div class="vista oculto" id="vIos">
-      <h1 class="grande oro">Ábrelo en Safari</h1>
-      <p class="sub"><span class="appNom">Esta app</span> no deja abrir la App. Toca los tres puntos ⋯ y luego «Abrir en Safari» o «Abrir en el navegador».</p>
-      <button class="borde" type="button" id="copiarI">No lo encuentro: copiar el link</button>
-      <div class="linkM oculto" id="linkI"></div>
+    <!-- 370c: iPhone con el link abierto dentro de Gmail (o Instagram, Facebook…): desde ahí no se puede instalar -->
+    <div class="vista v372 oculto" id="vIos">
+      <div class="arriba">
+        <span class="icoSP chico"><i></i><b>SP</b></span>
+        <h1 class="t372">Ábrelo en <em>Safari</em></h1>
+        <p class="s372">Desde la app de <span class="appNom">Gmail</span> no se puede instalar SP. Es un solo paso:</p>
+        <div class="pasos3">
+          <div class="p"><span class="n">1</span><span>Toca <span class="k">⋯</span> o <span class="k">↗</span> arriba o abajo</span></div>
+          <div class="p"><span class="n">2</span><span>Elige <b>«Abrir en Safari»</b></span></div>
+        </div>
+        <div class="linkM oculto" id="linkI"></div>
+      </div>
+      <div class="abajo">
+        <button class="btnOro" type="button" id="copiarI">Copiar el link</button>
+        <p class="nota372">o pégalo tú en Safari</p>
+      </div>
     </div>
   </div>
 </div>
+<!-- Punto 232: la librería de Google para «Comprobar con Google» (la única de afuera, como en la página de ventas) -->
+<script src="https://accounts.google.com/gsi/client" async></script>
 <script>
 (function () {
   var WEB = "https://script.google.com/macros/s/AKfycbyDY7e6pd_-rVcpRUT7Uzsd-2z3gxoo5sZZxbMxWU5VzJvTRqtM34zCwa3QulXBTQ_jfA/exec", PAGINA = "https://sistemapersonal.com/";
   var $ = function (id) { return document.getElementById(id); };
   var APP = "", CONTACTO = "hola@sistemapersonal.com", gmail = "";
-  var VISTAS = ["vEntrada", "vSi", "vNo", "vConsultar", "vAndroid", "vIos", "vAvPedir", "vAvListo", "vAvBloq", "vAvIos"];
-  var ver = function (v) { VISTAS.forEach(function (k) { $(k).classList.toggle("oculto", k !== v); }); window.scrollTo(0, 0); };
+  var VISTAS = ["vEntrada", "vActivo", "vSi", "vNo", "vConsultar", "vAndroid", "vIos", "vAvPedir", "vAvListo", "vAvBloq", "vAvIos"];
+  var LIMPIAS = ["vEntrada", "vActivo", "vNo", "vIos"];   // punto 232 (diseño 372): sin la cabecera, el ícono al centro
+  var ver = function (v) { VISTAS.forEach(function (k) { $(k).classList.toggle("oculto", k !== v); }); document.body.classList.toggle("limpio", LIMPIAS.indexOf(v) >= 0); window.scrollTo(0, 0); };
   var valido = function (e) { return /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(e) && e.length <= 130; };
   var esc = function (x) { var e = document.createElement("span"); e.textContent = String(x === undefined || x === null ? "" : x); return e.innerHTML; };
   var guardar = function (k, v) { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) {} };
@@ -308,34 +388,103 @@
     ponerEntrar(); ponerAyuda(); ver("vSi");
   };
   $("permAbrir").addEventListener("click", function () { $("perm").classList.remove("oculto"); $("permOtra").classList.add("oculto"); });
-  var verNo = function (e) { gmail = e; $("noGm").textContent = e; $("pedir").href = linkPedir(e); ver("vNo"); };
+  // Punto 232 (diseño 372): la cuenta que eligió con Google (solo para mostrarla; la prueba la revisa SP WEB)
+  var tapar = function (e) { var p = String(e).split("@"); return p.length === 2 ? (p[0].length > 6 ? p[0].slice(0, 6) : p[0].slice(0, 2)) + "…@" + p[1] : e; };
+  var ponCuentaEn = function (px, c) {
+    var n = c.nombre || c.correo;
+    $(px + "Ini").textContent = n.trim().charAt(0).toUpperCase(); $(px + "Nom").textContent = n; $(px + "Mail").textContent = tapar(c.correo);
+  };
+  var verNo = function (c) { gmail = c.correo; ponCuentaEn("no", c); $("pedir").href = linkPedir(c.correo); ver("vNo"); };
 
   // Datos de hoy: el link de la App, el correo de contacto y la llave pública de los avisos vienen de SP WEB
-  var VAPID = "", datosListos = null;
+  var VAPID = "", GCLI = "", datosListos = null;
   var datos = fetch(WEB + "?api=datos", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
     if (d && /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(d.app || "")) APP = d.app;
     if (d && /^[^@\s<>"'?&]+@[^@\s<>"'?&]+\.[a-z]{2,}$/i.test(String(d.contacto || ""))) CONTACTO = d.contacto;
     if (d && /^[A-Za-z0-9_-]{87}$/.test(String(d.vapid || ""))) VAPID = d.vapid;
+    if (d && /^[\w-]+\.apps\.googleusercontent\.com$/.test(String(d.google || ""))) GCLI = d.google;
     ponerEntrar(); if (gmail) ponerAyuda();
   }, function () {});
 
-  $("aPedir").href = linkPedir("");
-  $("gm").addEventListener("input", function () { error("err", ""); $("aPedir").href = linkPedir($("gm").value.trim().toLowerCase()); });
-  $("vEntrada").addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    var e = $("gm").value.trim().toLowerCase();
-    if (!valido(e)) return error("err", "Revisa tu Gmail: debe ser como nombre@gmail.com");
-    error("err", ""); $("seguir").disabled = true;
-    enviar("acceso", { correo: e }).then(function (r) {
-      $("seguir").disabled = false;
-      if (!r || !r.ok) return error("err", (r && r.error) || "No pudimos revisar tu acceso. Intenta de nuevo en un momento.");
-      if (r.acceso) { guardar("sp_gmail", e); verSi(e, false); } else { guardar("sp_gmail", ""); verNo(e); }
-    }, function () { $("seguir").disabled = false; error("err", "No pudimos conectar. Revisa tu internet e intenta de nuevo."); });
-  });
-  var usarOtro = function () { guardar("sp_gmail", ""); $("gm").value = ""; ver("vEntrada"); $("gm").focus(); };
-  $("otroGm").addEventListener("click", usarOtro);
-  $("noOtro").addEventListener("click", usarOtro);
+  // ---- Punto 232 (diseño 372): «Comprobar con Google» ----
+  // La librería de Google (la única de afuera, como en la página) da una prueba firmada con el nombre y el Gmail.
+  // Aquí solo se lee para mostrar la cuenta; SP WEB la revisa con Google y responde solo sí o no. Nunca se guarda.
+  var CUENTA = null, gListo = false;
+  var ua = navigator.userAgent || "", esIos = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var instalada = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+  var plataforma = esIos ? "ios" : /Android/i.test(ua) ? "android" : "pc";
+  var leerToken = function (t) {
+    try { var p = String(t).split(".")[1].replace(/-/g, "+").replace(/_/g, "/"); return JSON.parse(decodeURIComponent(escape(atob(p + "===".slice((p.length + 3) % 4))))); } catch (x) { return null; }
+  };
+  var pista = function () { try { var g = (new URLSearchParams(location.search).get("gm") || "").trim().toLowerCase(); if (valido(g)) return g; } catch (x) {} return valido(leer("sp_gmail")) ? leer("sp_gmail") : ""; };
+  var gFalla = function (t) { error("err", t); };
+  var comprobar = function (c) {
+    error("err", "");
+    enviar("comprobar", { idt: c.idt }).then(function (r) {
+      if (!r || !r.ok) { ver("vEntrada"); return error("err", (r && r.error) || "No pudimos revisar tu acceso. Intenta de nuevo en un momento."); }
+      CUENTA = { correo: c.correo, nombre: c.nombre };
+      if (!r.acceso) { guardar("sp_gmail", ""); return verNo(CUENTA); }
+      guardar("sp_gmail", c.correo);
+      if (instalada) return verSi(c.correo, false);   // SP ya instalada: entra como hoy
+      verActivo(CUENTA);
+    }, function () { error("err", "No pudimos conectar. Revisa tu internet e intenta de nuevo."); });
+  };
+  var gIniciar = function () {
+    if (gListo || !GCLI || !window.google || !google.accounts || !google.accounts.id) return;
+    gListo = true;
+    google.accounts.id.initialize({
+      client_id: GCLI, auto_select: false, cancel_on_tap_outside: true, context: "use", ux_mode: "popup", login_hint: pista() || undefined,
+      callback: function (r) {
+        var p = r && r.credential ? leerToken(r.credential) : null;
+        if (!p || !p.email) return gFalla("No pudimos leer tu cuenta de Google. Intenta de nuevo.");
+        comprobar({ idt: r.credential, correo: String(p.email).toLowerCase(), nombre: String(p.name || "").replace(/\s+/g, " ").trim().slice(0, 80) });
+      }
+    });
+    var caja = $("gBoton"), w = Math.max(200, Math.min(400, Math.round(caja.getBoundingClientRect().width) || 320)), falso = $("gFalso");
+    caja.innerHTML = "";
+    google.accounts.id.renderButton(caja, { type: "standard", theme: "outline", size: "large", text: "continue_with", shape: "pill", logo_alignment: "center", width: w, locale: "es" });
+    // Si Google no dibuja su botón (la página no está autorizada para ese cliente), no queda un hueco mudo
+    setTimeout(function () {
+      var visto = Array.prototype.some.call(caja.querySelectorAll("iframe, [role=button]"), function (e) { return e.offsetHeight >= 30; });
+      if (!visto) { caja.innerHTML = ""; caja.appendChild(falso); gFalla("No pudimos abrir Google. Recarga la página o escríbenos a " + CONTACTO + "."); }
+    }, 5000);
+  };
+  var gEspera = 0, gReloj = setInterval(function () {
+    gEspera += 250; gIniciar();
+    if (gListo) return clearInterval(gReloj);
+    if (gEspera >= 15000) { clearInterval(gReloj); gFalla("No pudimos abrir Google. Recarga la página o escríbenos a " + CONTACTO + "."); }
+  }, 250);
+  var usarOtra = function () {
+    try { google.accounts.id.disableAutoSelect(); } catch (x) {}
+    CUENTA = null; guardar("sp_gmail", ""); error("err", ""); ver("vEntrada");
+  };
+  $("otroGm").addEventListener("click", usarOtra);
+  $("noOtra").addEventListener("click", usarOtra);
+  $("actOtra").addEventListener("click", usarOtra);
   $("ir").addEventListener("click", function () { if (gmail) guardar("sp_gmail", gmail); guardar("sp_permisos", "1"); });
+
+  // 2 · Activo: instalar según el equipo (Android: el aviso del navegador; iPhone: 3 pasos; computadora: 370d)
+  var promesa = null;
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); promesa = e; });
+  window.addEventListener("appinstalled", function () { instalada = true; $("actListo").classList.remove("oculto"); $("actInstalar").classList.add("oculto"); });
+  var verActivo = function (c) {
+    gmail = c.correo; ponCuentaEn("act", c);
+    $("actIos").classList.toggle("oculto", plataforma !== "ios"); $("actIco").classList.toggle("chico", plataforma === "ios");
+    $("actInstalar").classList.toggle("oculto", plataforma === "ios"); $("actListo").classList.add("oculto");
+    $("actNavegador").classList.toggle("oculto", plataforma !== "pc");
+    $("actTxt").textContent = plataforma === "pc" ? "Ábrela en su propia ventana, con su ícono en tu escritorio." : plataforma === "ios" ? "" : "Instala SP y ábrela desde su ícono, como cualquier app.";
+    $("actTxt").classList.toggle("oculto", plataforma === "ios");
+    ver("vActivo");
+  };
+  $("actInstalar").addEventListener("click", function () {
+    if (promesa) {
+      promesa.prompt();
+      promesa.userChoice.then(function (r) { promesa = null; if (r && r.outcome === "accepted") { $("actListo").classList.remove("oculto"); $("actInstalar").classList.add("oculto"); } });
+      return;
+    }
+    $("actTxt").textContent = plataforma === "pc" ? "En la barra de direcciones, toca el ícono de instalar (o ⋮ → «Instalar SP»)." : "Toca ⋮ arriba a la derecha y luego «Instalar app» o «Agregar a pantalla principal».";
+  });
+  $("actNavegador").addEventListener("click", function () { verSi(gmail, false); });
 
   $("copiar").addEventListener("click", function () {
     var b = $("copiar"), m = $("linkM"), link = aqui(gmail);
@@ -346,7 +495,6 @@
 
   // Consultar mi pedido (diseño 190)
   var abrirConsulta = function (e) { if (e) $("cGm").value = e; $("cRes").innerHTML = ""; error("cErr", ""); ver("vConsultar"); };
-  $("aConsultar").addEventListener("click", function () { abrirConsulta($("gm").value.trim().toLowerCase()); });
   $("noConsultar").addEventListener("click", function () { abrirConsulta(gmail); });
   $("cVolver").addEventListener("click", function () { ver("vEntrada"); });
   var res = function (clase, sello, html) { $("cRes").innerHTML = '<div class="aviso ' + clase + '"><span class="sello">' + sello + "</span><div>" + html + "</div></div>"; };
@@ -371,24 +519,16 @@
     }, function () { $("cIr").disabled = false; error("cErr", "No pudimos conectar. Revisa tu internet e intenta de nuevo."); });
   });
 
-  // Instalar
-  var promesa = null, instalada = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
-  var ua = navigator.userAgent || "", esIos = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); promesa = e; if (!instalada) $("instala").classList.remove("oculto"); });
-  window.addEventListener("appinstalled", function () { instalada = true; $("instala").classList.add("oculto"); });
-  $("instalar").addEventListener("click", function () {
-    if (promesa) { promesa.prompt(); promesa.userChoice.then(function () { promesa = null; $("instala").classList.add("oculto"); }); return; }
-    $("instalaT").textContent = "Toca Compartir y luego «Agregar a inicio».";
-    $("instalar").classList.add("oculto");
-  });
-  if (esIos && !instalada) { $("instala").classList.remove("oculto"); $("instalaT").textContent = "Compartir → «Agregar a inicio»"; $("instalar").textContent = "Cómo"; }
   if ("serviceWorker" in navigator) { try { navigator.serviceWorker.register("/sw.js").catch(function () {}); } catch (e) {} }
 
-  // Al abrir: el Gmail del link o el recordado en este celular
-  var gm0 = ""; try { gm0 = (new URLSearchParams(location.search).get("gm") || "").trim().toLowerCase(); } catch (e) {}
+  // Al abrir: «Usar otra cuenta» desde la App (?otra=1) olvida el Gmail; si no, el ya comprobado en este celular entra
+  // como hoy. El Gmail del link (?gm=) solo es la pista para Google.
+  var gm0 = "", otra = false;
+  try { var q0 = new URLSearchParams(location.search); gm0 = (q0.get("gm") || "").trim().toLowerCase(); otra = q0.get("otra") === "1"; } catch (e) {}
+  if (otra) { guardar("sp_gmail", ""); try { history.replaceState(null, "", "/"); } catch (e) {} }
   var recordado = leer("sp_gmail");
-  if (valido(gm0)) { $("gm").value = gm0; $("aPedir").href = linkPedir(gm0); }
-  else if (valido(recordado)) verSi(recordado, true);
+  if (!otra && !valido(gm0) && valido(recordado)) verSi(recordado, true);
+  else ver("vEntrada");
 
   // ---- Punto 227 (diseño 364): los avisos de SHAP en este celular ----
   // Todo el código va aquí (nada de otro sitio). La ficha la firmó SP APP: un solo uso, 10 minutos, ligada al Gmail.
@@ -456,9 +596,11 @@
   }
 
   // Dentro de WhatsApp, Instagram, Facebook u otro navegador de una app
-  if (/FBAN|FBAV|FB_IAB|FBIOS|Instagram|WhatsApp|Line\/|Snapchat|TikTok|musical_ly|; wv\)/i.test(ua)) {
+  // 370c: en iPhone, la app de Gmail (y Google) abren el link en su propio navegador, sin «Safari/» en su firma
+  var iosDentro = esIos && !instalada && (/GSA\/|Gmail/i.test(ua) || !/Safari\//.test(ua));
+  if (iosDentro || /FBAN|FBAV|FB_IAB|FBIOS|Instagram|WhatsApp|Line\/|Snapchat|TikTok|musical_ly|; wv\)/i.test(ua)) {
     var link = aqui(valido(gm0) ? gm0 : recordado);
-    var nom = /Instagram/i.test(ua) ? "Instagram" : /FBAN|FBAV|FB_IAB|FBIOS/i.test(ua) ? "Facebook" : /TikTok|musical_ly/i.test(ua) ? "TikTok" : /WhatsApp/i.test(ua) ? "WhatsApp" : "Esta app";
+    var nom = /Instagram/i.test(ua) ? "Instagram" : /FBAN|FBAV|FB_IAB|FBIOS/i.test(ua) ? "Facebook" : /TikTok|musical_ly/i.test(ua) ? "TikTok" : /WhatsApp/i.test(ua) ? "WhatsApp" : iosDentro ? "Gmail" : "esta app";
     Array.prototype.forEach.call(document.querySelectorAll(".appNom"), function (x) { x.textContent = nom; });
     if (/Android/i.test(ua)) {
       var intent = "intent://" + link.replace(/^https:\/\//, "") + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(link) + ";end";
