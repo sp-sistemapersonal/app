@@ -12,8 +12,9 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   const u = new URL(e.request.url);
   if (e.request.method !== "GET" || u.origin !== location.origin) return;
-  // Punto 229: la puerta de SP CORE (/core/) tiene su propio service worker; esta no la toca
-  if (u.pathname.indexOf("/core/") === 0 || u.pathname === "/core") return;
+  // Puntos 229 y 232: las puertas de SP CORE (/core/) y de SP APP PRUEBA (/prueba/) tienen su propio service worker, y
+  // /prueba-entrada/ es otra página: esta no las toca
+  if (/^\/(core|prueba|prueba-entrada)(\/|$)/.test(u.pathname)) return;
   // Una página abierta con ?gm= no se guarda: la cáscara siempre es «/»
   const clave = e.request.mode === "navigate" ? "/" : u.pathname;
   if (!CASCARA.includes(clave)) return;

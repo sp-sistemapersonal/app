@@ -272,10 +272,11 @@ body.limpio .cabeza { display: none; }
   // Punto 232 (diseño 377). APP: la dirección /exec de SP APP CORE (la pone tools/armar_puerta.py desde un archivo
   // local que no va a git). SP WEB revisa la prueba de Google y dice solo si es o no la cuenta de SP CORE.
   // Esta puerta solo reconoce la cuenta: quien de verdad cuida la App es SP APP CORE (SP_CORE_CUENTA).
+  // (tools/armar_puerta.py arma con esta misma parte la puerta de SP APP PRUEBA, /prueba: diseño 379)
   var APP = "https://script.google.com/macros/s/AKfycbxDwX8B97xtc1hO9yHQ_30_iPhGDh0msX4kIfhKtF85V_kVOEzChoJud33P4ZlwVMA7/exec";
   var WEB = "https://script.google.com/macros/s/AKfycbyDY7e6pd_-rVcpRUT7Uzsd-2z3gxoo5sZZxbMxWU5VzJvTRqtM34zCwa3QulXBTQ_jfA/exec", CLAVE = "sp_core_gmail", GCLI = "", gListo = false, cuenta = null;
   var $ = function (id) { return document.getElementById(id); };
-  var VISTAS = ["vEntrada", "vActivo", "vSi", "vNo", "vAndroid", "vIos"];
+  var VISTAS = ["vEntrada", "vActivo", "vSi", "vNo", "vAndroid", "vIos"], IRA = "";   // IRA: «?m=SHAP» si se entra por un aviso
   var ver = function (v) { VISTAS.forEach(function (k) { $(k).classList.toggle("oculto", k !== v); }); window.scrollTo(0, 0); };
   var valido = function (e) { return /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(e) && e.length <= 130; };
   var guardar = function (v) { try { if (v) localStorage.setItem(CLAVE, v); else localStorage.removeItem(CLAVE); } catch (e) {} };
@@ -292,7 +293,7 @@ body.limpio .cabeza { display: none; }
   var verSi = function (e) {
     var ok = valido(e) && /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(APP);
     $("siGm").textContent = e; $("ir").classList.toggle("apagado", !ok);
-    $("ir").href = ok ? "https://accounts.google.com/AccountChooser?Email=" + e.replace(/\+/g, "%2B") + "&continue=" + APP : "#";
+    $("ir").href = ok ? "https://accounts.google.com/AccountChooser?Email=" + e.replace(/\+/g, "%2B") + "&continue=" + (IRA ? encodeURIComponent(APP + IRA) : APP) : "#";
     ver("vSi");
   };
 
@@ -367,13 +368,16 @@ body.limpio .cabeza { display: none; }
       else if (espera >= 15000) { clearInterval(gReloj); error(NO_GOOGLE); }
     }, 250);
   };
-  fetch(WEB + "?api=datos", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
+  var VAPID = "", datos = fetch(WEB + "?api=datos", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
     if (d && /^[\w-]+\.apps\.googleusercontent\.com$/.test(String(d.google || ""))) GCLI = d.google;
+    if (d && /^[A-Za-z0-9_-]{87}$/.test(String(d.vapid || ""))) VAPID = d.vapid;
   }).catch(function () {});
   var usarOtra = function () { try { google.accounts.id.disableAutoSelect(); } catch (x) {} cuenta = null; guardar(""); entrada(); };
   ["actOtra", "siOtra", "noOtra"].forEach(function (k) { $(k).addEventListener("click", usarOtra); });
 
   if ("serviceWorker" in navigator) { try { navigator.serviceWorker.register("/core/sw.js", { scope: "/core/" }).catch(function () {}); } catch (e) {} }
+
+  var porAviso = false;
 
   // Al abrir: dentro de otra app, a Chrome o Safari; ya instalada y con la cuenta reconocida, directo a entrar
   var iosDentro = esIos && !instalada && (/GSA\/|Gmail/i.test(ua) || !/Safari\//.test(ua));
@@ -392,7 +396,8 @@ body.limpio .cabeza { display: none; }
         try { navigator.clipboard.writeText(link).then(function () { $("copiarI").textContent = "Link copiado ✓"; }, aMano); } catch (e) { aMano(); }
       });
     }
-  } else if (instalada && leer()) verSi(leer());
+  } else if (porAviso) return;
+  else if (instalada && leer()) verSi(leer());
   else entrada();
 })();
 </script>

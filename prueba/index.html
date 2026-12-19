@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#06090F">
+<title>SP PRUEBA</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="SP PRUEBA: aquí se prueba lo nuevo, con datos de prueba.">
+<link rel="manifest" href="/prueba/manifest.webmanifest">
+<link rel="icon" href="/prueba/iconos/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/prueba/iconos/apple-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SP PRUEBA">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* SP fase 2 · diseño 52 (pantalla 3) con el estilo del login */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #06090F; color: #e8eaf0; font-family: Inter, sans-serif; font-size: 14px; min-height: 100vh; }
+  button { font-family: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+  .esp { position: relative; min-height: 100vh; min-height: 100dvh; overflow: hidden; display: flex; flex-direction: column; align-items: center; padding: calc(36px + env(safe-area-inset-top, 0)) 22px calc(28px + env(safe-area-inset-bottom, 0)); }
+  .fondo { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .halo { position: absolute; top: -40px; left: 50%; width: 420px; height: 320px; margin-left: -210px; border-radius: 50%; background: radial-gradient(ellipse, rgba(245,195,68,.26), rgba(212,175,55,.08) 40%, transparent 72%); filter: blur(40px); animation: respirar 6s ease-in-out infinite; }
+  .rayos { position: absolute; top: -140px; left: 50%; width: 560px; height: 560px; margin-left: -280px; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0 8%, rgba(245,195,68,.09) 10%, transparent 13% 25%, rgba(245,195,68,.07) 28%, transparent 31% 45%, rgba(245,195,68,.09) 48%, transparent 51% 70%, rgba(245,195,68,.07) 73%, transparent 76%); animation: girar 60s linear infinite; -webkit-mask-image: radial-gradient(circle, #000 20%, transparent 65%); mask-image: radial-gradient(circle, #000 20%, transparent 65%); }
+  .polvo i { position: absolute; bottom: -10px; width: 3px; height: 3px; border-radius: 50%; background: #FFE088; box-shadow: 0 0 6px 1px rgba(245,195,68,.9); opacity: 0; animation: subir linear infinite; }
+  .capa { position: relative; z-index: 1; width: 100%; max-width: 420px; display: flex; flex-direction: column; flex: 1; }
+  .anillo { position: relative; display: block; width: 76px; height: 76px; margin: 26px auto 20px; padding: 2px; border-radius: 22px; background: conic-gradient(from var(--ang, 0deg), #7a5c12, #FFE088, #D4AF37, #7a5c12, #F5C344, #7a5c12); animation: angulo 6s linear infinite; box-shadow: 0 0 30px rgba(245,195,68,.55), 0 0 60px rgba(212,175,55,.25); }
+  .anillo span { position: relative; width: 100%; height: 100%; border-radius: 20px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 30% 25%, #2a2f3b, #0d121b 75%); font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 22px; color: #FFE088; text-shadow: 0 0 12px rgba(255,224,136,.9), 0 0 26px rgba(245,195,68,.6); }
+  .anillo span::after { content: ""; position: absolute; top: 0; left: 0; width: 60%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,240,200,.35), transparent); transform: translateX(-150%) skewX(-20deg); animation: brillo 3.5s ease-in-out infinite .5s; }
+  .marca { text-align: center; font-family: "JetBrains Mono", monospace; font-size: 10.5px; letter-spacing: .24em; color: #94a3b8; text-transform: uppercase; }
+  .oro { background: linear-gradient(100deg, #f1e7c8 0%, #F5C344 30%, #FFF4CC 45%, #D4AF37 60%, #FFE088 80%, #f1e7c8 100%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: oroFluye 5s linear infinite; filter: drop-shadow(0 0 12px rgba(245,195,68,.35)); }
+  .tit { text-align: center; font-size: 25px; line-height: 32px; font-weight: 600; letter-spacing: -.02em; margin-top: 8px; }
+  .linea { height: 2px; width: 70px; margin: 12px auto 0; border-radius: 9px; background: linear-gradient(to right, transparent, #F5C344, transparent); box-shadow: 0 0 10px rgba(245,195,68,.9); animation: lineaL 3s ease-in-out infinite; }
+  .txt { text-align: center; color: #94a3b8; font-size: 13.5px; line-height: 20px; margin-top: 12px; }
+  .yo { margin: 16px auto 0; display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: rgba(20,24,33,.7); border: 1px solid rgba(212,175,55,.4); box-shadow: 0 0 16px -4px rgba(245,195,68,.5); font-size: 12px; color: #cbd5e1; align-self: center; }
+  .yo .led { width: 7px; height: 7px; border-radius: 50%; background: #F5C344; box-shadow: 0 0 8px #F5C344; animation: pulso 2s ease-in-out infinite; }
+  .yo b { color: #FFE088; font-weight: 600; }
+  .lista { margin-top: 22px; display: flex; flex-direction: column; gap: 10px; }
+  .it { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border-radius: 14px; background: linear-gradient(180deg, rgba(212,175,55,.06), rgba(10,14,23,.85)); border: 1px solid rgba(212,175,55,.25); }
+  .it .ib { width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: rgba(245,195,68,.08); border: 1px solid rgba(245,195,68,.35); color: #FFE088; box-shadow: 0 0 10px rgba(245,195,68,.3); }
+  .it b { display: block; font-size: 13px; } .it small { display: block; font-size: 11.5px; color: #94a3b8; line-height: 16px; margin-top: 2px; }
+  .abajo { margin-top: auto; padding-top: 22px; display: flex; flex-direction: column; gap: 10px; }
+  .crear { position: relative; overflow: hidden; height: 52px; border-radius: 14px; background: linear-gradient(90deg, #DFB743, #F2CE5E, #C99E2A); color: #2a2100; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 6px 26px rgba(245,195,68,.5), 0 0 50px -10px rgba(245,195,68,.6), inset 0 1px 1px rgba(255,255,255,.7); animation: latirB 2.8s ease-in-out infinite; }
+  .crear::after { content: ""; position: absolute; top: 0; left: 0; width: 60%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent); transform: translateX(-150%) skewX(-20deg); animation: brillo 4s ease-in-out infinite; }
+  .crear:disabled { filter: grayscale(.7) brightness(.7); animation: none; }
+  .fino { font-size: 11px; color: #64748b; text-align: center; line-height: 15px; }
+  .barra { height: 6px; border-radius: 9px; background: rgba(255,255,255,.07); overflow: hidden; margin-top: 26px; }
+  .barra i { display: block; height: 100%; width: 4%; background: linear-gradient(90deg, #c99e2a, #f2ce5e); box-shadow: 0 0 12px rgba(242,202,80,.6); transition: width .6s ease; }
+  .pasos { margin-top: 24px; display: flex; flex-direction: column; gap: 15px; }
+  .ps { display: flex; gap: 12px; align-items: center; font-size: 13.5px; color: #94a3b8; }
+  .ps .e { width: 24px; height: 24px; border-radius: 50%; border: 2px solid rgba(255,255,255,.15); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: transparent; }
+  .ps.ok { color: #e8eaf0; } .ps.ok .e { background: #34d399; border-color: #34d399; color: #053; box-shadow: 0 0 10px rgba(52,211,153,.6); }
+  .ps.va { color: #FFE088; } .ps.va .e { border-color: rgba(242,202,80,.25); border-top-color: #F5C344; animation: girar .9s linear infinite; }
+  .drive { margin-top: 22px; padding: 12px; border-radius: 14px; border: 1px dashed rgba(61,225,252,.4); background: rgba(61,225,252,.05); font-size: 12px; color: #cbd5e1; line-height: 17px; }
+  .drive b { color: #3de1fc; }
+  .err { margin-top: 18px; padding: 12px; border-radius: 14px; border: 1px solid rgba(248,113,113,.45); background: rgba(248,113,113,.07); color: #fecaca; font-size: 12.5px; line-height: 18px; }
+  .oculto { display: none !important; }
+  @property --ang { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+  @keyframes angulo { to { --ang: 360deg; } }
+  @keyframes oroFluye { to { background-position: -250% 0; } }
+  @keyframes brillo { 0%, 55% { transform: translateX(-150%) skewX(-20deg); } 100% { transform: translateX(260%) skewX(-20deg); } }
+  @keyframes latirB { 50% { box-shadow: 0 8px 34px rgba(245,195,68,.7), 0 0 70px -6px rgba(245,195,68,.75), inset 0 1px 1px rgba(255,255,255,.7); } }
+  @keyframes lineaL { 50% { width: 120px; opacity: .7; } }
+  @keyframes pulso { 50% { opacity: .4; } }
+  @keyframes girar { to { transform: rotate(360deg); } }
+  @keyframes respirar { 50% { opacity: .6; transform: scale(1.08); } }
+  @keyframes subir { 0% { transform: translateY(0) scale(.6); opacity: 0; } 10% { opacity: .9; } 80% { opacity: .5; } 100% { transform: translateY(-110vh) scale(1.1); opacity: 0; } }
+/* Lo propio de la puerta (diseño 191), con los mismos colores y medidas de la App */
+.ic { display: inline-flex; flex-shrink: 0; vertical-align: -3px; }
+.ic svg { display: block; width: 100%; height: 100%; }
+.cabeza { display: flex; align-items: center; gap: 12px; text-align: left; }
+.cabeza .anillo { width: 50px; height: 50px; margin: 0; flex-shrink: 0; border-radius: 15px; }
+.cabeza .anillo span { border-radius: 13px; font-size: 19px; }
+.cabeza b { display: block; font-size: 15px; font-weight: 700; }
+.cabeza small { display: block; margin-top: 2px; font-size: 12px; color: #94a3b8; }
+.vista { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
+.grande { font-size: 25px; line-height: 32px; font-weight: 600; letter-spacing: -.02em; }
+.sub { color: #94a3b8; font-size: 13.5px; line-height: 20px; }
+.et { display: block; margin-bottom: 6px; font-size: 12px; font-weight: 600; color: #e2e8f0; }
+.caja { width: 100%; height: 50px; padding: 0 14px; border-radius: 12px; background: rgba(6,9,15,.85); border: 1px solid #1E2638; color: #fff; font: 500 16px Inter, sans-serif; outline: 0; }
+.caja:focus { border-color: rgba(245,195,68,.7); }
+.crear { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; text-decoration: none; font-size: 15px; font-weight: 700; }
+.crear.apagado { filter: grayscale(.7) brightness(.7); pointer-events: none; }
+.borde { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; padding: 8px 12px; border-radius: 14px; border: 1px solid rgba(212,175,55,.5); background: transparent; color: #FFE088; font: 600 14px Inter, sans-serif; text-decoration: none; text-align: center; }
+.blanco { background: #fff; color: #1f2937; border-color: #fff; }
+.blanco .g { color: #4285F4; font-weight: 800; }
+.enl { color: #F5C344; font-weight: 600; text-decoration: underline; background: none; border: 0; cursor: pointer; font-size: inherit; font-family: inherit; }
+.centro { text-align: center; font-size: 13px; color: #94a3b8; line-height: 22px; }
+.aviso { padding: 12px 14px; border-radius: 12px; font-size: 13.5px; line-height: 20px; }
+.aviso b { color: #fff; word-break: break-word; }
+.aviso.si { background: rgba(16,88,56,.32); border: 1px solid rgba(74,222,128,.32); color: #bbf0d0; }
+.aviso.no { background: rgba(120,84,10,.3); border: 1px solid rgba(245,195,68,.32); color: #f5d98a; }
+.aviso.mal { background: rgba(120,20,20,.3); border: 1px solid rgba(248,113,113,.34); color: #fecaca; }
+.aviso.azul { background: rgba(30,50,90,.4); border: 1px solid rgba(125,170,235,.34); color: #cfe0ff; }
+.sello { display: inline-block; margin-bottom: 6px; font: 700 11px "JetBrains Mono", monospace; letter-spacing: .06em; }
+.otro { border: 1px solid rgba(125,170,235,.34); border-radius: 12px; background: rgba(10,14,23,.6); }
+.otro summary { cursor: pointer; padding: 13px 14px; font-size: 14px; font-weight: 700; color: #cfe0ff; }
+.otro .sal { display: grid; grid-template-columns: 28px 1fr; gap: 10px; padding: 0 14px 12px; font-size: 13px; line-height: 19px; color: #cbd5e1; }
+.otro .sal b { color: #fff; word-break: break-word; }
+.otro .n { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(245,195,68,.16); color: #F5C344; font-weight: 700; font-size: 12px; }
+.otro .borde { min-height: 40px; margin-top: 8px; width: auto; display: inline-flex; font-size: 13px; }
+.otro a.borde { display: block; word-break: break-word; line-height: 22px; }
+.linkM { padding: 8px 10px; border-radius: 9px; border: 1px dashed rgba(212,175,55,.5); font: 12px/17px "JetBrains Mono", monospace; word-break: break-all; color: #fff; user-select: all; }
+.instala { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; border: 1px solid rgba(212,175,55,.3); background: rgba(10,14,23,.6); }
+.instala .tx { flex: 1; min-width: 0; font-size: 12px; line-height: 16px; color: #94a3b8; }
+.instala .tx b { display: block; font-size: 13px; color: #fff; }
+.instala .anillo { width: 38px; height: 38px; margin: 0; flex-shrink: 0; border-radius: 11px; }
+.instala .anillo span { border-radius: 9px; font-size: 14px; }
+.instala button { flex-shrink: 0; padding: 8px 14px; border-radius: 10px; background: #F2CE5E; color: #2a2100; font-weight: 700; font-size: 13px; }
+.giro { width: 46px; height: 46px; margin: 60px auto 0; border-radius: 50%; border: 3px solid rgba(245,195,68,.2); border-top-color: #F5C344; animation: girar .9s linear infinite; }
+.capa { padding-bottom: 8px; }
+/* Diseño 207: las 3 pantallas de Google, antes de entrar */
+.perm { padding: 16px; border-radius: 16px; border: 1px solid rgba(212,175,55,.45); background: rgba(10,14,23,.7); text-align: left; }
+.perm-k { display: block; font: 700 11.5px Inter, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #F5C344; }
+.perm-t { display: block; margin-top: 6px; font-size: 17px; color: #fff; }
+.perm-s { margin-top: 2px; font-size: 13.5px; color: #94a3b8; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.paso { display: grid; grid-template-columns: 30px 1fr; gap: 10px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+.paso .n { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(245,195,68,.6); color: #F5C344; font-weight: 700; font-size: 13px; }
+.paso b { color: #fff; font-size: 14.5px; }
+.paso p { margin-top: 2px; font-size: 13.5px; line-height: 19px; color: #94a3b8; }
+.paso em { font-style: normal; font-weight: 700; color: #F5C344; }
+.gbt { display: inline-block; margin-top: 6px; padding: 5px 14px; border-radius: 6px; background: #4285F4; color: #fff; font-size: 13px; font-weight: 700; }
+.gbt.mayus { text-transform: uppercase; letter-spacing: .02em; }
+.para { margin-top: 12px; }
+.para summary { cursor: pointer; color: #F5C344; font-weight: 700; font-size: 13.5px; }
+.para ul { list-style: none; margin-top: 8px; padding: 0; }
+.para li { position: relative; padding: 4px 0 4px 22px; font-size: 13px; line-height: 18px; color: #cbd5e1; }
+.para li::before { content: "✓"; position: absolute; left: 2px; color: #5ee596; font-weight: 700; }
+.para li b { color: #fff; }
+.perm-v { margin-top: 10px; font-size: 13px; line-height: 19px; color: #5ee596; }
+.perm-enl { text-decoration: none; padding: 10px 12px; border: 1px dashed rgba(245,195,68,.5); border-radius: 12px; line-height: 19px; }
+/* Punto 227 (diseño 364): permitir los avisos de SHAP en este celular */
+.av-lista { margin: 0; padding: 12px 0 0 18px; }
+.av-lista li { padding: 2px 0; font-size: 13px; line-height: 19px; color: #cbd5e1; }
+.av-nota { text-align: center; font-size: 12px; color: #94a3b8; }
+.av-tit { display: block; font-size: 17px; color: #fff; font-weight: 700; padding-bottom: 4px; }
+/* Punto 232 (diseño 372; 370c y 370d): comprobar el acceso con Google e instalar */
+body.limpio .cabeza { display: none; }
+.v372 { align-items: center; text-align: center; margin-top: 0; min-height: calc(100vh - 40px); min-height: calc(100dvh - 40px); }
+.v372 .arriba { flex: 1; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding-top: 24px; }
+.v372 .abajo { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; padding-bottom: 8px; }
+.icoSP { position: relative; width: 104px; height: 104px; border-radius: 28px; background: #0E1422; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 90px 40px rgba(212,175,55,.06); flex-shrink: 0; }
+.icoSP i { position: absolute; inset: 9px; border-radius: 50%; border: 1.5px solid rgba(212,175,55,.6); }
+.icoSP i::before { content: ""; position: absolute; inset: 9px; border-radius: 50%; border: 1px dashed rgba(212,175,55,.5); }
+.icoSP i::after { content: ""; position: absolute; top: -4px; left: 50%; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: #F5C344; }
+.icoSP b { position: relative; font: 800 34px Inter, sans-serif; letter-spacing: -.03em; color: #F2CE5E; }
+.icoSP.chico { width: 60px; height: 60px; border-radius: 17px; }
+.icoSP.chico i { inset: 5px; } .icoSP.chico i::before { inset: 5px; } .icoSP.chico b { font-size: 20px; }
+.t372 { font-size: 28px; line-height: 34px; font-weight: 800; letter-spacing: -.02em; color: #fff; }
+.t372 em { font-style: normal; color: #F2CE5E; }
+.s372 { max-width: 330px; color: #94a3b8; font-size: 15px; line-height: 22px; }
+.cuenta { width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; border: 1px solid #1E2638; background: rgba(14,20,34,.85); text-align: left; }
+.cuenta .ini { width: 42px; height: 42px; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #7C3AED; color: #fff; font-weight: 700; font-size: 17px; }
+.cuenta.no .ini { background: #16A34A; }
+.cuenta .tx { flex: 1; min-width: 0; }
+.cuenta .tx b { display: block; color: #fff; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cuenta .tx small { display: block; margin-top: 2px; color: #94a3b8; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cuenta .ok { color: #4ADE80; flex-shrink: 0; }
+.pasos3 { width: 100%; padding: 4px 14px; border-radius: 16px; border: 1px solid #1E2638; background: rgba(14,20,34,.85); text-align: left; }
+.pasos3 .p { display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.06); font-size: 14.5px; line-height: 20px; color: #e2e8f0; }
+.pasos3 .p:last-child { border-bottom: 0; }
+.pasos3 .p b { color: #fff; }
+.pasos3 .n { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(245,195,68,.14); color: #F5C344; font-weight: 700; font-size: 13px; }
+.pasos3 .k { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; padding: 0 4px; margin: 0 3px; border-radius: 7px; background: #1B2436; color: #60A5FA; font-weight: 700; vertical-align: middle; }
+.gHueco { width: 100%; min-height: 52px; display: flex; justify-content: center; }
+.btnG { width: 100%; min-height: 52px; display: flex; align-items: center; justify-content: center; gap: 10px; border: 0; border-radius: 999px; background: #fff; color: #1f2937; font: 700 16px Inter, sans-serif; cursor: pointer; }
+.btnG svg { width: 20px; height: 20px; }
+.btnG[disabled] { cursor: default; }
+.btnOro { width: 100%; min-height: 52px; border: 0; border-radius: 16px; background: #F2CE5E; color: #2a2100; font: 700 16px Inter, sans-serif; cursor: pointer; }
+.enl2 { padding: 4px; border: 0; background: none; color: #cbd5e1; font: 500 14px Inter, sans-serif; text-decoration: underline; cursor: pointer; }
+.nota372 { font-size: 13px; line-height: 19px; color: #94a3b8; }
+.rojo372 { width: 100%; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(248,113,113,.4); background: rgba(120,20,20,.18); color: #fecaca; font-size: 14px; line-height: 20px; text-align: left; }
+.v372 .aviso { width: 100%; text-align: left; }
+/* Punto 232 (diseño 377): la puerta de SP PRUEBA, como la de los clientes (372) pero con su ícono de laureles y estrella */
+.icoCore { width: 104px; height: 104px; border-radius: 28px; display: block; flex-shrink: 0; box-shadow: 0 0 90px 40px rgba(212,175,55,.06); }
+.icoCore.chico { width: 60px; height: 60px; border-radius: 17px; }
+</style>
+</head>
+<body>
+<div class="esp">
+  <div class="fondo"><div class="rayos"></div><div class="halo"></div></div>
+  <div class="capa">
+    <!-- Punto 232 (diseño 377): la puerta de SP PRUEBA. 1 · La cuenta se elige con Google; SP WEB responde solo sí o no -->
+    <div class="vista v372" id="vEntrada">
+      <div class="arriba">
+        <img class="icoCore" src="/prueba/iconos/icono-192.png" alt="SP PRUEBA">
+        <h1 class="t372">Entra a <em>SP PRUEBA</em></h1>
+        <p class="s372">Elige la cuenta de Gmail Montana. Solo esa cuenta puede entrar.</p>
+      </div>
+      <div class="abajo">
+        <div class="aviso mal oculto" id="err" role="alert"></div>
+        <div class="gHueco" id="gBoton"><button type="button" class="btnG" id="gFalso" disabled><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.9 6.2C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>Continuar con Google</button></div>
+        <p class="nota372">Aquí se prueba lo nuevo, con datos de prueba</p>
+      </div>
+    </div>
+
+    <!-- 2 · Es la cuenta de SP PRUEBA: recién aquí se instala (Android, iPhone y computadora, como la de los clientes) -->
+    <div class="vista v372 oculto" id="vActivo">
+      <div class="arriba">
+        <img class="icoCore" id="actIco" src="/prueba/iconos/icono-192.png" alt="SP PRUEBA">
+        <h1 class="t372">Tu acceso está <em>activo</em></h1>
+        <div class="cuenta"><span class="ini" id="actIni"></span><span class="tx"><b id="actNom"></b><small id="actMail"></small></span><span class="ok"><span class="ic " style="width:22px;height:22px"><svg viewBox="0 0 960 960" fill="currentColor" aria-hidden="true"><path d="M385.5 706.5 174.5 496.0 228.5 441.5 385.5 598.5 731.5 253.0 785.5 307.0Z"/></svg></span></span></div>
+        <p class="s372" id="actTxt">Instala SP PRUEBA y ábrela desde su ícono.</p>
+        <div class="pasos3 oculto" id="actIos">
+          <div class="p"><span class="n">1</span><span>Toca <span class="k">⬆</span><b>Compartir</b>, abajo en Safari</span></div>
+          <div class="p"><span class="n">2</span><span>Elige <b>«Agregar a inicio»</b></span></div>
+          <div class="p"><span class="n">3</span><span>Toca <b>«Agregar»</b> y abre SP PRUEBA desde su ícono</span></div>
+        </div>
+        <div class="aviso si oculto" id="actListo"><span class="ic " style="width:16px;height:16px"><svg viewBox="0 0 960 960" fill="currentColor" aria-hidden="true"><path d="M389 693 195 500 246 448 389 591 714 267 765 318Z"/></svg></span> <b>Listo.</b> Abre SP PRUEBA desde su ícono.</div>
+      </div>
+      <div class="abajo">
+        <button class="btnOro" type="button" id="actInstalar">Instalar SP PRUEBA</button>
+        <button class="enl2 oculto" type="button" id="actNavegador">Seguir en el navegador</button>
+        <button class="enl2" type="button" id="actOtra">No es mi cuenta · Usar otra</button>
+      </div>
+    </div>
+
+    <!-- Entrar: al abrir SP PRUEBA ya instalada, o con «Seguir en el navegador» -->
+    <div class="vista v372 oculto" id="vSi">
+      <div class="arriba">
+        <img class="icoCore" src="/prueba/iconos/icono-192.png" alt="SP PRUEBA">
+        <h1 class="t372">Entra a <em>SP PRUEBA</em></h1>
+        <div class="aviso si"><span class="ic " style="width:16px;height:16px"><svg viewBox="0 0 960 960" fill="currentColor" aria-hidden="true"><path d="M389 693 195 500 246 448 389 591 714 267 765 318Z"/></svg></span> <b id="siGm"></b> tiene acceso.</div>
+      </div>
+      <div class="abajo">
+        <a class="btnG" style="text-decoration:none" id="ir" href="#" rel="noopener"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.9 6.2C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>Entrar con Google</a>
+        <button class="enl2" type="button" id="siOtra">Usar otra cuenta</button>
+      </div>
+    </div>
+
+    <!-- 3 · Otra cuenta -->
+    <div class="vista v372 oculto" id="vNo">
+      <div class="arriba">
+        <img class="icoCore chico" src="/prueba/iconos/icono-192.png" alt="SP PRUEBA">
+        <h1 class="t372">Esta cuenta no es la de prueba</h1>
+        <div class="cuenta no"><span class="ini" id="noIni"></span><span class="tx"><b id="noNom"></b><small id="noMail"></small></span></div>
+        <div class="rojo372">SP PRUEBA es solo para la cuenta de Gmail Montana. Elige esa cuenta.</div>
+      </div>
+      <div class="abajo">
+        <button class="btnG" type="button" id="noOtra"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.9 6.2C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>Elegir otra cuenta</button>
+      </div>
+    </div>
+
+    <!-- El link abierto dentro de otra app (Gmail, WhatsApp…): Android va a Chrome; iPhone, a Safari -->
+    <div class="vista oculto" id="vAndroid">
+      <div class="giro"></div>
+      <h1 class="grande oro" style="text-align:center">Abriendo en Chrome…</h1>
+      <p class="sub" style="text-align:center"><span class="appNom">Esta app</span> no deja abrir SP PRUEBA. Te llevamos a Chrome.</p>
+      <a class="crear" id="irChrome" href="#">Abrir en Chrome</a>
+    </div>
+    <div class="vista v372 oculto" id="vIos">
+      <div class="arriba">
+        <img class="icoCore chico" src="/prueba/iconos/icono-192.png" alt="SP PRUEBA">
+        <h1 class="t372">Ábrelo en <em>Safari</em></h1>
+        <p class="s372">Desde <span class="appNom">Gmail</span> no se puede instalar SP PRUEBA. Es un solo paso:</p>
+        <div class="pasos3">
+          <div class="p"><span class="n">1</span><span>Toca <span class="k">⋯</span> o <span class="k">↗</span> arriba o abajo</span></div>
+          <div class="p"><span class="n">2</span><span>Elige <b>«Abrir en Safari»</b></span></div>
+        </div>
+        <div class="linkM oculto" id="linkI"></div>
+      </div>
+      <div class="abajo">
+        <button class="btnOro" type="button" id="copiarI">Copiar el link</button>
+        <p class="nota372">o pégalo tú en Safari</p>
+      </div>
+    </div>
+    <!-- Punto 227 (diseño 364): permitir los avisos de SHAP. Se llega desde «Permitir avisos» de SHAP (#avisos=<ficha>) -->
+    <div class="vista oculto" id="vAvPedir">
+      <div class="perm">
+        <small class="perm-k">Avisos de SHAP · una sola vez en este celular</small>
+        <b class="perm-t">Permite que SP PRUEBA te avise</b>
+        <p class="perm-s">Tu celular te va a preguntar:</p>
+        <div class="paso"><span class="n">1</span><div><b>«¿Permitir notificaciones de SP PRUEBA?»</b><p>Toca:</p><span class="gbt">Permitir</span></div></div>
+        <ul class="av-lista">
+          <li>El aviso nunca dice el nombre del hábito.</li>
+          <li>No llega si ya marcaste el hábito ni en tu silencio de noche.</li>
+          <li>Lo apagas cuando quieras en SHAP → Ajustes.</li>
+        </ul>
+      </div>
+      <div class="aviso mal oculto" id="avErr" role="alert"></div>
+      <button class="crear" type="button" id="avPermitir">Permitir avisos</button>
+      <button class="borde blanco" type="button" id="avAhoraNo">Ahora no</button>
+    </div>
+    <div class="vista oculto" id="vAvListo">
+      <div class="aviso si"><span class="ic " style="width:16px;height:16px"><svg viewBox="0 0 960 960" fill="currentColor" aria-hidden="true"><path d="M389 693 195 500 246 448 389 591 714 267 765 318Z"/></svg></span> <b>Listo.</b> Este celular recibirá tus avisos de SHAP.</div>
+      <p class="av-nota">Para que lleguen en otro celular, enciéndelos también ahí.</p>
+      <button class="crear" type="button" id="avVolver1">Volver a SHAP</button>
+    </div>
+    <div class="vista oculto" id="vAvBloq">
+      <div class="aviso no">Bloqueaste los avisos de SP PRUEBA en este celular.</div>
+      <div class="perm">
+        <b class="av-tit">Cómo volver a permitirlos</b>
+        <div class="paso"><span class="n">1</span><div><b>Abre los ajustes de tu celular</b><p>Aplicaciones → SP PRUEBA (o Chrome) → Notificaciones.</p></div></div>
+        <div class="paso"><span class="n">2</span><div><b>Enciende «Permitir notificaciones»</b><p>Luego vuelve aquí y toca «Probar otra vez».</p></div></div>
+      </div>
+      <div class="aviso mal oculto" id="avErr2" role="alert"></div>
+      <button class="crear" type="button" id="avOtraVez">Probar otra vez</button>
+      <button class="borde blanco" type="button" id="avVolver2">Volver a SHAP</button>
+    </div>
+    <div class="vista oculto" id="vAvIos">
+      <div class="perm">
+        <small class="perm-k">En iPhone</small>
+        <b class="perm-t">Primero instala SP PRUEBA en tu pantalla de inicio</b>
+        <p class="perm-s">Apple solo deja avisar a las apps instaladas (iPhone con iOS 16.4 o más).</p>
+        <div class="paso"><span class="n">1</span><div><b>Toca «Compartir»</b><p>El cuadrado con la flecha, abajo en Safari.</p></div></div>
+        <div class="paso"><span class="n">2</span><div><b>Elige «Agregar a inicio»</b><p>Y toca «Agregar».</p></div></div>
+        <div class="paso"><span class="n">3</span><div><b>Abre SP PRUEBA desde su ícono</b><p>Ve a SHAP → Ajustes → Mis avisos y toca «Permitir avisos».</p></div></div>
+      </div>
+      <button class="borde blanco" type="button" id="avVolver3">Volver a SHAP</button>
+    </div>
+  </div>
+</div>
+<!-- La librería de Google para «Continuar con Google» (la única de afuera, como en la puerta de los clientes) -->
+<script src="https://accounts.google.com/gsi/client" async></script>
+<script>
+(function () {
+  // Punto 232 (diseño 377). APP: la dirección /exec de SP APP PRUEBA (la pone tools/armar_puerta.py desde un archivo
+  // local que no va a git). SP WEB revisa la prueba de Google y dice solo si es o no la cuenta de SP PRUEBA.
+  // Esta puerta solo reconoce la cuenta: quien de verdad cuida la App es SP APP PRUEBA (SP_PRUEBA_CUENTA).
+  // (tools/armar_puerta.py arma con esta misma parte la puerta de SP APP PRUEBA, /prueba: diseño 379)
+  var APP = "https://script.google.com/macros/s/AKfycbwRkr70MYfpCoJmr35aYnqyYHlY6xE8YTl8YlIKAH4hPPl9fhJ8bHkOuau9YNUxGfhW/exec";
+  var WEB = "https://script.google.com/macros/s/AKfycbyDY7e6pd_-rVcpRUT7Uzsd-2z3gxoo5sZZxbMxWU5VzJvTRqtM34zCwa3QulXBTQ_jfA/exec", CLAVE = "sp_prueba_gmail", GCLI = "", gListo = false, cuenta = null;
+  var $ = function (id) { return document.getElementById(id); };
+  var VISTAS = ["vEntrada", "vActivo", "vSi", "vNo", "vAndroid", "vIos"], IRA = "";   // IRA: «?m=SHAP» si se entra por un aviso
+  VISTAS = VISTAS.concat(["vAvPedir", "vAvListo", "vAvBloq", "vAvIos"]);
+  var ver = function (v) { VISTAS.forEach(function (k) { $(k).classList.toggle("oculto", k !== v); }); window.scrollTo(0, 0); };
+  var valido = function (e) { return /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(e) && e.length <= 130; };
+  var guardar = function (v) { try { if (v) localStorage.setItem(CLAVE, v); else localStorage.removeItem(CLAVE); } catch (e) {} };
+  var leer = function () { var v = ""; try { v = localStorage.getItem(CLAVE) || ""; } catch (e) {} return valido(v) ? v : ""; };
+  var error = function (t) { $("err").textContent = t || ""; $("err").classList.toggle("oculto", !t); };
+  var tapar = function (e) { var p = String(e).split("@"); return p.length === 2 ? (p[0].length > 6 ? p[0].slice(0, 6) : p[0].slice(0, 2)) + "…@" + p[1] : e; };
+  var ponCuenta = function (px, c) { var n = c.nombre || c.correo; $(px + "Ini").textContent = n.trim().charAt(0).toUpperCase(); $(px + "Nom").textContent = n; $(px + "Mail").textContent = tapar(c.correo); };
+
+  var ua = navigator.userAgent || "", esIos = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var instalada = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+  var plataforma = esIos ? "ios" : /Android/i.test(ua) ? "android" : "pc";
+
+  // Entrar: Google abre SP APP PRUEBA con esa cuenta
+  var verSi = function (e) {
+    var ok = valido(e) && /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(APP);
+    $("siGm").textContent = e; $("ir").classList.toggle("apagado", !ok);
+    $("ir").href = ok ? "https://accounts.google.com/AccountChooser?Email=" + e.replace(/\+/g, "%2B") + "&continue=" + (IRA ? encodeURIComponent(APP + IRA) : APP) : "#";
+    ver("vSi");
+  };
+
+  // Instalar, según el equipo
+  var promesa = null;
+  var yaInstalada = function () { $("actListo").classList.remove("oculto"); $("actInstalar").classList.add("oculto"); };
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); promesa = e; });
+  window.addEventListener("appinstalled", function () { instalada = true; yaInstalada(); });
+  var verActivo = function (c) {
+    var ios = plataforma === "ios", pc = plataforma === "pc";
+    ponCuenta("act", c);
+    $("actIos").classList.toggle("oculto", !ios); $("actIco").classList.toggle("chico", ios);
+    $("actInstalar").classList.toggle("oculto", ios); $("actListo").classList.add("oculto");
+    $("actNavegador").classList.toggle("oculto", !pc);
+    $("actTxt").textContent = pc ? "Ábrela en su propia ventana, con su ícono en tu escritorio." : "Instala SP PRUEBA y ábrela desde su ícono.";
+    $("actTxt").classList.toggle("oculto", ios);
+    ver("vActivo");
+  };
+  $("actInstalar").addEventListener("click", function () {
+    if (promesa) {
+      promesa.prompt();
+      promesa.userChoice.then(function (r) { promesa = null; if (r && r.outcome === "accepted") yaInstalada(); });
+      return;
+    }
+    $("actTxt").textContent = plataforma === "pc" ? "En la barra de direcciones, toca el ícono de instalar (o ⋮ → «Instalar SP PRUEBA»)." : "Toca ⋮ arriba a la derecha y luego «Instalar app» o «Agregar a pantalla principal».";
+  });
+  $("actNavegador").addEventListener("click", function () { if (cuenta) verSi(cuenta.correo); });
+
+  // La prueba de Google solo se lee aquí para mostrar la cuenta; la revisa SP WEB. Nunca se guarda.
+  var leerToken = function (t) {
+    try { var p = String(t).split(".")[1].replace(/-/g, "+").replace(/_/g, "/"); return JSON.parse(decodeURIComponent(escape(atob(p + "===".slice((p.length + 3) % 4))))); } catch (x) { return null; }
+  };
+  var revisar = function (idt, c) {
+    error("");
+    fetch(WEB, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ accion: "prueba", d: { idt: idt } }) }).then(function (r) { return r.json(); }).then(function (r) {
+      if (!r || r.ok !== true) { ver("vEntrada"); return error((r && r.error) || "No pudimos revisar tu cuenta. Intenta de nuevo en un momento."); }
+      cuenta = c;
+      if (r.prueba !== true) { guardar(""); ponCuenta("no", c); return ver("vNo"); }
+      guardar(c.correo);
+      if (instalada) verSi(c.correo); else verActivo(c);
+    }).catch(function () { ver("vEntrada"); error("No pudimos conectar. Revisa tu internet e intenta de nuevo."); });
+  };
+  var NO_GOOGLE = "No pudimos abrir Google. Recarga la página.";
+  var gIniciar = function () {
+    if (gListo || !GCLI || !window.google || !google.accounts || !google.accounts.id || $("vEntrada").classList.contains("oculto")) return;
+    gListo = true;
+    google.accounts.id.initialize({
+      client_id: GCLI, auto_select: false, cancel_on_tap_outside: true, context: "use", ux_mode: "popup", login_hint: leer() || undefined,
+      callback: function (r) {
+        var p = r && r.credential ? leerToken(r.credential) : null;
+        if (!p || !p.email) return error("No pudimos leer tu cuenta de Google. Intenta de nuevo.");
+        revisar(r.credential, { correo: String(p.email).toLowerCase(), nombre: String(p.name || "").replace(/\s+/g, " ").trim().slice(0, 80) });
+      }
+    });
+    var caja = $("gBoton"), falso = $("gFalso"), w = Math.max(200, Math.min(400, Math.round(caja.getBoundingClientRect().width) || 320));
+    caja.innerHTML = "";
+    google.accounts.id.renderButton(caja, { type: "standard", theme: "outline", size: "large", text: "continue_with", shape: "pill", logo_alignment: "center", width: w, locale: "es" });
+    setTimeout(function () {   // si Google no dibuja su botón, no queda un hueco mudo
+      if ($("vEntrada").classList.contains("oculto")) return;
+      var visto = Array.prototype.some.call(caja.querySelectorAll("iframe, [role=button]"), function (e) { return e.offsetHeight >= 30; });
+      if (!visto) { caja.innerHTML = ""; caja.appendChild(falso); error(NO_GOOGLE); }
+    }, 5000);
+  };
+  // El botón de Google se dibuja al mostrar la primera pantalla (necesita su ancho)
+  var gReloj = 0, entrada = function () {
+    error(""); ver("vEntrada"); clearInterval(gReloj);
+    if (gListo) return;
+    var espera = 0;
+    gReloj = setInterval(function () {
+      espera += 250; gIniciar();
+      if (gListo) clearInterval(gReloj);
+      else if (espera >= 15000) { clearInterval(gReloj); error(NO_GOOGLE); }
+    }, 250);
+  };
+  var VAPID = "", datos = fetch(WEB + "?api=datos", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
+    if (d && /^[\w-]+\.apps\.googleusercontent\.com$/.test(String(d.google || ""))) GCLI = d.google;
+    if (d && /^[A-Za-z0-9_-]{87}$/.test(String(d.vapid || ""))) VAPID = d.vapid;
+  }).catch(function () {});
+  var usarOtra = function () { try { google.accounts.id.disableAutoSelect(); } catch (x) {} cuenta = null; guardar(""); entrada(); };
+  ["actOtra", "siOtra", "noOtra"].forEach(function (k) { $(k).addEventListener("click", usarOtra); });
+
+  if ("serviceWorker" in navigator) { try { navigator.serviceWorker.register("/prueba/sw.js", { scope: "/prueba/" }).catch(function () {}); } catch (e) {} }
+
+  var porAviso = false;
+  // Los avisos de SHAP de SP APP PRUEBA: las mismas pantallas y el mismo código de la puerta de los clientes (punto 227)
+  porAviso = (function () {
+    var gmail = "", recordado = leer(), IR = "";
+    var error = function (id, t) { $(id).textContent = t || ""; $(id).classList.toggle("oculto", !t); };
+    var guardar = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
+    var enviar = function (accion, d) { return fetch(WEB, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ accion: accion, d: d }) }).then(function (r) { return r.json(); }); };
+    var destino = function () { return APP + (IR === "listo" ? "?m=SHAP&avisos=listo" : "?m=SHAP"); };
+    var linkApp = function (e) { return "https://accounts.google.com/AccountChooser?Email=" + e.replace(/\+/g, "%2B") + "&continue=" + encodeURIComponent(destino()); };
+  // ---- Punto 227 (diseño 364): los avisos de SHAP en este celular ----
+  // Todo el código va aquí (nada de otro sitio). La ficha la firmó SP APP: un solo uso, 10 minutos, ligada al Gmail.
+  var FICHA = "", AV_GM = "";
+  var b64aBytes = function (s) { s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
+  var aShap = function (listo) {
+    IR = listo ? "listo" : "shap";
+    var e = valido(AV_GM) ? AV_GM : (valido(gmail) ? gmail : recordado);
+    var ir = function () { if (APP && valido(e)) location.href = linkApp(e); else if (APP) location.href = destino(); else verSi(e, true); };
+    if (APP) ir(); else datos.then(ir, ir);
+  };
+  var avError = function (id, t) { error(id, t); };
+  var soportaAvisos = function () { return "serviceWorker" in navigator && "PushManager" in window && "Notification" in window; };
+  var avSuscribir = function (idErr) {
+    var b = $("avPermitir"), b2 = $("avOtraVez"); b.disabled = true; b2.disabled = true;
+    var fin = function (t) { b.disabled = false; b2.disabled = false; if (t) avError(idErr, t); };
+    datos.then(function () {
+      if (!VAPID) return fin("Los avisos todavía no están listos. Intenta más tarde.");
+      return navigator.serviceWorker.register("/prueba/sw.js", { scope: "/prueba/" }).then(function () { return navigator.serviceWorker.ready; }).then(function (reg) {
+        return reg.pushManager.getSubscription().then(function (s) { return s || reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64aBytes(VAPID) }); });
+      }).then(function (sub) {
+        var j = sub.toJSON();
+        return enviar("avisos", { ficha: FICHA, sub: { endpoint: j.endpoint, keys: { p256dh: (j.keys || {}).p256dh, auth: (j.keys || {}).auth } } });
+      }).then(function (r) {
+        if (r && r.ok) { fin(""); guardar("sp_avisos", "1"); ver("vAvListo"); }
+        else fin((r && r.error) || "No pudimos activar los avisos. Intenta de nuevo.");
+      });
+    }).catch(function () { fin("No pudimos activar los avisos. Revisa tu internet e intenta de nuevo."); });
+  };
+  var avPedir = function (idErr) {
+    error(idErr, "");
+    if (!soportaAvisos()) return esIos && !instalada ? ver("vAvIos") : avError(idErr, "Este navegador no puede recibir avisos. Ábrelo en Chrome.");
+    var p = Notification.permission;
+    if (p === "granted") return avSuscribir(idErr);
+    if (p === "denied") return ver("vAvBloq");
+    var hecho = false;   // (unos navegadores responden por la función y otros por la promesa: se sigue una sola vez)
+    var seguir = function (x) { if (hecho) return; hecho = true; if (x === "granted") avSuscribir(idErr); else if (x === "denied") ver("vAvBloq"); };
+    var r = Notification.requestPermission(seguir);
+    if (r && r.then) r.then(seguir);
+  };
+  $("avPermitir").addEventListener("click", function () { avPedir("avErr"); });
+  $("avOtraVez").addEventListener("click", function () { if (soportaAvisos() && Notification.permission === "denied") return avError("avErr2", "Todavía están bloqueados. Sigue los 2 pasos y vuelve a tocar «Probar otra vez»."); avPedir("avErr2"); });
+  $("avAhoraNo").addEventListener("click", function () { aShap(false); });
+  $("avVolver1").addEventListener("click", function () { aShap(true); });
+  $("avVolver2").addEventListener("click", function () { aShap(false); });
+  $("avVolver3").addEventListener("click", function () { aShap(false); });
+  var h0 = ""; try { h0 = String(location.hash || ""); } catch (e) {}
+  var mAv = /^#avisos=([A-Za-z0-9_-]{20,400}\.[A-Za-z0-9_-]{43})$/.exec(h0);
+  if (mAv) {
+    FICHA = mAv[1];
+    try { AV_GM = String(JSON.parse(new TextDecoder().decode(b64aBytes(FICHA.split(".")[0]))).g || "").toLowerCase(); } catch (e) { AV_GM = ""; }
+    try { history.replaceState(null, "", "/prueba/"); } catch (e) {}   // (la ficha no queda en el historial)
+    if (!soportaAvisos() && esIos && !instalada) ver("vAvIos");
+    else if (soportaAvisos() && Notification.permission === "denied") ver("vAvBloq");
+    else if (soportaAvisos() && Notification.permission === "granted") { ver("vAvPedir"); avSuscribir("avErr"); }
+    else ver("vAvPedir");
+  } else {
+    // Al tocar un aviso (sw.js abre «/?ir=shap»): directo a SHAP después del PIN
+    var ir0 = ""; try { ir0 = new URLSearchParams(location.search).get("ir") || ""; } catch (e) {}
+    if (ir0 === "shap") {
+      IR = "shap";
+      try { history.replaceState(null, "", "/prueba/"); } catch (e) {}
+      if (valido(recordado)) datos.then(function () { if (APP) location.replace(linkApp(recordado)); }, function () {});
+    }
+  }
+    if (IR) IRA = "?m=SHAP";
+    return !!mAv || (IR === "shap" && valido(recordado) && !!APP);
+  })();
+
+  // Al abrir: dentro de otra app, a Chrome o Safari; ya instalada y con la cuenta reconocida, directo a entrar
+  var iosDentro = esIos && !instalada && (/GSA\/|Gmail/i.test(ua) || !/Safari\//.test(ua));
+  if (iosDentro || /FBAN|FBAV|FB_IAB|FBIOS|Instagram|WhatsApp|Line\/|Snapchat|TikTok|musical_ly|; wv\)/i.test(ua)) {
+    var link = location.origin + "/prueba/";
+    var nom = /Instagram/i.test(ua) ? "Instagram" : /FBAN|FBAV|FB_IAB|FBIOS/i.test(ua) ? "Facebook" : /TikTok|musical_ly/i.test(ua) ? "TikTok" : /WhatsApp/i.test(ua) ? "WhatsApp" : iosDentro ? "Gmail" : "Esta app";
+    Array.prototype.forEach.call(document.querySelectorAll(".appNom"), function (x) { x.textContent = nom; });
+    if (plataforma === "android") {
+      var intent = "intent://" + link.replace(/^https?:\/\//, "") + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(link) + ";end";
+      $("irChrome").href = intent; ver("vAndroid");
+      setTimeout(function () { try { location.href = intent; } catch (e) {} }, 900);
+    } else {
+      ver("vIos");
+      $("copiarI").addEventListener("click", function () {
+        var aMano = function () { $("linkI").textContent = link; $("linkI").classList.remove("oculto"); };
+        try { navigator.clipboard.writeText(link).then(function () { $("copiarI").textContent = "Link copiado ✓"; }, aMano); } catch (e) { aMano(); }
+      });
+    }
+  } else if (porAviso) return;
+  else if (instalada && leer()) verSi(leer());
+  else entrada();
+})();
+</script>
+</body>
+</html>
