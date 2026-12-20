@@ -173,6 +173,7 @@ body.limpio .cabeza { display: none; }
 /* Punto 232 (diseño 377): la puerta de SP CORE, como la de los clientes (372) pero con su ícono de laureles y estrella */
 .icoCore { width: 104px; height: 104px; border-radius: 28px; display: block; flex-shrink: 0; box-shadow: 0 0 90px 40px rgba(212,175,55,.06); }
 .icoCore.chico { width: 60px; height: 60px; border-radius: 17px; }
+.icoCore.cab { width: 50px; height: 50px; border-radius: 14px; border: 1px solid rgba(212,175,55,.55); box-shadow: none; }
 </style>
 </head>
 <body>
@@ -263,6 +264,52 @@ body.limpio .cabeza { display: none; }
         <p class="nota372">o pégalo tú en Safari</p>
       </div>
     </div>
+    <!-- Punto 230 (diseño 367): la cabecera de las pantallas de los avisos -->
+    <div class="cabeza oculto" id="cabAv"><img class="icoCore cab" src="/core/iconos/icono-192.png" alt=""><div><b>SP CORE</b><small>Tu App personal</small></div></div>
+    <!-- Punto 227 (diseño 364): permitir los avisos de SHAP. Se llega desde «Permitir avisos» de SHAP (#avisos=<ficha>) -->
+    <div class="vista oculto" id="vAvPedir">
+      <div class="perm">
+        <small class="perm-k">Avisos de SHAP · una sola vez en este celular</small>
+        <b class="perm-t">Permite que SP te avise</b>
+        <p class="perm-s">Tu celular te va a preguntar:</p>
+        <div class="paso"><span class="n">1</span><div><b>«¿Permitir notificaciones de SP?»</b><p>Toca:</p><span class="gbt">Permitir</span></div></div>
+        <ul class="av-lista">
+          <li>El aviso nunca dice el nombre del hábito.</li>
+          <li>No llega si ya marcaste el hábito ni en tu silencio de noche.</li>
+          <li>Lo apagas cuando quieras en SP CORE → SHAP → Ajustes.</li>
+        </ul>
+      </div>
+      <div class="aviso mal oculto" id="avErr" role="alert"></div>
+      <button class="crear" type="button" id="avPermitir">Permitir avisos</button>
+      <button class="borde blanco" type="button" id="avAhoraNo">Ahora no</button>
+    </div>
+    <div class="vista oculto" id="vAvListo">
+      <div class="aviso si"><span class="ic " style="width:16px;height:16px"><svg viewBox="0 0 960 960" fill="currentColor" aria-hidden="true"><path d="M389 693 195 500 246 448 389 591 714 267 765 318Z"/></svg></span> <b>Listo.</b> Este celular recibirá tus avisos de SHAP.</div>
+      <p class="av-nota">Para que lleguen en otro celular, enciéndelos también ahí.</p>
+      <button class="crear" type="button" id="avVolver1">Volver a SHAP</button>
+    </div>
+    <div class="vista oculto" id="vAvBloq">
+      <div class="aviso no">Bloqueaste los avisos de SP CORE en este celular.</div>
+      <div class="perm">
+        <b class="av-tit">Cómo volver a permitirlos</b>
+        <div class="paso"><span class="n">1</span><div><b>Abre los ajustes de tu celular</b><p>Aplicaciones → SP CORE (o Chrome) → Notificaciones.</p></div></div>
+        <div class="paso"><span class="n">2</span><div><b>Enciende «Permitir notificaciones»</b><p>Luego vuelve aquí y toca «Probar otra vez».</p></div></div>
+      </div>
+      <div class="aviso mal oculto" id="avErr2" role="alert"></div>
+      <button class="crear" type="button" id="avOtraVez">Probar otra vez</button>
+      <button class="borde blanco" type="button" id="avVolver2">Volver a SHAP</button>
+    </div>
+    <div class="vista oculto" id="vAvIos">
+      <div class="perm">
+        <small class="perm-k">En iPhone</small>
+        <b class="perm-t">Primero instala SP CORE en tu pantalla de inicio</b>
+        <p class="perm-s">Apple solo deja avisar a las apps instaladas (iPhone con iOS 16.4 o más).</p>
+        <div class="paso"><span class="n">1</span><div><b>Toca «Compartir»</b><p>El cuadrado con la flecha, abajo en Safari.</p></div></div>
+        <div class="paso"><span class="n">2</span><div><b>Elige «Agregar a inicio»</b><p>Y toca «Agregar».</p></div></div>
+        <div class="paso"><span class="n">3</span><div><b>Abre SP CORE desde su ícono</b><p>Ve a SHAP → Ajustes → Mis avisos y toca «Permitir avisos».</p></div></div>
+      </div>
+      <button class="borde blanco" type="button" id="avVolver3">Volver a SHAP</button>
+    </div>
   </div>
 </div>
 <!-- La librería de Google para «Continuar con Google» (la única de afuera, como en la puerta de los clientes) -->
@@ -276,8 +323,8 @@ body.limpio .cabeza { display: none; }
   var APP = "https://script.google.com/macros/s/AKfycbxDwX8B97xtc1hO9yHQ_30_iPhGDh0msX4kIfhKtF85V_kVOEzChoJud33P4ZlwVMA7/exec";
   var WEB = "https://script.google.com/macros/s/AKfycbyDY7e6pd_-rVcpRUT7Uzsd-2z3gxoo5sZZxbMxWU5VzJvTRqtM34zCwa3QulXBTQ_jfA/exec", CLAVE = "sp_core_gmail", GCLI = "", gListo = false, cuenta = null;
   var $ = function (id) { return document.getElementById(id); };
-  var VISTAS = ["vEntrada", "vActivo", "vSi", "vNo", "vAndroid", "vIos"], IRA = "";   // IRA: «?m=SHAP» si se entra por un aviso
-  var ver = function (v) { VISTAS.forEach(function (k) { $(k).classList.toggle("oculto", k !== v); }); window.scrollTo(0, 0); };
+  var VISTAS = ["vEntrada", "vActivo", "vSi", "vNo", "vAndroid", "vIos", "vAvPedir", "vAvListo", "vAvBloq", "vAvIos"], IRA = "";   // IRA: «?m=SHAP» si se entra por un aviso
+  var ver = function (v) { VISTAS.forEach(function (k) { $(k).classList.toggle("oculto", k !== v); }); $("cabAv").classList.toggle("oculto", !/^vAv/.test(v)); window.scrollTo(0, 0); };
   var valido = function (e) { return /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(e) && e.length <= 130; };
   var guardar = function (v) { try { if (v) localStorage.setItem(CLAVE, v); else localStorage.removeItem(CLAVE); } catch (e) {} };
   var leer = function () { var v = ""; try { v = localStorage.getItem(CLAVE) || ""; } catch (e) {} return valido(v) ? v : ""; };
@@ -377,7 +424,81 @@ body.limpio .cabeza { display: none; }
 
   if ("serviceWorker" in navigator) { try { navigator.serviceWorker.register("/core/sw.js", { scope: "/core/" }).catch(function () {}); } catch (e) {} }
 
-  var porAviso = false;
+  // Los avisos de SHAP (punto 230, diseño 367): las mismas pantallas y el mismo código de la puerta de los clientes (227)
+  var porAviso = (function () {
+    var gmail = "", recordado = leer(), IR = "";
+    var error = function (id, t) { $(id).textContent = t || ""; $(id).classList.toggle("oculto", !t); };
+    var guardar = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
+    var enviar = function (accion, d) { return fetch(WEB, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ accion: accion, d: d }) }).then(function (r) { return r.json(); }); };
+    var destino = function () { return APP + (IR === "listo" ? "?m=SHAP&avisos=listo" : "?m=SHAP"); };
+    var linkApp = function (e) { return "https://accounts.google.com/AccountChooser?Email=" + e.replace(/\+/g, "%2B") + "&continue=" + encodeURIComponent(destino()); };
+  // ---- Punto 227 (diseño 364): los avisos de SHAP en este celular ----
+  // Todo el código va aquí (nada de otro sitio). La ficha la firmó SP APP: un solo uso, 10 minutos, ligada al Gmail.
+  var FICHA = "", AV_GM = "";
+  var b64aBytes = function (s) { s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
+  var aShap = function (listo) {
+    IR = listo ? "listo" : "shap";
+    var e = valido(AV_GM) ? AV_GM : (valido(gmail) ? gmail : recordado);
+    var ir = function () { if (APP && valido(e)) location.href = linkApp(e); else if (APP) location.href = destino(); else verSi(e, true); };
+    if (APP) ir(); else datos.then(ir, ir);
+  };
+  var avError = function (id, t) { error(id, t); };
+  var soportaAvisos = function () { return "serviceWorker" in navigator && "PushManager" in window && "Notification" in window; };
+  var avSuscribir = function (idErr) {
+    var b = $("avPermitir"), b2 = $("avOtraVez"); b.disabled = true; b2.disabled = true;
+    var fin = function (t) { b.disabled = false; b2.disabled = false; if (t) avError(idErr, t); };
+    datos.then(function () {
+      if (!VAPID) return fin("Los avisos todavía no están listos. Intenta más tarde.");
+      return navigator.serviceWorker.register("/core/sw.js", { scope: "/core/" }).then(function () { return navigator.serviceWorker.ready; }).then(function (reg) {
+        return reg.pushManager.getSubscription().then(function (s) { return s || reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64aBytes(VAPID) }); });
+      }).then(function (sub) {
+        var j = sub.toJSON();
+        return enviar("avisos", { ficha: FICHA, sub: { endpoint: j.endpoint, keys: { p256dh: (j.keys || {}).p256dh, auth: (j.keys || {}).auth } } });
+      }).then(function (r) {
+        if (r && r.ok) { fin(""); guardar("sp_avisos", "1"); ver("vAvListo"); }
+        else fin((r && r.error) || "No pudimos activar los avisos. Intenta de nuevo.");
+      });
+    }).catch(function () { fin("No pudimos activar los avisos. Revisa tu internet e intenta de nuevo."); });
+  };
+  var avPedir = function (idErr) {
+    error(idErr, "");
+    if (!soportaAvisos()) return esIos && !instalada ? ver("vAvIos") : avError(idErr, "Este navegador no puede recibir avisos. Ábrelo en Chrome.");
+    var p = Notification.permission;
+    if (p === "granted") return avSuscribir(idErr);
+    if (p === "denied") return ver("vAvBloq");
+    var hecho = false;   // (unos navegadores responden por la función y otros por la promesa: se sigue una sola vez)
+    var seguir = function (x) { if (hecho) return; hecho = true; if (x === "granted") avSuscribir(idErr); else if (x === "denied") ver("vAvBloq"); };
+    var r = Notification.requestPermission(seguir);
+    if (r && r.then) r.then(seguir);
+  };
+  $("avPermitir").addEventListener("click", function () { avPedir("avErr"); });
+  $("avOtraVez").addEventListener("click", function () { if (soportaAvisos() && Notification.permission === "denied") return avError("avErr2", "Todavía están bloqueados. Sigue los 2 pasos y vuelve a tocar «Probar otra vez»."); avPedir("avErr2"); });
+  $("avAhoraNo").addEventListener("click", function () { aShap(false); });
+  $("avVolver1").addEventListener("click", function () { aShap(true); });
+  $("avVolver2").addEventListener("click", function () { aShap(false); });
+  $("avVolver3").addEventListener("click", function () { aShap(false); });
+  var h0 = ""; try { h0 = String(location.hash || ""); } catch (e) {}
+  var mAv = /^#avisos=([A-Za-z0-9_-]{20,400}\.[A-Za-z0-9_-]{43})$/.exec(h0);
+  if (mAv) {
+    FICHA = mAv[1];
+    try { AV_GM = String(JSON.parse(new TextDecoder().decode(b64aBytes(FICHA.split(".")[0]))).g || "").toLowerCase(); } catch (e) { AV_GM = ""; }
+    try { history.replaceState(null, "", "/core/"); } catch (e) {}   // (la ficha no queda en el historial)
+    if (!soportaAvisos() && esIos && !instalada) ver("vAvIos");
+    else if (soportaAvisos() && Notification.permission === "denied") ver("vAvBloq");
+    else if (soportaAvisos() && Notification.permission === "granted") { ver("vAvPedir"); avSuscribir("avErr"); }
+    else ver("vAvPedir");
+  } else {
+    // Al tocar un aviso (sw.js abre «/?ir=shap»): directo a SHAP después del PIN
+    var ir0 = ""; try { ir0 = new URLSearchParams(location.search).get("ir") || ""; } catch (e) {}
+    if (ir0 === "shap") {
+      IR = "shap";
+      try { history.replaceState(null, "", "/core/"); } catch (e) {}
+      if (valido(recordado)) datos.then(function () { if (APP) location.replace(linkApp(recordado)); }, function () {});
+    }
+  }
+    if (IR) IRA = "?m=SHAP";
+    return !!mAv || (IR === "shap" && valido(recordado) && !!APP);
+  })();
 
   // Al abrir: dentro de otra app, a Chrome o Safari; ya instalada y con la cuenta reconocida, directo a entrar
   var iosDentro = esIos && !instalada && (/GSA\/|Gmail/i.test(ua) || !/Safari\//.test(ua));
