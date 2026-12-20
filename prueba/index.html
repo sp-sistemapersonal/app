@@ -175,26 +175,67 @@ body.limpio .cabeza { display: none; }
 .icoCore { width: 104px; height: 104px; border-radius: 28px; display: block; flex-shrink: 0; box-shadow: 0 0 90px 40px rgba(212,175,55,.06); }
 .icoCore.chico { width: 60px; height: 60px; border-radius: 17px; }
 .icoCore.cab { width: 50px; height: 50px; border-radius: 14px; border: 1px solid rgba(212,175,55,.55); box-shadow: none; }
+/* Punto 231 (diseño 380): la App abierta aquí mismo, fuera de Apps Script */
+.pasos3.dos .p { align-items: start; } .pasos3.dos b { display: block; color: #fff; font-size: 15px; } .pasos3.dos small { display: block; color: #94a3b8; font-size: 13.5px; line-height: 19px; }
+.aro380 { position: relative; width: 150px; height: 150px; } .aro380 svg { width: 150px; height: 150px; transform: rotate(-90deg); } .aro380 circle { fill: none; stroke-width: 5; stroke: #1E2638; }
+.aro380 #prAro { stroke: #F2CE5E; stroke-linecap: round; stroke-dasharray: 0 340; transition: stroke-dasharray .3s; } .aro380 .icoCore { position: absolute; left: 45px; top: 45px; }
+#marco { position: fixed; z-index: 50; top: 0; left: 0; width: 100%; height: 100%; border: 0; background: #06090F; }
+.hoja380 { position: fixed; z-index: 60; inset: 0; display: flex; align-items: flex-end; justify-content: center; background: rgba(0,0,0,.6); }
+.hoja380 > div { width: 100%; max-width: 480px; padding: 26px 24px calc(22px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; background: #0e1422; border-top: 1px solid rgba(212,175,55,.45); border-radius: 26px 26px 0 0; }
+.hoja380 h2 { font-size: 20px; font-weight: 800; color: #fff; }
+.oculto.hoja380, #marco.oculto { display: none; }
 </style>
 </head>
 <body>
 <div class="esp">
   <div class="fondo"><div class="rayos"></div><div class="halo"></div></div>
   <div class="capa">
-    <!-- Punto 232 (diseño 377): la puerta de SP PRUEBA. 1 · La cuenta se elige con Google; SP WEB responde solo sí o no -->
+    <!-- Punto 231 (diseño 380). 1 · La primera vez en el celular -->
     <div class="vista v372" id="vEntrada">
       <div class="arriba">
         <img class="icoCore" src="/prueba/iconos/icono-192.png" alt="SP PRUEBA">
-        <h1 class="t372">Entra a <em>SP PRUEBA</em></h1>
-        <p class="s372">Elige la cuenta de Gmail Montana. Solo esa cuenta puede entrar.</p>
+        <h1 class="t372">Elige tu <em>cuenta</em></h1>
+        <p class="s372">Google te mostrará dos cosas:</p>
+        <div class="pasos3 dos">
+          <div class="p"><span class="n">1</span><span><b>Tus cuentas</b><small>Toca la cuenta de tu acceso, aunque no sea la primera.</small></span></div>
+          <div class="p"><span class="n">2</span><span><b>Un permiso</b><small>SP guarda tus datos en su propia carpeta oculta de tu Drive. No ve tus otros archivos.</small></span></div>
+        </div>
       </div>
       <div class="abajo">
         <div class="aviso mal oculto" id="err" role="alert"></div>
-        <div class="gHueco" id="gBoton"><button type="button" class="btnG" id="gFalso" disabled><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.9 6.2C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>Continuar con Google</button></div>
-        <p class="nota372">Aquí se prueba lo nuevo, con datos de prueba</p>
+        <button type="button" class="btnG" id="entrar"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.9 6.2C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>Continuar con Google</button>
+        <p class="nota372">SP nunca ve tu contraseña de Google</p>
       </div>
     </div>
-
+    <!-- 2 · Se prepara: baja la App (solo la primera vez y cuando hay una versión nueva) -->
+    <div class="vista v372 oculto" id="vPrep">
+      <div class="arriba">
+        <div class="aro380"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54"/><circle id="prAro" cx="60" cy="60" r="54"/></svg><img class="icoCore chico" src="/prueba/iconos/icono-192.png" alt=""></div>
+        <h1 class="t372">Preparando <em>SP PRUEBA</em></h1>
+        <div class="cuenta" id="prCuenta"><span class="ini" id="prIni"></span><span class="tx"><b id="prNom"></b><small id="prMail"></small></span><span class="ok"><span class="ic " style="width:22px;height:22px"><svg viewBox="0 0 960 960" fill="currentColor" aria-hidden="true"><path d="M385.5 706.5 174.5 496.0 228.5 441.5 385.5 598.5 731.5 253.0 785.5 307.0Z"/></svg></span></span></div>
+        <p class="s372">Se guarda en este celular para abrir rápido, también sin internet.</p>
+      </div>
+      <div class="abajo">
+        <div class="aviso mal oculto" id="prErr" role="alert"></div>
+        <button type="button" class="btnOro oculto" id="prOtra">Intentar de nuevo</button>
+        <p class="nota372">Después sigue tu PIN de siempre</p>
+      </div>
+    </div>
+    <!-- 3 · No marcó el permiso en la ventana de Google -->
+    <div class="vista v372 oculto" id="vPerm">
+      <div class="arriba">
+        <img class="icoCore chico" src="/prueba/iconos/icono-192.png" alt="SP PRUEBA">
+        <h1 class="t372">Falta un permiso</h1>
+        <div class="cuenta no"><span class="ini" id="peIni"></span><span class="tx"><b id="peNom"></b><small id="peMail"></small></span></div>
+        <div class="rojo372">Sin ese permiso SP no puede abrir ni guardar tus datos en tu Drive.</div>
+        <p class="s372">En la ventana de Google, marca la casilla del permiso y toca «Continuar».</p>
+      </div>
+      <div class="abajo">
+        <div class="aviso mal oculto" id="peErr" role="alert"></div>
+        <button type="button" class="btnG" id="peDar"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.9 6.2C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>Dar el permiso</button>
+        <button class="enl2" type="button" id="peOtra">Usar otra cuenta</button>
+      </div>
+    </div>
     <!-- 2 · Es la cuenta de SP PRUEBA: recién aquí se instala (Android, iPhone y computadora, como la de los clientes) -->
     <div class="vista v372 oculto" id="vActivo">
       <div class="arriba">
@@ -213,19 +254,6 @@ body.limpio .cabeza { display: none; }
         <button class="btnOro" type="button" id="actInstalar">Instalar SP PRUEBA</button>
         <button class="enl2 oculto" type="button" id="actNavegador">Seguir en el navegador</button>
         <button class="enl2" type="button" id="actOtra">No es mi cuenta · Usar otra</button>
-      </div>
-    </div>
-
-    <!-- Entrar: al abrir SP PRUEBA ya instalada, o con «Seguir en el navegador» -->
-    <div class="vista v372 oculto" id="vSi">
-      <div class="arriba">
-        <img class="icoCore" src="/prueba/iconos/icono-192.png" alt="SP PRUEBA">
-        <h1 class="t372">Entra a <em>SP PRUEBA</em></h1>
-        <div class="aviso si"><span class="ic " style="width:16px;height:16px"><svg viewBox="0 0 960 960" fill="currentColor" aria-hidden="true"><path d="M389 693 195 500 246 448 389 591 714 267 765 318Z"/></svg></span> <b id="siGm"></b> tiene acceso.</div>
-      </div>
-      <div class="abajo">
-        <a class="btnG" style="text-decoration:none" id="ir" href="#" rel="noopener"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.9 6.2C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>Entrar con Google</a>
-        <button class="enl2" type="button" id="siOtra">Usar otra cuenta</button>
       </div>
     </div>
 
@@ -313,126 +341,353 @@ body.limpio .cabeza { display: none; }
     </div>
   </div>
 </div>
-<!-- La librería de Google para «Continuar con Google» (la única de afuera, como en la puerta de los clientes) -->
+<iframe id="marco" class="oculto" title="SP PRUEBA" allow="clipboard-read; clipboard-write; camera; microphone; fullscreen"></iframe>
+<!-- 4 y 5 · Con la App abierta: renovar el permiso, o el permiso extra para fotos y descargas -->
+<div class="hoja380 oculto" id="hoja" role="dialog" aria-modal="true" aria-labelledby="hjT"><div>
+  <h2 id="hjT"></h2>
+  <p class="s372" id="hjX"></p>
+  <div class="aviso mal oculto" id="hjErr" role="alert"></div>
+  <button type="button" class="btnG" id="hjSi"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.9 6.2C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg><span id="hjB"></span></button>
+  <button class="enl2" type="button" id="hjNo"></button>
+</div></div>
 <script src="https://accounts.google.com/gsi/client" async></script>
 <script>
 (function () {
-  // Punto 232 (diseño 377). APP: la dirección /exec de SP APP PRUEBA (la pone tools/armar_puerta.py desde un archivo
-  // local que no va a git). SP WEB revisa la prueba de Google y dice solo si es o no la cuenta de SP PRUEBA.
-  // Esta puerta solo reconoce la cuenta: quien de verdad cuida la App es SP APP PRUEBA (SP_PRUEBA_CUENTA).
-  // (tools/armar_puerta.py arma con esta misma parte la puerta de SP APP PRUEBA, /prueba: diseño 379)
-  var APP = "https://script.google.com/macros/s/AKfycbwRkr70MYfpCoJmr35aYnqyYHlY6xE8YTl8YlIKAH4hPPl9fhJ8bHkOuau9YNUxGfhW/exec";
-  var WEB = "https://script.google.com/macros/s/AKfycbyDY7e6pd_-rVcpRUT7Uzsd-2z3gxoo5sZZxbMxWU5VzJvTRqtM34zCwa3QulXBTQ_jfA/exec", CLAVE = "sp_prueba_gmail", GCLI = "", gListo = false, cuenta = null;
+  // Punto 231 (parte grande; puerta/CIMIENTO_APP_FUERA_DE_APPS_SCRIPT.md). Esta página elige la cuenta, baja la App cifrada
+  // (app/<versión>.bin; la llave la da SP WEB después de revisar la cuenta) y la abre en un marco. Lo que la App le pedía
+  // a Apps Script lo hace un «trabajador» en este mismo celular (motor/fuera_*.js), con el permiso del cliente.
+  // Sin cifrar solo se guardan aquí: la App, el permiso de Google (dura una hora) y el boleto. Los datos, nunca.
+  var WEB = "https://script.google.com/macros/s/AKfycbyDY7e6pd_-rVcpRUT7Uzsd-2z3gxoo5sZZxbMxWU5VzJvTRqtM34zCwa3QulXBTQ_jfA/exec", PROY = "prueba", AQUI = "/prueba/", PF = "sp_" + PROY + "_";
   var $ = function (id) { return document.getElementById(id); };
-  var VISTAS = ["vEntrada", "vActivo", "vSi", "vNo", "vAndroid", "vIos", "vAvPedir", "vAvListo", "vAvBloq", "vAvIos"], IRA = "";   // IRA: «?m=SHAP» si se entra por un aviso
-  var ver = function (v) { VISTAS.forEach(function (k) { $(k).classList.toggle("oculto", k !== v); }); $("cabAv").classList.toggle("oculto", !/^vAv/.test(v)); window.scrollTo(0, 0); };
+  var VISTAS = ["vEntrada", "vPrep", "vPerm", "vActivo", "vNo", "vAndroid", "vIos", "vAvPedir", "vAvListo", "vAvBloq", "vAvIos"];
+  var ver = function (v) { VISTAS.forEach(function (k) { $(k).classList.toggle("oculto", k !== v); }); $("cabAv").classList.toggle("oculto", !/^vAv/.test(v || "")); window.scrollTo(0, 0); };
   var valido = function (e) { return /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(e) && e.length <= 130; };
-  var guardar = function (v) { try { if (v) localStorage.setItem(CLAVE, v); else localStorage.removeItem(CLAVE); } catch (e) {} };
-  var leer = function () { var v = ""; try { v = localStorage.getItem(CLAVE) || ""; } catch (e) {} return valido(v) ? v : ""; };
-  var error = function (t) { $("err").textContent = t || ""; $("err").classList.toggle("oculto", !t); };
+  var G = { leer: function (k) { try { return localStorage.getItem(PF + k) || ""; } catch (e) { return ""; } }, poner: function (k, v) { try { if (v) localStorage.setItem(PF + k, v); else localStorage.removeItem(PF + k); } catch (e) {} } };
+  var decir = function (id, t) { $(id).textContent = t || ""; $(id).classList.toggle("oculto", !t); };
   var tapar = function (e) { var p = String(e).split("@"); return p.length === 2 ? (p[0].length > 6 ? p[0].slice(0, 6) : p[0].slice(0, 2)) + "…@" + p[1] : e; };
   var ponCuenta = function (px, c) { var n = c.nombre || c.correo; $(px + "Ini").textContent = n.trim().charAt(0).toUpperCase(); $(px + "Nom").textContent = n; $(px + "Mail").textContent = tapar(c.correo); };
-
   var ua = navigator.userAgent || "", esIos = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   var instalada = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
   var plataforma = esIos ? "ios" : /Android/i.test(ua) ? "android" : "pc";
+  var SIN_RED = "NetworkError: Connection failure due to HTTP 0", NO_CONECTA = "No pudimos conectar. Revisa tu internet e intenta de nuevo.";
+  var DRIVE = "https://www.googleapis.com/auth/drive.appdata", ARCHIVOS = "https://www.googleapis.com/auth/drive.file";
 
-  // Entrar: Google abre SP APP PRUEBA con esa cuenta
-  var verSi = function (e) {
-    var ok = valido(e) && /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(APP);
-    $("siGm").textContent = e; $("ir").classList.toggle("apagado", !ok);
-    $("ir").href = ok ? "https://accounts.google.com/AccountChooser?Email=" + e.replace(/\+/g, "%2B") + "&continue=" + (IRA ? encodeURIComponent(APP + IRA) : APP) : "#";
-    ver("vSi");
+  // ---------------- La cuenta: { correo, nombre, boleto, token, vence, permisos } ----------------
+  var C = null, LLAVE = "";
+  try { C = JSON.parse(G.leer("cuenta") || "null"); } catch (e) { C = null; }
+  if (!C || !valido(String(C.correo || "")) || !C.boleto) C = null;
+  var guardarCuenta = function () { G.poner("cuenta", C ? JSON.stringify(C) : ""); };
+  var olvidar = function () { C = null; LLAVE = ""; G.poner("cuenta", ""); G.poner("entrada", ""); };
+
+  // Con qué se abre la App: ?m=SHAP (por un aviso), ?avisos=listo, ?otra=1 («Usar otra cuenta»)
+  var PARAM = {}, HASH0 = ""; try { HASH0 = String(location.hash || ""); } catch (e) {}
+  (function () {
+    var q = new URLSearchParams(location.search);
+    if (q.get("otra") === "1") olvidar();
+    if (q.get("ir") === "shap" || q.get("m") === "SHAP") PARAM.m = "SHAP";
+    if (q.get("avisos") === "listo") PARAM.avisos = "listo";
+    if (location.search) { try { history.replaceState(null, "", AQUI + HASH0); } catch (e) {} }
+  })();
+
+  var web = function (que, d) {
+    return fetch(WEB, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ accion: "fuera", d: Object.assign({ que: que, proyecto: PROY }, d) }) }).then(function (r) { return r.json(); });
   };
 
-  // Instalar, según el equipo
+  // ---------------- Google: la ventana para elegir la cuenta y dar el permiso ----------------
+  var GCLI = G.leer("gcli"), VAPID = "", datos = fetch(WEB + "?api=datos", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
+    if (d && /^[\w-]+\.apps\.googleusercontent\.com$/.test(String(d.google || ""))) { GCLI = d.google; G.poner("gcli", GCLI); }
+    if (d && /^[A-Za-z0-9_-]{87}$/.test(String(d.vapid || ""))) VAPID = d.vapid;
+  }).catch(function () {});
+  /** Va en el mismo toque del cliente (si no, el navegador no deja abrir la ventana). listo(r) con lo que dijo SP WEB. */
+  var pedirGoogle = function (idErr, boton, conArchivos, listo) {
+    decir(idErr, "");
+    if (!GCLI || !window.google || !google.accounts || !google.accounts.oauth2) return decir(idErr, "Google todavía no abre. Revisa tu internet, espera un momento y vuelve a tocar.");
+    var fin = function (t) { boton.disabled = false; if (t) decir(idErr, t); };
+    boton.disabled = true;
+    google.accounts.oauth2.initCodeClient({
+      client_id: GCLI, ux_mode: "popup", scope: "openid email profile " + DRIVE + (conArchivos ? " " + ARCHIVOS : ""), login_hint: C ? C.correo : undefined, include_granted_scopes: true,
+      callback: function (r) {
+        if (!r || !r.code) return fin(r && r.error === "access_denied" ? "No diste el permiso en Google. Toca el botón para intentarlo de nuevo." : "No pudimos leer tu cuenta de Google. Intenta de nuevo.");
+        version().then(function (v) { return web("entrar", { codigo: r.code, version: v ? v.v : "", boleto: C ? C.boleto : "" }); }).then(function (x) {
+          fin();
+          if (!x || x.ok !== true) return decir(idErr, (x && x.error) || NO_CONECTA);
+          listo(x);
+        }).catch(function () { fin(NO_CONECTA); });
+      },
+      error_callback: function (e) { fin(e && e.type === "popup_failed_to_open" ? "El celular no dejó abrir la ventana de Google. Permite las ventanas emergentes e intenta de nuevo." : ""); }
+    }).requestCode();
+  };
+  var anotar = function (x) { C = { correo: x.correo, nombre: String(x.nombre || "").slice(0, 80), boleto: x.boleto, token: x.at, vence: Date.now() + 1000 * x.seg, permisos: x.permisos || [] }; LLAVE = x.llave || ""; guardarCuenta(); };
+  var trasGoogle = function (x) {
+    if (!x.suya) { olvidar(); ponCuenta("no", x); return ver("vNo"); }
+    if (!x.permiso) { ponCuenta("pe", x); return ver("vPerm"); }
+    anotar(x);
+    if (instalada) abrir(); else verActivo();
+  };
+  $("entrar").addEventListener("click", function () { pedirGoogle("err", this, false, trasGoogle); });
+  $("peDar").addEventListener("click", function () { pedirGoogle("peErr", this, false, trasGoogle); });
+  var entrada = function (t) { ver("vEntrada"); decir("err", t); };
+  ["actOtra", "noOtra", "peOtra"].forEach(function (k) { $(k).addEventListener("click", function () { olvidar(); entrada(); }); });
+
+  // ---------------- Instalar, según el equipo ----------------
   var promesa = null;
   var yaInstalada = function () { $("actListo").classList.remove("oculto"); $("actInstalar").classList.add("oculto"); };
   window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); promesa = e; });
-  window.addEventListener("appinstalled", function () { instalada = true; yaInstalada(); });
-  var verActivo = function (c) {
+  window.addEventListener("appinstalled", yaInstalada);
+  var verActivo = function () {
     var ios = plataforma === "ios", pc = plataforma === "pc";
-    ponCuenta("act", c);
+    ponCuenta("act", C);
     $("actIos").classList.toggle("oculto", !ios); $("actIco").classList.toggle("chico", ios);
-    $("actInstalar").classList.toggle("oculto", ios); $("actListo").classList.add("oculto");
-    $("actNavegador").classList.toggle("oculto", !pc);
+    $("actInstalar").classList.toggle("oculto", ios); $("actListo").classList.add("oculto"); $("actNavegador").classList.remove("oculto");
     $("actTxt").textContent = pc ? "Ábrela en su propia ventana, con su ícono en tu escritorio." : "Instala SP PRUEBA y ábrela desde su ícono.";
     $("actTxt").classList.toggle("oculto", ios);
     ver("vActivo");
   };
   $("actInstalar").addEventListener("click", function () {
-    if (promesa) {
-      promesa.prompt();
-      promesa.userChoice.then(function (r) { promesa = null; if (r && r.outcome === "accepted") yaInstalada(); });
-      return;
-    }
+    if (promesa) { promesa.prompt(); promesa.userChoice.then(function (r) { promesa = null; if (r && r.outcome === "accepted") yaInstalada(); }); return; }
     $("actTxt").textContent = plataforma === "pc" ? "En la barra de direcciones, toca el ícono de instalar (o ⋮ → «Instalar SP PRUEBA»)." : "Toca ⋮ arriba a la derecha y luego «Instalar app» o «Agregar a pantalla principal».";
   });
-  $("actNavegador").addEventListener("click", function () { if (cuenta) verSi(cuenta.correo); });
+  $("actNavegador").addEventListener("click", function () { abrir(); });
 
-  // La prueba de Google solo se lee aquí para mostrar la cuenta; la revisa SP WEB. Nunca se guarda.
-  var leerToken = function (t) {
-    try { var p = String(t).split(".")[1].replace(/-/g, "+").replace(/_/g, "/"); return JSON.parse(decodeURIComponent(escape(atob(p + "===".slice((p.length + 3) % 4))))); } catch (x) { return null; }
+  // ---------------- El paquete de la App ----------------
+  var versionP = null;
+  var conTope = function (p, ms) { return new Promise(function (si, no) { var t = setTimeout(function () { no(new Error("tiempo")); }, ms); p.then(function (x) { clearTimeout(t); si(x); }, function (e) { clearTimeout(t); no(e); }); }); };
+  /** La versión publicada, o null sin internet. */
+  var version = function () {
+    if (!versionP) {
+      versionP = conTope(fetch(AQUI + "app/version.json", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("version"); return r.json(); }), 6000)
+        .then(function (v) { if (!v || !/^[0-9a-f]{12}$/.test(v.v)) throw new Error("version"); return v; }).catch(function () { versionP = null; return null; });
+    }
+    return versionP;
   };
-  var revisar = function (idt, c) {
-    error("");
-    fetch(WEB, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ accion: "prueba", d: { idt: idt } }) }).then(function (r) { return r.json(); }).then(function (r) {
-      if (!r || r.ok !== true) { ver("vEntrada"); return error((r && r.error) || "No pudimos revisar tu cuenta. Intenta de nuevo en un momento."); }
-      cuenta = c;
-      if (r.prueba !== true) { guardar(""); ponCuenta("no", c); return ver("vNo"); }
-      guardar(c.correo);
-      if (instalada) verSi(c.correo); else verActivo(c);
-    }).catch(function () { ver("vEntrada"); error("No pudimos conectar. Revisa tu internet e intenta de nuevo."); });
+  var bd = function (modo, v) {
+    return conTope(new Promise(function (si, no) {
+      var q = indexedDB.open(PF + "app", 1);
+      q.onupgradeneeded = function () { q.result.createObjectStore("p"); };
+      q.onerror = function () { no(q.error); };
+      q.onsuccess = function () {
+        var db = q.result, tx = db.transaction("p", modo === "leer" ? "readonly" : "readwrite"), o = modo === "leer" ? tx.objectStore("p").get("paquete") : tx.objectStore("p").put(v, "paquete");
+        tx.oncomplete = function () { db.close(); si(o.result); }; tx.onabort = tx.onerror = function () { db.close(); no(tx.error); };
+      };
+    }), 8000);
   };
-  var NO_GOOGLE = "No pudimos abrir Google. Recarga la página.";
-  var gIniciar = function () {
-    if (gListo || !GCLI || !window.google || !google.accounts || !google.accounts.id || $("vEntrada").classList.contains("oculto")) return;
-    gListo = true;
-    google.accounts.id.initialize({
-      client_id: GCLI, auto_select: false, cancel_on_tap_outside: true, context: "use", ux_mode: "popup", login_hint: leer() || undefined,
-      callback: function (r) {
-        var p = r && r.credential ? leerToken(r.credential) : null;
-        if (!p || !p.email) return error("No pudimos leer tu cuenta de Google. Intenta de nuevo.");
-        revisar(r.credential, { correo: String(p.email).toLowerCase(), nombre: String(p.name || "").replace(/\s+/g, " ").trim().slice(0, 80) });
-      }
+  var avance = function (x) { $("prAro").style.strokeDasharray = Math.round(339 * Math.max(0.03, Math.min(1, x))) + " 340"; };
+  var bajar = function (v, llave) {
+    return fetch(AQUI + "app/" + v.v + ".bin").then(function (r) {
+      if (!r.ok) throw new Error("bajar");
+      if (!r.body || !r.body.getReader) return r.arrayBuffer().then(function (b) { return new Uint8Array(b); });
+      var lee = r.body.getReader(), partes = [], n = 0;
+      var sigue = function () { return lee.read().then(function (x) { if (x.done) { var u = new Uint8Array(n), i = 0; partes.forEach(function (p) { u.set(p, i); i += p.length; }); return u; } partes.push(x.value); n += x.value.length; avance(.95 * n / v.bytes); return sigue(); }); };
+      return sigue();
+    }).then(function (u) {
+      var k = Uint8Array.from(atob(llave), function (c) { return c.charCodeAt(0); });
+      return crypto.subtle.importKey("raw", k, "AES-GCM", false, ["decrypt"]).then(function (kk) { return crypto.subtle.decrypt({ name: "AES-GCM", iv: u.subarray(0, 12), additionalData: new TextEncoder().encode("SP|" + v.v) }, kk, u.subarray(12)); });
+    }).then(function (b) {
+      return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).json();
+    }).then(function (p) { p.v = v.v; avance(1); return p; });
+  };
+  /** Abre la App: la que ya está en el celular si es la última (o sin internet); si no, la baja. */
+  var abriendo = false;
+  var abrir = function () {
+    if (abriendo) return; abriendo = true;
+    $("prOtra").classList.add("oculto"); decir("prErr", "");
+    var mia = null, preparar = function () { ponCuenta("pr", C); avance(0); ver("vPrep"); };
+    var t = setTimeout(preparar, 1200);   // (si ya está en el celular abre antes: no se ve esta pantalla)
+    bd("leer").catch(function () { return null; }).then(function (p) {
+      mia = p && p.pagina && p.trabajador ? p : null;
+      return mia ? conTope(version(), 2500).catch(function () { return null; }) : version();
+    }).then(function (v) {
+      if (mia && (!v || v.v === mia.v)) return mia;
+      if (!v) throw new Error("red");
+      preparar();
+      return (LLAVE ? Promise.resolve(LLAVE) : web("renovar", { version: v.v, boleto: C.boleto }).then(function (r) {
+        if (r && r.ok === true) { C.token = r.at; C.vence = Date.now() + 1000 * r.seg; guardarCuenta(); return r.llave; }
+        throw new Error(r && r.permiso === false ? "permiso" : "web");
+      })).then(function (k) { return bajar(v, k); }).then(function (p) { return bd("poner", p).catch(function () {}).then(function () { return p; }); })
+        .catch(function (e) { if (mia) return mia; throw e; });
+    }).then(function (p) { clearTimeout(t); arrancar(p); }).catch(function (e) {
+      clearTimeout(t); abriendo = false; LLAVE = "";
+      if (e.message === "permiso") return entrada("Vuelve a elegir tu cuenta de Google.");
+      preparar(); decir("prErr", e.message === "red" || e.message === "web" || e instanceof TypeError ? NO_CONECTA : "No pudimos preparar la App. Intenta de nuevo."); $("prOtra").classList.remove("oculto");
     });
-    var caja = $("gBoton"), falso = $("gFalso"), w = Math.max(200, Math.min(400, Math.round(caja.getBoundingClientRect().width) || 320));
-    caja.innerHTML = "";
-    google.accounts.id.renderButton(caja, { type: "standard", theme: "outline", size: "large", text: "continue_with", shape: "pill", logo_alignment: "center", width: w, locale: "es" });
-    setTimeout(function () {   // si Google no dibuja su botón, no queda un hueco mudo
-      if ($("vEntrada").classList.contains("oculto")) return;
-      var visto = Array.prototype.some.call(caja.querySelectorAll("iframe, [role=button]"), function (e) { return e.offsetHeight >= 30; });
-      if (!visto) { caja.innerHTML = ""; caja.appendChild(falso); error(NO_GOOGLE); }
-    }, 5000);
   };
-  // El botón de Google se dibuja al mostrar la primera pantalla (necesita su ancho)
-  var gReloj = 0, entrada = function () {
-    error(""); ver("vEntrada"); clearInterval(gReloj);
-    if (gListo) return;
-    var espera = 0;
-    gReloj = setInterval(function () {
-      espera += 250; gIniciar();
-      if (gListo) clearInterval(gReloj);
-      else if (espera >= 15000) { clearInterval(gReloj); error(NO_GOOGLE); }
-    }, 250);
+  $("prOtra").addEventListener("click", function () { versionP = null; abrir(); });
+
+  // ---------------- La App en su marco y el trabajador ----------------
+  var T = null, W = null, n = 0, esperan = {}, seguirSinPermiso = 0, sinFoto = false, pintaHist = null;
+  var CON_ARCHIVOS = ["WEBAPI_subirComprobante", "WEBAPI_leerComprobante", "WEBAPI_descargarMisDatos"];
+  var mandar = function (p) { var k = ++n; esperan[k] = p; T.postMessage({ tipo: "llamar", n: k, fn: p.fn, args: p.args }); };
+  var enCodigo = function (f) { return "<script>(" + f.toString() + ")(window," + JSON.stringify(PF) + ");<\/script>"; };
+  var arrancar = function (p) {
+    T = new Worker(URL.createObjectURL(new Blob([p.trabajador], { type: "text/javascript" })));
+    T.onmessage = function (ev) {
+      var m = ev.data || {};
+      if (m.tipo === "permiso") { if (C) { C.token = m.token; C.vence = m.vence; guardarCuenta(); } return; }
+      if (m.tipo !== "respuesta" || !esperan[m.n]) return;
+      var q = esperan[m.n]; delete esperan[m.n];
+      if (m.error === "SP_PERMISO") {
+        // Lo que el motor hace por detrás no espera la hoja: el movimiento queda en el celular y sube al dar el permiso
+        if (!/^WEBAPI_motor(Version|Numeros|Aplicar|Registros)$/.test(q.fn)) return pedirPermiso(q);
+        pedirPermiso(null); return q.no(SIN_RED);
+      }
+      if (m.error !== undefined) return sinInternet(q, m.error);
+      if (q.fn === "WEBAPI_estadoRegistro" && m.r && m.r.hayUsuario) G.poner("entrada", JSON.stringify(m.r));
+      q.si(m.r);
+    };
+    T.onerror = function (e) { if (e.preventDefault) e.preventDefault(); var todas = Object.keys(esperan).map(function (k) { return esperan[k]; }); esperan = {}; todas.forEach(function (q) { q.no("No disponible. Cierra la App y vuelve a abrirla."); }); };
+    T.postMessage({ tipo: "empezar", web: WEB, proyecto: PROY, version: p.v, html: p.html, guion: { SP_SIN_LICENCIAS: "SI", SP_APP_URL: location.origin + AQUI },
+      boleto: C.boleto, token: C.token || "", vence: Number(C.vence) || 0, email: C.correo, nombre: C.nombre });
+    var f = $("marco"), cabeza = /<head[^>]*>/i.exec(p.pagina), i = cabeza ? cabeza.index + cabeza[0].length : 0;
+    window.SPFuera = { llamar: llamar, param: PARAM, capa: enCodigo(MEMORIA), memoria: MEMORIA, historia: historia };
+    f.srcdoc = p.pagina.slice(0, i) + enCodigo(CAPA) + p.pagina.slice(i);
+    W = f.contentWindow;
+    f.classList.remove("oculto"); ver(""); document.body.style.overflow = "hidden";
+    try { f.focus(); } catch (e) {}
   };
-  var VAPID = "", datos = fetch(WEB + "?api=datos", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
-    if (d && /^[\w-]+\.apps\.googleusercontent\.com$/.test(String(d.google || ""))) GCLI = d.google;
-    if (d && /^[A-Za-z0-9_-]{87}$/.test(String(d.vapid || ""))) VAPID = d.vapid;
-  }).catch(function () {});
-  var usarOtra = function () { try { google.accounts.id.disableAutoSelect(); } catch (x) {} cuenta = null; guardar(""); entrada(); };
-  ["actOtra", "siOtra", "noOtra"].forEach(function (k) { $(k).addEventListener("click", usarOtra); });
+  var llamar = function (fn, args, si, no) {
+    var q = { fn: fn, args: args, si: si, no: no };
+    if (navigator.onLine === false) return setTimeout(function () { sinInternet(q, SIN_RED); }, 30);
+    if (args.indexOf('["sin-internet"') === 0) return conSesion(q);
+    if (fn === "WEBAPI_login") sesionReal("");
+    if (CON_ARCHIVOS.indexOf(fn) >= 0 && (C.permisos || []).indexOf(ARCHIVOS) < 0) return pedirArchivos(q);
+    mandar(q);
+  };
+
+  // Entró sin internet: al volver, la sesión de verdad se pide sola con el mismo PIN (está solo en la memoria, hasta usarlo).
+  // Si ya no se tiene (recargó la página) o el PIN cambió en otro equipo, la App pide el PIN.
+  var entro = null, entrando = null, pidioPin = 0;
+  var sesionReal = function (t) { try { if (t === undefined) return sessionStorage.getItem(PF + "sesion") || ""; if (t) sessionStorage.setItem(PF + "sesion", t); else sessionStorage.removeItem(PF + "sesion"); } catch (e) {} return ""; };
+  var conSesion = function (q) {
+    var seguir = function () { llamar(q.fn, JSON.stringify([sesionReal()].concat(JSON.parse(q.args).slice(1))), q.si, q.no); };
+    if (sesionReal()) return seguir();
+    if (!entro) {
+      q.no("SESION_EXPIRADA");
+      if (/^WEBAPI_motor/.test(q.fn) && Date.now() > pidioPin + 5000) try { pidioPin = Date.now(); W.V2.srv("WEBAPI_zonaHoraria", ["sin-internet"], function () {}); } catch (e) {}   // muestra el PIN
+      return;
+    }
+    entrando = entrando || new Promise(function (si, no) {
+      mandar({ fn: "WEBAPI_login", args: entro, si: function (r) {
+        if (r && r.ok && r.token) { sesionReal(r.token); entro = null; return si(); }
+        entro = null; no("SESION_EXPIRADA");
+      }, no: no });
+    });
+    entrando.then(function () { entrando = null; seguir(); }, function (m) { entrando = null; if (m === "SESION_EXPIRADA") conSesion(q); else q.no(m); });
+  };
+
+  // Sin internet: se puede entrar con el PIN si este equipo tiene la copia cifrada (el PIN la abre; 5 intentos)
+  var sinInternet = function (q, error) {
+    if (!/NetworkError/.test(error)) return q.no(error);
+    var e0 = null; try { e0 = JSON.parse(G.leer("entrada") || "null"); } catch (e) {}
+    if (q.fn === "WEBAPI_estadoRegistro" && e0) return q.si(e0);
+    if (q.fn !== "WEBAPI_login" || !e0 || !W || !W.SPMotor) return q.no(error);
+    var a = JSON.parse(q.args), M = W.SPMotor, A = M._prueba.almacen, usuario = String(a[0]), pin = String(a[1]);
+    A.intentosPIN(usuario).then(function (k) {
+      if (k >= 5) return q.si({ ok: false, error: "Demasiados intentos. Conéctate a internet para entrar." });
+      return A.leerConPIN(usuario, pin, "copia").then(function (c) {
+        if (!c || !c.S) return q.no(error);
+        return M.clave(usuario, pin).then(function () { entro = q.args; sesionReal(""); q.si({ ok: true, token: "sin-internet", nombre: e0.usuario && e0.usuario.nombre || usuario, email: "", modulos: e0.modulos }); });
+      }, function (x) {
+        if (String(x && x.message) !== "PIN") return q.no(error);
+        return A.sumarIntentoPIN(usuario).then(function () { q.si({ ok: false, error: "PIN incorrecto. Vuelve a intentarlo" }); });
+      });
+    }).catch(function () { q.no(error); });
+  };
+
+  // ---------------- Las hojas 4 y 5 ----------------
+  var HOJA = null, colaP = [], colaA = [];
+  var hoja = function (o) { HOJA = o; $("hjT").textContent = o.t; $("hjX").textContent = o.x; $("hjB").textContent = o.b; $("hjNo").textContent = o.n; decir("hjErr", ""); $("hoja").classList.remove("oculto"); $("hjSi").focus(); };
+  var cerrarHoja = function () { var h = HOJA; HOJA = null; $("hoja").classList.add("oculto"); return h; };
+  var pedirPermiso = function (q) {
+    if (Date.now() < seguirSinPermiso) return q && sinInternet(q, SIN_RED);
+    if (q) colaP.push(q);
+    if (HOJA && HOJA.cual === "permiso") return;
+    hoja({ cual: "permiso", t: "Sigamos guardando en tu Drive", b: "Continuar", n: "Ahora no", x: textoPermiso() });
+    if (!oyeMotor) try { W.SPMotor.alCambiar(function () { if (HOJA && HOJA.cual === "permiso") $("hjX").textContent = textoPermiso(); }); oyeMotor = true; } catch (e) {}
+  };
+  var oyeMotor = false, textoPermiso = function () {
+    var k = 0; try { k = W.SPMotor.estado().pendientes.length; } catch (e) {}
+    return "El permiso de Google dura una hora." + (k === 1 ? " Tu movimiento está seguro en este celular." : k > 1 ? " Tus " + k + " movimientos están seguros en este celular." : "");
+  };
+  var pedirArchivos = function (q) {
+    var baja = q.fn === "WEBAPI_descargarMisDatos";
+    if (sinFoto && !baja) return q.no("Sin ese permiso SP no puede usar fotos.");
+    colaA.push(q);
+    if (HOJA) return;
+    hoja({ cual: "archivos", t: baja ? "Para descargar tus datos" : "Para guardar tu foto", b: "Dar el permiso", n: baja ? "Ahora no" : "Seguir sin foto",
+      x: "SP necesita un permiso más: crear archivos en tu Drive. Solo ve los que crea SP, nunca los demás." });
+  };
+  $("hjSi").addEventListener("click", function () {
+    if (!HOJA) return;
+    var cual = HOJA.cual, conArchivos = cual === "archivos" || (C.permisos || []).indexOf(ARCHIVOS) >= 0;
+    pedirGoogle("hjErr", this, conArchivos, function (x) {
+      if (!x.suya || x.correo !== C.correo) return decir("hjErr", "Elige la misma cuenta de SP: " + tapar(C.correo) + ".");
+      if (!x.permiso || (cual === "archivos" && x.permisos.indexOf(ARCHIVOS) < 0)) return decir("hjErr", "Marca la casilla del permiso y toca «Continuar».");
+      anotar(x); LLAVE = ""; seguirSinPermiso = 0;
+      T.postMessage({ tipo: "permiso", boleto: C.boleto, token: C.token, vence: C.vence });
+      cerrarHoja();
+      var todas = colaP, fotos = colaA; colaP = []; colaA = []; todas.forEach(mandar);
+      fotos.forEach(function (q) { llamar(q.fn, q.args, q.si, q.no); });
+      try { W.SPMotor.reintentar(); } catch (e) {}
+    });
+  });
+  $("hjNo").addEventListener("click", function () {
+    var h = cerrarHoja(); if (!h) return;
+    if (h.cual === "permiso") { seguirSinPermiso = Date.now() + 15 * 60000; var p = colaP; colaP = []; p.forEach(function (q) { sinInternet(q, SIN_RED); }); }
+    var a = colaA; colaA = [];
+    a.forEach(function (q) { var baja = q.fn === "WEBAPI_descargarMisDatos"; if (!baja) sinFoto = true; q.no(baja ? "Para descargar tus datos, SP necesita ese permiso." : "Sin ese permiso SP no puede usar fotos."); });
+  });
+
+  // El botón «atrás» del celular, dentro de la App
+  var historia = { push: function (e) { try { history.pushState({ sp: e }, "", AQUI); } catch (x) {} }, alCambiar: function (f) { pintaHist = f; } };
+  window.addEventListener("popstate", function (ev) { if (pintaHist && !/^#avisos=/.test(location.hash)) pintaHist({ state: ev.state && ev.state.sp || null, location: { hash: "", parameter: {}, parameters: {} } }); });
+  // «Permitir avisos» de SHAP vuelve aquí con «#avisos=…»: se abre de nuevo la página
+  window.addEventListener("hashchange", function () { if (/^#avisos=/.test(location.hash)) location.reload(); });
+
+  // Lo que la App guarda en el navegador, con el nombre de este proyecto (todas las puertas comparten la memoria)
+  function MEMORIA(w, pf) {
+    ["localStorage", "sessionStorage"].forEach(function (cual) {
+      var s; try { s = w[cual]; } catch (e) { return; }
+      var p = pf + ":", mias = function () { var l = []; for (var i = 0; i < s.length; i++) { var k = s.key(i); if (k.indexOf(p) === 0) l.push(k.slice(p.length)); } return l; };
+      var o = { getItem: function (k) { return s.getItem(p + k); }, setItem: function (k, v) { s.setItem(p + k, v); }, removeItem: function (k) { s.removeItem(p + k); },
+        clear: function () { mias().forEach(function (k) { s.removeItem(p + k); }); }, key: function (i) { var l = mias(); return i < l.length ? l[i] : null; }, get length() { return mias().length; } };
+      try { Object.defineProperty(w, cual, { value: o, configurable: true }); } catch (e) {}
+    });
+    var I = w.indexedDB;
+    if (I) try { Object.defineProperty(w, "indexedDB", { value: { open: function (n, v) { return v === undefined ? I.open(pf + ":" + n) : I.open(pf + ":" + n, v); }, deleteDatabase: function (n) { return I.deleteDatabase(pf + ":" + n); }, cmp: function (a, b) { return I.cmp(a, b); } }, configurable: true }); } catch (e) {}
+  }
+  // Lo que Apps Script le da a la App: google.script (run, history y url), ahora con el trabajador de este celular
+  function CAPA(w, pf) {
+    var F = w.parent.SPFuera;
+    F.memoria(w, pf);
+    var d = Object.getOwnPropertyDescriptor(w.HTMLIFrameElement.prototype, "srcdoc");   // las pantallas de los módulos van en su propio marco
+    Object.defineProperty(w.HTMLIFrameElement.prototype, "srcdoc", { configurable: true, enumerable: true, get: d.get, set: function (h) { h = String(h); var m = /<head[^>]*>/i.exec(h), i = m ? m.index + m[0].length : 0; d.set.call(this, h.slice(0, i) + F.capa + h.slice(i)); } });
+    var corredor = function (si, no, uo) {
+      return new Proxy({}, { get: function (_, p) {
+        if (p === "withSuccessHandler") return function (f) { return corredor(f, no, uo); };
+        if (p === "withFailureHandler") return function (f) { return corredor(si, f, uo); };
+        if (p === "withUserObject") return function (u) { return corredor(si, no, u); };
+        return function () {
+          F.llamar(String(p), JSON.stringify(Array.prototype.slice.call(arguments)),
+            function (r) { if (si) si(r === undefined || r === null ? null : w.JSON.parse(JSON.stringify(r)), uo); },
+            function (m) { if (no) no(new w.Error(m), uo); });
+        };
+      } });
+    };
+    w.google = { script: { run: corredor(null, null), host: { close: function () {}, origin: w.parent.location.origin },
+      history: { push: function (e) { F.historia.push(e); }, replace: function () {}, setChangeHandler: function (f) { F.historia.alCambiar(f); } },
+      url: { getLocation: function (f) { var p = {}; Object.keys(F.param).forEach(function (k) { p[k] = F.param[k]; }); w.setTimeout(function () { f({ hash: "", parameter: p, parameters: {} }); }, 0); } } } };
+  }
 
   if ("serviceWorker" in navigator) { try { navigator.serviceWorker.register("/prueba/sw.js", { scope: "/prueba/" }).catch(function () {}); } catch (e) {} }
+  try { if (C && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {}); } catch (e) {}
 
   // Los avisos de SHAP (punto 230, diseño 367): las mismas pantallas y el mismo código de la puerta de los clientes (227)
   var porAviso = (function () {
-    var gmail = "", recordado = leer(), IR = "";
-    var error = function (id, t) { $(id).textContent = t || ""; $(id).classList.toggle("oculto", !t); };
-    var guardar = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
+    var APP = AQUI, gmail = "", recordado = C ? C.correo : "", IR = "";
+    var error = decir, guardar = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }, verSi = function () { entrada(); };
     var enviar = function (accion, d) { return fetch(WEB, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ accion: accion, d: d }) }).then(function (r) { return r.json(); }); };
-    var destino = function () { return APP + (IR === "listo" ? "?m=SHAP&avisos=listo" : "?m=SHAP"); };
-    var linkApp = function (e) { return "https://accounts.google.com/AccountChooser?Email=" + e.replace(/\+/g, "%2B") + "&continue=" + encodeURIComponent(destino()); };
+    var destino = function () { return APP + "?m=SHAP" + (IR === "listo" ? "&avisos=listo" : ""); };
+    var linkApp = function () { return destino(); };
   // ---- Punto 227 (diseño 364): los avisos de SHAP en este celular ----
   // Todo el código va aquí (nada de otro sitio). La ficha la firmó SP APP: un solo uso, 10 minutos, ligada al Gmail.
   var FICHA = "", AV_GM = "";
@@ -497,11 +752,10 @@ body.limpio .cabeza { display: none; }
       if (valido(recordado)) datos.then(function () { if (APP) location.replace(linkApp(recordado)); }, function () {});
     }
   }
-    if (IR) IRA = "?m=SHAP";
-    return !!mAv || (IR === "shap" && valido(recordado) && !!APP);
+    return !!mAv;
   })();
 
-  // Al abrir: dentro de otra app, a Chrome o Safari; ya instalada y con la cuenta reconocida, directo a entrar
+  // Al abrir: dentro de otra app, a Chrome o Safari; con la cuenta ya elegida, directo a la App
   var iosDentro = esIos && !instalada && (/GSA\/|Gmail/i.test(ua) || !/Safari\//.test(ua));
   if (iosDentro || /FBAN|FBAV|FB_IAB|FBIOS|Instagram|WhatsApp|Line\/|Snapchat|TikTok|musical_ly|; wv\)/i.test(ua)) {
     var link = location.origin + "/prueba/";
@@ -519,7 +773,7 @@ body.limpio .cabeza { display: none; }
       });
     }
   } else if (porAviso) return;
-  else if (instalada && leer()) verSi(leer());
+  else if (C) { ver(""); abrir(); }
   else entrada();
 })();
 </script>
