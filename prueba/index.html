@@ -389,8 +389,19 @@ body.limpio .cabeza { display: none; }
     if (location.search) { try { history.replaceState(null, "", AQUI + HASH0); } catch (e) {} }
   })();
 
+  // El número al azar de este equipo: el mismo que usa la App (su memoria lleva el nombre del proyecto). SP WEB ata el
+  // permiso a este equipo (seguridad de los equipos, etapa 1): un permiso copiado a otro equipo no sirve.
+  var EQ = (function () {
+    var k = PF + ":sp_disp_id", id = "";
+    try { id = localStorage.getItem(k) || ""; } catch (e) {}
+    if (!/^[A-Za-z0-9-]{8,64}$/.test(id)) {
+      id = window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
+      try { localStorage.setItem(k, id); } catch (e) {}
+    }
+    return id;
+  })();
   var web = function (que, d) {
-    return fetch(WEB, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ accion: "fuera", d: Object.assign({ que: que, proyecto: PROY }, d) }) }).then(function (r) { return r.json(); });
+    return fetch(WEB, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ accion: "fuera", d: Object.assign({ que: que, proyecto: PROY, equipo: EQ }, d) }) }).then(function (r) { return r.json(); });
   };
 
   // ---------------- Google: la ventana para elegir la cuenta y dar el permiso ----------------
@@ -536,7 +547,7 @@ body.limpio .cabeza { display: none; }
     };
     T.onerror = function (e) { if (e.preventDefault) e.preventDefault(); var todas = Object.keys(esperan).map(function (k) { return esperan[k]; }); esperan = {}; todas.forEach(function (q) { q.no("No disponible. Cierra la App y vuelve a abrirla."); }); };
     T.postMessage({ tipo: "empezar", web: WEB, proyecto: PROY, version: p.v, html: p.html, guion: { SP_SIN_LICENCIAS: "SI", SP_APP_URL: location.origin + AQUI },
-      boleto: C.boleto, token: C.token || "", vence: Number(C.vence) || 0, email: C.correo, nombre: C.nombre });
+      boleto: C.boleto, equipo: EQ, token: C.token || "", vence: Number(C.vence) || 0, email: C.correo, nombre: C.nombre });
     var f = $("marco"), cabeza = /<head[^>]*>/i.exec(p.pagina), i = cabeza ? cabeza.index + cabeza[0].length : 0;
     window.SPFuera = { llamar: llamar, param: PARAM, capa: enCodigo(MEMORIA), memoria: MEMORIA, historia: historia };
     f.srcdoc = p.pagina.slice(0, i) + enCodigo(CAPA) + p.pagina.slice(i);
