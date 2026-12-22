@@ -549,7 +549,7 @@ body.limpio .cabeza { display: none; }
     T.postMessage({ tipo: "empezar", web: WEB, proyecto: PROY, version: p.v, html: p.html, guion: { SP_SIN_LICENCIAS: "SI", SP_APP_URL: location.origin + AQUI },
       boleto: C.boleto, equipo: EQ, token: C.token || "", vence: Number(C.vence) || 0, email: C.correo, nombre: C.nombre });
     var f = $("marco"), cabeza = /<head[^>]*>/i.exec(p.pagina), i = cabeza ? cabeza.index + cabeza[0].length : 0;
-    window.SPFuera = { llamar: llamar, param: PARAM, capa: enCodigo(MEMORIA), memoria: MEMORIA, historia: historia };
+    window.SPFuera = { llamar: llamar, param: PARAM, capa: enCodigo(MEMORIA), memoria: MEMORIA, historia: historia, huella: HUELLA };
     f.srcdoc = p.pagina.slice(0, i) + enCodigo(CAPA) + p.pagina.slice(i);
     W = f.contentWindow;
     f.classList.remove("oculto"); ver(""); document.body.style.overflow = "hidden";
@@ -559,7 +559,7 @@ body.limpio .cabeza { display: none; }
     var q = { fn: fn, args: args, si: si, no: no };
     if (navigator.onLine === false) return setTimeout(function () { sinInternet(q, SIN_RED); }, 30);
     if (args.indexOf('["sin-internet"') === 0) return conSesion(q);
-    if (fn === "WEBAPI_login") sesionReal("");
+    if (fn === "WEBAPI_login") { sesionReal(""); porHuella = false; }
     if (CON_ARCHIVOS.indexOf(fn) >= 0 && (C.permisos || []).indexOf(ARCHIVOS) < 0) return pedirArchivos(q);
     mandar(q);
   };
@@ -567,11 +567,17 @@ body.limpio .cabeza { display: none; }
   // Entró sin internet: al volver, la sesión de verdad se pide sola con el mismo PIN (está solo en la memoria, hasta usarlo).
   // Si ya no se tiene (recargó la página) o el PIN cambió en otro equipo, la App pide el PIN.
   var entro = null, entrando = null, pidioPin = 0;
+  var porHuella = false;   // 386a: entró sin internet con la huella (sin PIN en la memoria): sin internet no se pide el PIN
   var sesionReal = function (t) { try { if (t === undefined) return sessionStorage.getItem(PF + "sesion") || ""; if (t) sessionStorage.setItem(PF + "sesion", t); else sessionStorage.removeItem(PF + "sesion"); } catch (e) {} return ""; };
   var conSesion = function (q) {
     var seguir = function () { llamar(q.fn, JSON.stringify([sesionReal()].concat(JSON.parse(q.args).slice(1))), q.si, q.no); };
     if (sesionReal()) return seguir();
     if (!entro) {
+      // Entró con la huella: sin internet se sigue con lo del equipo; con internet, el PIN (se pregunta de verdad a SP WEB)
+      if (porHuella) {
+        if (navigator.onLine === false) return q.no(SIN_RED);
+        return fetch(WEB, { method: "GET", cache: "no-store" }).then(function () { q.no("SESION_EXPIRADA"); }, function () { q.no(SIN_RED); });
+      }
       q.no("SESION_EXPIRADA");
       if (/^WEBAPI_motor/.test(q.fn) && Date.now() > pidioPin + 5000) try { pidioPin = Date.now(); W.V2.srv("WEBAPI_zonaHoraria", ["sin-internet"], function () {}); } catch (e) {}   // muestra el PIN
       return;
@@ -592,7 +598,9 @@ body.limpio .cabeza { display: none; }
     if (q.fn === "WEBAPI_estadoRegistro" && e0) return q.si(e0);
     if (q.fn !== "WEBAPI_login" || !e0 || !W || !W.SPMotor) return q.no(error);
     var a = JSON.parse(q.args), M = W.SPMotor, A = M._prueba.almacen, usuario = String(a[0]), pin = String(a[1]);
-    A.intentosPIN(usuario).then(function (k) {
+    // La copia cerrada con el PIN y la parte de SP (opción B): el PIN solo no la abre; sin internet, solo con la huella (386a)
+    A.conParte(usuario).then(function (b) { if (b) return q.no(error); return conPIN(); }).catch(function () { q.no(error); });
+    var conPIN = function () { return A.intentosPIN(usuario).then(function (k) {
       if (k >= 5) return q.si({ ok: false, error: "Demasiados intentos. Conéctate a internet para entrar." });
       return A.leerConPIN(usuario, pin, "copia").then(function (c) {
         if (!c || !c.S) return q.no(error);
@@ -601,8 +609,60 @@ body.limpio .cabeza { display: none; }
         if (String(x && x.message) !== "PIN") return q.no(error);
         return A.sumarIntentoPIN(usuario).then(function () { q.si({ ok: false, error: "PIN incorrecto. Vuelve a intentarlo" }); });
       });
-    }).catch(function () { q.no(error); });
+    }).catch(function () { q.no(error); }); };
   };
+
+  // ---------------- 386a: la huella, el rostro o el bloqueo del equipo (opción A) ----------------
+  // La llave de acceso vive en el chip seguro del equipo; con la huella da un secreto fijo (extensión «prf» de WebAuthn)
+  // que cierra la llave de la copia. La huella no sale del equipo y SP no la ve. Probado por el dueño el 21/12 (/prueba-huella).
+  var HUELLA = (function () {
+    var SAL = new TextEncoder().encode("SP · la copia del equipo · 386a");
+    var azar = function (n) { return crypto.getRandomValues(new Uint8Array(n)); };
+    var b64 = function (b) { var u = new Uint8Array(b), s = ""; for (var i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s); };
+    var deB64 = function (t) { var s = atob(t), u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; };
+    var sinPrf = function () { var e = new Error("sin prf"); e.name = "SinPrf"; return e; };
+    var secreto = function (id) {
+      return navigator.credentials.get({ publicKey: { challenge: azar(32), rpId: location.hostname, userVerification: "required", timeout: 60000,
+        allowCredentials: [{ type: "public-key", id: deB64(id) }], extensions: { prf: { eval: { first: SAL } } } } }).then(function (a) {
+        var x = a && a.getClientExtensionResults ? a.getClientExtensionResults() : {};
+        if (!(x.prf && x.prf.results && x.prf.results.first)) throw sinPrf();
+        return b64(x.prf.results.first);
+      });
+    };
+    return {
+      /** ¿El equipo tiene huella, rostro o bloqueo de pantalla para SP? */
+      puede: function () {
+        try { if (!window.PublicKeyCredential || !PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable || !navigator.credentials) return Promise.resolve(false); return PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().catch(function () { return false; }); }
+        catch (e) { return Promise.resolve(false); }
+      },
+      /** Crea la llave de acceso de SP en este equipo y devuelve { id, secreto } (si el equipo no da el secreto: «sin prf»). */
+      crear: function (nombre) {
+        var n = String(nombre || "SP").slice(0, 60);
+        return navigator.credentials.create({ publicKey: { challenge: azar(32), rp: { id: location.hostname, name: "SP" }, user: { id: azar(16), name: n, displayName: n },
+          pubKeyCredParams: [{ type: "public-key", alg: -7 }, { type: "public-key", alg: -257 }],
+          authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "required", residentKey: "preferred" },
+          timeout: 60000, attestation: "none", extensions: { prf: { eval: { first: SAL } } } } }).then(function (c) {
+          var x = c.getClientExtensionResults ? c.getClientExtensionResults() : {}, id = b64(c.rawId);
+          if (x.prf && x.prf.enabled === false) throw sinPrf();
+          if (x.prf && x.prf.results && x.prf.results.first) return { id: id, secreto: b64(x.prf.results.first) };
+          return secreto(id).then(function (s) { return { id: id, secreto: s }; });
+        });
+      },
+      /** Sin internet: la huella abre la copia de la cuenta y se entra como con el PIN sin internet. */
+      entrar: function (usuario) {
+        var e0 = null; try { e0 = JSON.parse(G.leer("entrada") || "null"); } catch (e) {}
+        if (!e0 || !W || !W.SPMotor) return Promise.resolve({ ok: false, error: "Conéctate a internet y entra con tu PIN." });
+        var M = W.SPMotor;
+        return M.huella.id(usuario).then(function (id) { if (!id) throw sinPrf(); return secreto(id); })
+          .then(function (s) { return M.huella.abrir(usuario, s); })
+          .then(function (ok) {
+            if (!ok) return { ok: false, error: "Tu huella no abrió la copia de este celular. Conéctate a internet y entra con tu PIN." };
+            entro = null; porHuella = true; sesionReal("");
+            return { ok: true, token: "sin-internet", nombre: e0.usuario && e0.usuario.nombre || usuario, email: "", modulos: e0.modulos };
+          }, function (e) { return { ok: false, error: e && e.name === "NotAllowedError" ? "No se usó la huella. Toca «Usar huella digital» para intentarlo otra vez." : "Tu huella no abrió SP aquí. Conéctate a internet y entra con tu PIN." }; });
+      }
+    };
+  })();
 
   // ---------------- Las hojas 4 y 5 ----------------
   var HOJA = null, colaP = [], colaA = [];
