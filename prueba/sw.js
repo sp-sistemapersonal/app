@@ -1,6 +1,6 @@
 /* SP PRUEBA · puerta (punto 229, diseño 366): guarda solo la cáscara de la puerta de SP PRUEBA (alcance /prueba/), para
    abrirla rápido. Nunca datos: lo que va a Google pasa directo y no se guarda. */
-const CACHE = "sp-prueba-21be0543ad";
+const CACHE = "sp-prueba-add9bc92b8";
 const CASCARA = ["/prueba/", "/prueba/manifest.webmanifest", "/prueba/iconos/icono-192.png", "/prueba/iconos/icono-512.png", "/prueba/iconos/favicon-48.png"];
 
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CASCARA)).then(() => self.skipWaiting())); });

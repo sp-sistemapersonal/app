@@ -378,6 +378,9 @@ body.limpio .cabeza { display: none; }
   if (!C || !valido(String(C.correo || "")) || !C.boleto) C = null;
   var guardarCuenta = function () { G.poner("cuenta", C ? JSON.stringify(C) : ""); };
   var olvidar = function () { C = null; LLAVE = ""; G.poner("cuenta", ""); G.poner("entrada", ""); };
+  // 381c: la última vez que SP WEB confirmó que este equipo sigue en la cuenta. Sin internet, la huella abre SP hasta 3 días
+  // después (texto aprobado del 381c: «Sin internet, deja de entrar en 3 días como máximo»).
+  var VISTO_MAX = 3 * 86400000, visto = function () { G.poner("visto", String(Date.now())); };
 
   // Con qué se abre la App: ?m=SHAP (por un aviso), ?avisos=listo, ?otra=1 («Usar otra cuenta»)
   var PARAM = {}, HASH0 = ""; try { HASH0 = String(location.hash || ""); } catch (e) {}
@@ -512,17 +515,36 @@ body.limpio .cabeza { display: none; }
       if (!v) throw new Error("red");
       preparar();
       return (LLAVE ? Promise.resolve(LLAVE) : web("renovar", { version: v.v, boleto: C.boleto }).then(function (r) {
-        if (r && r.ok === true) { C.token = r.at; C.vence = Date.now() + 1000 * r.seg; guardarCuenta(); return r.llave; }
-        throw new Error(r && r.permiso === false ? "permiso" : "web");
+        if (r && r.ok === true) { C.token = r.at; C.vence = Date.now() + 1000 * r.seg; guardarCuenta(); visto(); return r.llave; }
+        throw new Error(r && r.quitado === true ? "quitado" : r && r.permiso === false ? "permiso" : "web");
       })).then(function (k) { return bajar(v, k); }).then(function (p) { return bd("poner", p).catch(function () {}).then(function () { return p; }); })
-        .catch(function (e) { if (mia) return mia; throw e; });
+        .catch(function (e) { if (mia && e.message !== "quitado") return mia; throw e; });   // (un equipo quitado no abre ni lo guardado)
     }).then(function (p) { clearTimeout(t); arrancar(p); }).catch(function (e) {
       clearTimeout(t); abriendo = false; LLAVE = "";
+      if (e.message === "quitado") return equipoQuitado();
       if (e.message === "permiso") return entrada("Vuelve a elegir tu cuenta de Google.");
       preparar(); decir("prErr", e.message === "red" || e.message === "web" || e instanceof TypeError ? NO_CONECTA : "No pudimos preparar la App. Intenta de nuevo."); $("prOtra").classList.remove("oculto");
     });
   };
   $("prOtra").addEventListener("click", function () { versionP = null; abrir(); });
+
+  // 381c: este equipo se quitó de la cuenta (lo dijo SP WEB al renovar el permiso o al poner el PIN). Se borra lo que SP
+  // tenía aquí: la copia, lo que esperaba subir, las fotos, la huella, «Volver sin esperar» y el permiso. Queda el número
+  // del equipo: para volver, se entra otra vez con la cuenta de Google y el PIN, como un equipo nuevo.
+  var quitandoEq = false;
+  var equipoQuitado = function () {
+    if (quitandoEq) return; quitandoEq = true;
+    try { if (T) T.terminate(); } catch (e) {}
+    T = null; esperan = {};
+    var f = $("marco"); try { f.srcdoc = ""; f.classList.add("oculto"); } catch (e) {}
+    document.body.style.overflow = "";
+    ["sp_motor", "sp_vuelta"].forEach(function (n) { try { indexedDB.deleteDatabase(PF + ":" + n); } catch (e) {} });
+    [localStorage, sessionStorage].forEach(function (s) {
+      try { var l = []; for (var i = 0; i < s.length; i++) { var k = s.key(i); if (k && k.indexOf(PF) === 0 && k !== PF + ":sp_disp_id") l.push(k); } l.forEach(function (k) { s.removeItem(k); }); } catch (e) {}
+    });
+    olvidar(); abriendo = false; quitandoEq = false;
+    entrada("Este equipo se quitó de tu cuenta y se borró lo que SP tenía guardado aquí. Para volver a usarlo, entra con tu cuenta de Google y tu PIN.");
+  };
 
   // ---------------- La App en su marco y el trabajador ----------------
   var T = null, W = null, n = 0, esperan = {}, seguirSinPermiso = 0, sinFoto = false, pintaHist = null;
@@ -533,7 +555,8 @@ body.limpio .cabeza { display: none; }
     T = new Worker(URL.createObjectURL(new Blob([p.trabajador], { type: "text/javascript" })));
     T.onmessage = function (ev) {
       var m = ev.data || {};
-      if (m.tipo === "permiso") { if (C) { C.token = m.token; C.vence = m.vence; guardarCuenta(); } return; }
+      if (m.tipo === "permiso") { if (C) { C.token = m.token; C.vence = m.vence; guardarCuenta(); visto(); } return; }
+      if (m.tipo === "quitado") return equipoQuitado();
       if (m.tipo !== "respuesta" || !esperan[m.n]) return;
       var q = esperan[m.n]; delete esperan[m.n];
       if (m.error === "SP_PERMISO") {
@@ -543,6 +566,7 @@ body.limpio .cabeza { display: none; }
       }
       if (m.error !== undefined) return sinInternet(q, m.error);
       if (q.fn === "WEBAPI_estadoRegistro" && m.r && m.r.hayUsuario) G.poner("entrada", JSON.stringify(m.r));
+      if (q.fn === "WEBAPI_login" && m.r && m.r.ok === true) visto();
       q.si(m.r);
     };
     T.onerror = function (e) { if (e.preventDefault) e.preventDefault(); var todas = Object.keys(esperan).map(function (k) { return esperan[k]; }); esperan = {}; todas.forEach(function (q) { q.no("No disponible. Cierra la App y vuelve a abrirla."); }); };
@@ -652,6 +676,7 @@ body.limpio .cabeza { display: none; }
       entrar: function (usuario) {
         var e0 = null; try { e0 = JSON.parse(G.leer("entrada") || "null"); } catch (e) {}
         if (!e0 || !W || !W.SPMotor) return Promise.resolve({ ok: false, error: "Conéctate a internet y entra con tu PIN." });
+        if (!(Date.now() - (Number(G.leer("visto")) || 0) < VISTO_MAX)) return Promise.resolve({ ok: false, tarde: true, error: "Hace más de 3 días que este equipo no se conecta. Conéctate a internet y entra con tu PIN." });
         var M = W.SPMotor;
         return M.huella.id(usuario).then(function (id) { if (!id) throw sinPrf(); return secreto(id); })
           .then(function (s) { return M.huella.abrir(usuario, s); })
