@@ -184,6 +184,22 @@ body.limpio .cabeza { display: none; }
 .hoja380 > div { width: 100%; max-width: 480px; padding: 26px 24px calc(22px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; background: #0e1422; border-top: 1px solid rgba(212,175,55,.45); border-radius: 26px 26px 0 0; }
 .hoja380 h2 { font-size: 20px; font-weight: 800; color: #fff; }
 .oculto.hoja380, #marco.oculto { display: none; }
+/* 382c: «¿Desde dónde entras?» y, en un equipo prestado sin internet, la App tapada */
+.donde382 { margin-top: 18px; font-size: 22px; line-height: 28px; font-weight: 800; color: #F2CE5E; }
+.op382 { width: 100%; padding: 14px 16px; border-radius: 18px; display: flex; flex-direction: column; gap: 4px; text-align: center; cursor: pointer; font-family: Inter, sans-serif; }
+.op382 b { font-size: 18px; line-height: 24px; font-weight: 800; } .op382 span { font-size: 14px; line-height: 20px; }
+.op382.mio { border: 0; background: #F2CE5E; color: #2a2100; } .op382.mio b { color: #2a2100; }
+.op382.presta { border: 1px solid rgba(242,202,80,.6); background: rgba(14,20,34,.85); color: #cbd5e1; } .op382.presta b { color: #F2CE5E; }
+#tapa382 { position: fixed; z-index: 70; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center; background: rgba(6,9,15,.96); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+#tapa382.oculto { display: none; }
+#tapa382 .ic { width: 84px; height: 84px; border-radius: 24px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(242,202,80,.55); background: #16130a; color: #F2CE5E; }
+#tapa382 .ic svg { width: 40px; height: 40px; fill: currentColor; }
+#tapa382 .et { font: 700 13px Inter, sans-serif; letter-spacing: .22em; color: #F2CE5E; text-transform: uppercase; }
+#tapa382 h2 { font-size: 28px; line-height: 34px; font-weight: 800; color: #fff; }
+#tapa382 p { max-width: 360px; color: #cbd5e1; font-size: 16px; line-height: 24px; }
+#tapa382 .lista { max-width: 360px; width: 100%; padding: 14px 18px; border-radius: 18px; border: 1px solid #1E2638; background: rgba(14,20,34,.85); color: #cbd5e1; font-size: 15px; line-height: 22px; text-align: left; }
+#tapa382 .esp { display: flex; align-items: center; gap: 8px; color: #94a3b8; font-size: 15px; } #tapa382 .esp i { width: 9px; height: 9px; border-radius: 50%; background: #F2CE5E; animation: lat382 1.4s ease-in-out infinite; }
+@keyframes lat382 { 50% { opacity: .3; } }
 </style>
 </head>
 <body>
@@ -234,6 +250,20 @@ body.limpio .cabeza { display: none; }
         <div class="aviso mal oculto" id="peErr" role="alert"></div>
         <button type="button" class="btnG" id="peDar"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.9 6.2C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>Dar el permiso</button>
         <button class="enl2" type="button" id="peOtra">Usar otra cuenta</button>
+      </div>
+    </div>
+    <!-- 382c · Después de «Tu acceso está activo»: ¿su equipo o uno prestado? (el texto cambia según el equipo) -->
+    <div class="vista v372 oculto" id="vDonde">
+      <div class="arriba">
+        <img class="icoCore chico" src="/prueba/iconos/icono-192.png" alt="SP PRUEBA">
+        <h1 class="t372">Tu acceso está <em>activo</em></h1>
+        <div class="cuenta"><span class="ini" id="dnIni"></span><span class="tx"><b id="dnNom"></b><small id="dnMail"></small></span><span class="ok"><span class="ic " style="width:22px;height:22px"><svg viewBox="0 0 960 960" fill="currentColor" aria-hidden="true"><path d="M385.5 706.5 174.5 496.0 228.5 441.5 385.5 598.5 731.5 253.0 785.5 307.0Z"/></svg></span></span></div>
+        <h2 class="donde382">¿Desde dónde entras?</h2>
+      </div>
+      <div class="abajo">
+        <button type="button" class="op382 mio" id="dnMio"><b id="dnMioT">Es mi celular</b><span id="dnMioX">Instalo SP y la uso siempre, también sin internet.</span></button>
+        <button type="button" class="op382 presta" id="dnPresta"><b id="dnPrestaT">Es otro dispositivo</b><span>Sin instalar, solo con internet. No guardamos tus datos aquí.</span></button>
+        <button class="enl2" type="button" id="dnOtra">No es mi cuenta · Usar otra</button>
       </div>
     </div>
     <!-- 2 · Es la cuenta de SP PRUEBA: recién aquí se instala (Android, iPhone y computadora, como la de los clientes) -->
@@ -341,6 +371,14 @@ body.limpio .cabeza { display: none; }
     </div>
   </div>
 </div>
+<div id="tapa382" class="oculto" role="alertdialog" aria-labelledby="tpT">
+  <div class="ic"><svg viewBox="0 0 24 24"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4c-1.48 0-2.85.43-4.01 1.17l1.46 1.46A5.497 5.497 0 0 1 17.5 11.5v.5H19a3 3 0 0 1 3 3c0 1.13-.64 2.11-1.56 2.62l1.45 1.45C23.16 18.16 24 16.68 24 15c0-2.64-2.05-4.78-4.65-4.96zM3 5.27l2.75 2.74C2.56 8.15 0 10.77 0 14c0 3.31 2.69 6 6 6h11.73l2 2L21 20.73 4.27 4 3 5.27zM7.73 10l8 8H6c-2.21 0-4-1.79-4-4s1.79-4 4-4h1.73z"/></svg></div>
+  <div class="et" id="tpEt">Celular prestado</div>
+  <h2 id="tpT">Sin internet</h2>
+  <p>En un equipo prestado, SP solo funciona con internet. Por seguridad tapamos tu App.</p>
+  <div class="lista">✓ Lo que guardaste ya está en tu cuenta.<br>• Lo que escribías sin guardar se perdió.<br>• Cuando vuelva el internet, te pediremos tu PIN otra vez.</div>
+  <div class="esp"><i></i>Esperando el internet…</div>
+</div>
 <iframe id="marco" class="oculto" title="SP PRUEBA" allow="clipboard-read; clipboard-write; camera; microphone; fullscreen"></iframe>
 <!-- 4 y 5 · Con la App abierta: renovar el permiso, o el permiso extra para fotos y descargas -->
 <div class="hoja380 oculto" id="hoja" role="dialog" aria-modal="true" aria-labelledby="hjT"><div>
@@ -359,7 +397,7 @@ body.limpio .cabeza { display: none; }
   // Sin cifrar solo se guardan aquí: la App, el permiso de Google (dura una hora) y el boleto. Los datos, nunca.
   var WEB = "https://script.google.com/macros/s/AKfycbyDY7e6pd_-rVcpRUT7Uzsd-2z3gxoo5sZZxbMxWU5VzJvTRqtM34zCwa3QulXBTQ_jfA/exec", PROY = "prueba", AQUI = "/prueba/", PF = "sp_" + PROY + "_";
   var $ = function (id) { return document.getElementById(id); };
-  var VISTAS = ["vEntrada", "vPrep", "vPerm", "vActivo", "vNo", "vAndroid", "vIos", "vAvPedir", "vAvListo", "vAvBloq", "vAvIos"];
+  var VISTAS = ["vEntrada", "vPrep", "vPerm", "vDonde", "vActivo", "vNo", "vAndroid", "vIos", "vAvPedir", "vAvListo", "vAvBloq", "vAvIos"];
   var ver = function (v) { VISTAS.forEach(function (k) { $(k).classList.toggle("oculto", k !== v); }); $("cabAv").classList.toggle("oculto", !/^vAv/.test(v || "")); window.scrollTo(0, 0); };
   var valido = function (e) { return /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(e) && e.length <= 130; };
   var G = { leer: function (k) { try { return localStorage.getItem(PF + k) || ""; } catch (e) { return ""; } }, poner: function (k, v) { try { if (v) localStorage.setItem(PF + k, v); else localStorage.removeItem(PF + k); } catch (e) {} } };
@@ -376,11 +414,15 @@ body.limpio .cabeza { display: none; }
   var C = null, LLAVE = "";
   try { C = JSON.parse(G.leer("cuenta") || "null"); } catch (e) { C = null; }
   if (!C || !valido(String(C.correo || "")) || !C.boleto) C = null;
-  var guardarCuenta = function () { G.poner("cuenta", C ? JSON.stringify(C) : ""); };
+  // 382c: ¿el equipo es de la persona o prestado? «Es mío» se guarda aquí; «prestado» solo en la memoria de esta página
+  // (al recargar vuelve a preguntar). Un equipo con la cuenta ya guardada o con SP instalada es de la persona.
+  var PRESTADO = false;
+  if ((C || instalada) && G.leer("equipo") !== "mio") G.poner("equipo", "mio");
+  var guardarCuenta = function () { if (!PRESTADO) G.poner("cuenta", C ? JSON.stringify(C) : ""); };
   var olvidar = function () { C = null; LLAVE = ""; G.poner("cuenta", ""); G.poner("entrada", ""); };
   // 381c: la última vez que SP WEB confirmó que este equipo sigue en la cuenta. Sin internet, la huella abre SP hasta 3 días
   // después (texto aprobado del 381c: «Sin internet, deja de entrar en 3 días como máximo»).
-  var VISTO_MAX = 3 * 86400000, visto = function () { G.poner("visto", String(Date.now())); };
+  var VISTO_MAX = 3 * 86400000, visto = function () { if (!PRESTADO) G.poner("visto", String(Date.now())); };
 
   // Con qué se abre la App: ?m=SHAP (por un aviso), ?avisos=listo, ?otra=1 («Usar otra cuenta»)
   var PARAM = {}, HASH0 = ""; try { HASH0 = String(location.hash || ""); } catch (e) {}
@@ -388,21 +430,32 @@ body.limpio .cabeza { display: none; }
     var q = new URLSearchParams(location.search);
     if (q.get("otra") === "1") olvidar();
     if (q.get("ir") === "shap" || q.get("m") === "SHAP") PARAM.m = "SHAP";
+    // Punto 231 (diseño 394b): el botón del correo. ?ir=resumen&m=SFPI|SHAP&s=AAAA-MM-DD abre «Tu resumen de la semana»
+    // con la semana del correo; ?ir=aviso&m=SFPI&t=C&r=<id> abre el gasto fijo del aviso. Solo lo que tiene esa forma.
+    var ir = q.get("ir"), mm = q.get("m");
+    if ((ir === "resumen" || ir === "aviso") && (mm === "SFPI" || mm === "SHAP")) {
+      PARAM.ir = ir; PARAM.m = mm;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(q.get("s") || "")) PARAM.s = q.get("s");
+      if (/^[A-J]$/.test(q.get("t") || "")) PARAM.t = q.get("t");
+      if (/^[A-Za-z0-9_-]{1,24}$/.test(q.get("r") || "")) PARAM.r = q.get("r");
+    }
     if (q.get("avisos") === "listo") PARAM.avisos = "listo";
     if (location.search) { try { history.replaceState(null, "", AQUI + HASH0); } catch (e) {} }
   })();
 
   // El número al azar de este equipo: el mismo que usa la App (su memoria lleva el nombre del proyecto). SP WEB ata el
   // permiso a este equipo (seguridad de los equipos, etapa 1): un permiso copiado a otro equipo no sirve.
-  var EQ = (function () {
-    var k = PF + ":sp_disp_id", id = "";
-    try { id = localStorage.getItem(k) || ""; } catch (e) {}
+  // (382c: un equipo nuevo guarda su número solo cuando la persona dice «es mío»; si es prestado, queda en la memoria)
+  var EQ_K = PF + ":sp_disp_id", EQ = (function () {
+    var id = "";
+    try { id = localStorage.getItem(EQ_K) || ""; } catch (e) {}
     if (!/^[A-Za-z0-9-]{8,64}$/.test(id)) {
       id = window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
-      try { localStorage.setItem(k, id); } catch (e) {}
+      if (C || instalada) try { localStorage.setItem(EQ_K, id); } catch (e) {}
     }
     return id;
   })();
+  var fijarEq = function () { try { if (!localStorage.getItem(EQ_K)) localStorage.setItem(EQ_K, EQ); } catch (e) {} };
   var web = function (que, d) {
     return fetch(WEB, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ accion: "fuera", d: Object.assign({ que: que, proyecto: PROY, equipo: EQ }, d) }) }).then(function (r) { return r.json(); });
   };
@@ -435,9 +488,25 @@ body.limpio .cabeza { display: none; }
   var trasGoogle = function (x) {
     if (!x.suya) { olvidar(); ponCuenta("no", x); return ver("vNo"); }
     if (!x.permiso) { ponCuenta("pe", x); return ver("vPerm"); }
-    anotar(x);
-    if (instalada) abrir(); else verActivo();
+    if (instalada || G.leer("equipo") === "mio") { fijarEq(); anotar(x); return instalada ? abrir() : verActivo(); }
+    PRESTADO = true; anotar(x); PRESTADO = false;   // (en la memoria hasta que responda: no se guarda nada todavía)
+    verDonde();
   };
+  // ---------------- 382c: «¿Desde dónde entras?» ----------------
+  var tipoEq = esIos ? (/iPad/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? "tablet" : "celular") : plataforma === "android" ? (/Mobile/i.test(ua) ? "celular" : "tablet") : "computadora";
+  var TX382 = {
+    celular: ["Es mi celular", "Instalo SP y la uso siempre, también sin internet.", "Es otro dispositivo", "Celular prestado"],
+    computadora: ["Es mi computadora", "La uso siempre, también sin internet.", "Es una computadora prestada", "Computadora prestada"],
+    tablet: ["Es mi tablet", "Instalo SP y la uso siempre, también sin internet.", "Es una tablet prestada", "Tablet prestada"]
+  }[tipoEq];
+  var verDonde = function () {
+    ponCuenta("dn", C);
+    $("dnMioT").textContent = TX382[0]; $("dnMioX").textContent = TX382[1]; $("dnPrestaT").textContent = TX382[2];
+    ver("vDonde");
+  };
+  $("dnMio").addEventListener("click", function () { G.poner("equipo", "mio"); fijarEq(); guardarCuenta(); verActivo(); });
+  $("dnPresta").addEventListener("click", function () { PRESTADO = true; window.SPEquipo = { prestado: true }; abrir(); });
+  $("dnOtra").addEventListener("click", function () { olvidar(); entrada(); });
   $("entrar").addEventListener("click", function () { pedirGoogle("err", this, false, trasGoogle); });
   $("peDar").addEventListener("click", function () { pedirGoogle("peErr", this, false, trasGoogle); });
   var entrada = function (t) { ver("vEntrada"); decir("err", t); };
@@ -507,7 +576,7 @@ body.limpio .cabeza { display: none; }
     $("prOtra").classList.add("oculto"); decir("prErr", "");
     var mia = null, preparar = function () { ponCuenta("pr", C); avance(0); ver("vPrep"); };
     var t = setTimeout(preparar, 1200);   // (si ya está en el celular abre antes: no se ve esta pantalla)
-    bd("leer").catch(function () { return null; }).then(function (p) {
+    (PRESTADO ? Promise.resolve(null) : bd("leer").catch(function () { return null; })).then(function (p) {
       mia = p && p.pagina && p.trabajador ? p : null;
       return mia ? conTope(version(), 2500).catch(function () { return null; }) : version();
     }).then(function (v) {
@@ -517,7 +586,7 @@ body.limpio .cabeza { display: none; }
       return (LLAVE ? Promise.resolve(LLAVE) : web("renovar", { version: v.v, boleto: C.boleto }).then(function (r) {
         if (r && r.ok === true) { C.token = r.at; C.vence = Date.now() + 1000 * r.seg; guardarCuenta(); visto(); return r.llave; }
         throw new Error(r && r.quitado === true ? "quitado" : r && r.permiso === false ? "permiso" : "web");
-      })).then(function (k) { return bajar(v, k); }).then(function (p) { return bd("poner", p).catch(function () {}).then(function () { return p; }); })
+      })).then(function (k) { return bajar(v, k); }).then(function (p) { return PRESTADO ? p : bd("poner", p).catch(function () {}).then(function () { return p; }); })
         .catch(function (e) { if (mia && e.message !== "quitado") return mia; throw e; });   // (un equipo quitado no abre ni lo guardado)
     }).then(function (p) { clearTimeout(t); arrancar(p); }).catch(function (e) {
       clearTimeout(t); abriendo = false; LLAVE = "";
@@ -546,6 +615,35 @@ body.limpio .cabeza { display: none; }
     entrada("Este equipo se quitó de tu cuenta y se borró lo que SP tenía guardado aquí. Para volver a usarlo, entra con tu cuenta de Google y tu PIN.");
   };
 
+  // 382c: en un equipo prestado, la memoria de la App es solo de esta página (con el número del equipo, que tampoco se guarda)
+  var memPagina = function () {
+    var hacer = function (m) { return { _spMemoria: true, getItem: function (k) { k = String(k); return m.has(k) ? m.get(k) : null; }, setItem: function (k, v) { m.set(String(k), String(v)); },
+      removeItem: function (k) { m.delete(String(k)); }, clear: function () { m.clear(); }, key: function (i) { return Array.from(m.keys())[i] || null; }, get length() { return m.size; } }; };
+    var l = new Map(); l.set("sp_disp_id", EQ);
+    return { localStorage: hacer(l), sessionStorage: hacer(new Map()) };
+  };
+  // 382b: «Salir» en un equipo prestado (la App ya cerró la sesión): se cierra todo y se vuelve a elegir la cuenta
+  var salio = function () {
+    try { if (T) T.terminate(); } catch (e) {}
+    T = null; esperan = {}; sesionMem = ""; entro = null;
+    var f = $("marco"); try { f.srcdoc = ""; f.classList.add("oculto"); } catch (e) {}
+    document.body.style.overflow = ""; $("tapa382").classList.add("oculto");
+    window.SPFuera = null; window.SPEquipo = null;
+    C = null; LLAVE = ""; PRESTADO = false; abriendo = false;
+    entrada();
+  };
+  // 382c: en un equipo prestado, si se va el internet la App se tapa en el acto; al volver, pide el PIN otra vez
+  window.addEventListener("offline", function () {
+    if (!PRESTADO || !T) return;
+    sesionMem = ""; entro = null;
+    $("tpEt").textContent = TX382[3]; $("tapa382").classList.remove("oculto");
+  });
+  window.addEventListener("online", function () {
+    if (!PRESTADO || $("tapa382").classList.contains("oculto")) return;
+    $("tapa382").classList.add("oculto");
+    try { W.V2.srv("WEBAPI_zonaHoraria", ["sin-internet"], function () {}); } catch (e) {}   // (sin sesión: la App muestra el PIN)
+  });
+
   // ---------------- La App en su marco y el trabajador ----------------
   var T = null, W = null, n = 0, esperan = {}, seguirSinPermiso = 0, sinFoto = false, pintaHist = null;
   var CON_ARCHIVOS = ["WEBAPI_subirComprobante", "WEBAPI_leerComprobante", "WEBAPI_descargarMisDatos"];
@@ -557,6 +655,8 @@ body.limpio .cabeza { display: none; }
       var m = ev.data || {};
       if (m.tipo === "permiso") { if (C) { C.token = m.token; C.vence = m.vence; guardarCuenta(); visto(); } return; }
       if (m.tipo === "quitado") return equipoQuitado();
+      // 383: la cuenta se protegió o el PIN cambió en otro equipo: «Volver sin esperar» ya no vale aquí (la App pide el PIN)
+      if (m.tipo === "cerrada") { try { indexedDB.deleteDatabase(PF + ":sp_vuelta"); } catch (e) {} return; }
       if (m.tipo !== "respuesta" || !esperan[m.n]) return;
       var q = esperan[m.n]; delete esperan[m.n];
       if (m.error === "SP_PERMISO") {
@@ -565,15 +665,16 @@ body.limpio .cabeza { display: none; }
         pedirPermiso(null); return q.no(SIN_RED);
       }
       if (m.error !== undefined) return sinInternet(q, m.error);
-      if (q.fn === "WEBAPI_estadoRegistro" && m.r && m.r.hayUsuario) G.poner("entrada", JSON.stringify(m.r));
+      if (q.fn === "WEBAPI_estadoRegistro" && m.r && m.r.hayUsuario && !PRESTADO) G.poner("entrada", JSON.stringify(m.r));
       if (q.fn === "WEBAPI_login" && m.r && m.r.ok === true) visto();
       q.si(m.r);
     };
     T.onerror = function (e) { if (e.preventDefault) e.preventDefault(); var todas = Object.keys(esperan).map(function (k) { return esperan[k]; }); esperan = {}; todas.forEach(function (q) { q.no("No disponible. Cierra la App y vuelve a abrirla."); }); };
     T.postMessage({ tipo: "empezar", web: WEB, proyecto: PROY, version: p.v, html: p.html, guion: { SP_SIN_LICENCIAS: "SI", SP_APP_URL: location.origin + AQUI },
-      boleto: C.boleto, equipo: EQ, token: C.token || "", vence: Number(C.vence) || 0, email: C.correo, nombre: C.nombre });
+      boleto: C.boleto, equipo: EQ, prestado: PRESTADO, token: C.token || "", vence: Number(C.vence) || 0, email: C.correo, nombre: C.nombre });
     var f = $("marco"), cabeza = /<head[^>]*>/i.exec(p.pagina), i = cabeza ? cabeza.index + cabeza[0].length : 0;
-    window.SPFuera = { llamar: llamar, param: PARAM, capa: enCodigo(MEMORIA), memoria: MEMORIA, historia: historia, huella: HUELLA };
+    window.SPEquipo = { prestado: PRESTADO };
+    window.SPFuera = { llamar: llamar, param: PARAM, capa: enCodigo(MEMORIA), memoria: MEMORIA, historia: historia, huella: HUELLA, salio: salio, mem: PRESTADO ? memPagina() : null };
     f.srcdoc = p.pagina.slice(0, i) + enCodigo(CAPA) + p.pagina.slice(i);
     W = f.contentWindow;
     f.classList.remove("oculto"); ver(""); document.body.style.overflow = "hidden";
@@ -592,7 +693,8 @@ body.limpio .cabeza { display: none; }
   // Si ya no se tiene (recargó la página) o el PIN cambió en otro equipo, la App pide el PIN.
   var entro = null, entrando = null, pidioPin = 0;
   var porHuella = false;   // 386a: entró sin internet con la huella (sin PIN en la memoria): sin internet no se pide el PIN
-  var sesionReal = function (t) { try { if (t === undefined) return sessionStorage.getItem(PF + "sesion") || ""; if (t) sessionStorage.setItem(PF + "sesion", t); else sessionStorage.removeItem(PF + "sesion"); } catch (e) {} return ""; };
+  var sesionMem = "";
+  var sesionReal = function (t) { if (PRESTADO) { if (t === undefined) return sesionMem; sesionMem = t || ""; return ""; } try { if (t === undefined) return sessionStorage.getItem(PF + "sesion") || ""; if (t) sessionStorage.setItem(PF + "sesion", t); else sessionStorage.removeItem(PF + "sesion"); } catch (e) {} return ""; };
   var conSesion = function (q) {
     var seguir = function () { llamar(q.fn, JSON.stringify([sesionReal()].concat(JSON.parse(q.args).slice(1))), q.si, q.no); };
     if (sesionReal()) return seguir();
@@ -741,7 +843,10 @@ body.limpio .cabeza { display: none; }
 
   // Lo que la App guarda en el navegador, con el nombre de este proyecto (todas las puertas comparten la memoria)
   function MEMORIA(w, pf) {
+    var F0 = null; try { F0 = w.parent.SPFuera; } catch (e) {}
     ["localStorage", "sessionStorage"].forEach(function (cual) {
+      // 382c: equipo prestado: lo que la App (y cada módulo) guardaría en el navegador queda solo en la memoria de esta página
+      if (F0 && F0.mem) { try { Object.defineProperty(w, cual, { value: F0.mem[cual], configurable: true }); } catch (e) {} return; }
       var s; try { s = w[cual]; } catch (e) { return; }
       var p = pf + ":", mias = function () { var l = []; for (var i = 0; i < s.length; i++) { var k = s.key(i); if (k.indexOf(p) === 0) l.push(k.slice(p.length)); } return l; };
       var o = { getItem: function (k) { return s.getItem(p + k); }, setItem: function (k, v) { s.setItem(p + k, v); }, removeItem: function (k) { s.removeItem(p + k); },

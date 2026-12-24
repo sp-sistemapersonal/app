@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#06090F">
+<title>Protegimos tu cuenta · SP</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Entra a tu App de SP · Sistema Personal.">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/iconos/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/iconos/apple-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SP">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* SP fase 2 · diseño 52 (pantalla 3) con el estilo del login */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #06090F; color: #e8eaf0; font-family: Inter, sans-serif; font-size: 14px; min-height: 100vh; }
+  button { font-family: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+  .esp { position: relative; min-height: 100vh; min-height: 100dvh; overflow: hidden; display: flex; flex-direction: column; align-items: center; padding: calc(36px + env(safe-area-inset-top, 0)) 22px calc(28px + env(safe-area-inset-bottom, 0)); }
+  .fondo { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .halo { position: absolute; top: -40px; left: 50%; width: 420px; height: 320px; margin-left: -210px; border-radius: 50%; background: radial-gradient(ellipse, rgba(245,195,68,.26), rgba(212,175,55,.08) 40%, transparent 72%); filter: blur(40px); animation: respirar 6s ease-in-out infinite; }
+  .rayos { position: absolute; top: -140px; left: 50%; width: 560px; height: 560px; margin-left: -280px; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0 8%, rgba(245,195,68,.09) 10%, transparent 13% 25%, rgba(245,195,68,.07) 28%, transparent 31% 45%, rgba(245,195,68,.09) 48%, transparent 51% 70%, rgba(245,195,68,.07) 73%, transparent 76%); animation: girar 60s linear infinite; -webkit-mask-image: radial-gradient(circle, #000 20%, transparent 65%); mask-image: radial-gradient(circle, #000 20%, transparent 65%); }
+  .polvo i { position: absolute; bottom: -10px; width: 3px; height: 3px; border-radius: 50%; background: #FFE088; box-shadow: 0 0 6px 1px rgba(245,195,68,.9); opacity: 0; animation: subir linear infinite; }
+  .capa { position: relative; z-index: 1; width: 100%; max-width: 420px; display: flex; flex-direction: column; flex: 1; }
+  .anillo { position: relative; display: block; width: 76px; height: 76px; margin: 26px auto 20px; padding: 2px; border-radius: 22px; background: conic-gradient(from var(--ang, 0deg), #7a5c12, #FFE088, #D4AF37, #7a5c12, #F5C344, #7a5c12); animation: angulo 6s linear infinite; box-shadow: 0 0 30px rgba(245,195,68,.55), 0 0 60px rgba(212,175,55,.25); }
+  .anillo span { position: relative; width: 100%; height: 100%; border-radius: 20px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 30% 25%, #2a2f3b, #0d121b 75%); font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 22px; color: #FFE088; text-shadow: 0 0 12px rgba(255,224,136,.9), 0 0 26px rgba(245,195,68,.6); }
+  .anillo span::after { content: ""; position: absolute; top: 0; left: 0; width: 60%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,240,200,.35), transparent); transform: translateX(-150%) skewX(-20deg); animation: brillo 3.5s ease-in-out infinite .5s; }
+  .marca { text-align: center; font-family: "JetBrains Mono", monospace; font-size: 10.5px; letter-spacing: .24em; color: #94a3b8; text-transform: uppercase; }
+  .oro { background: linear-gradient(100deg, #f1e7c8 0%, #F5C344 30%, #FFF4CC 45%, #D4AF37 60%, #FFE088 80%, #f1e7c8 100%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: oroFluye 5s linear infinite; filter: drop-shadow(0 0 12px rgba(245,195,68,.35)); }
+  .tit { text-align: center; font-size: 25px; line-height: 32px; font-weight: 600; letter-spacing: -.02em; margin-top: 8px; }
+  .linea { height: 2px; width: 70px; margin: 12px auto 0; border-radius: 9px; background: linear-gradient(to right, transparent, #F5C344, transparent); box-shadow: 0 0 10px rgba(245,195,68,.9); animation: lineaL 3s ease-in-out infinite; }
+  .txt { text-align: center; color: #94a3b8; font-size: 13.5px; line-height: 20px; margin-top: 12px; }
+  .yo { margin: 16px auto 0; display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: rgba(20,24,33,.7); border: 1px solid rgba(212,175,55,.4); box-shadow: 0 0 16px -4px rgba(245,195,68,.5); font-size: 12px; color: #cbd5e1; align-self: center; }
+  .yo .led { width: 7px; height: 7px; border-radius: 50%; background: #F5C344; box-shadow: 0 0 8px #F5C344; animation: pulso 2s ease-in-out infinite; }
+  .yo b { color: #FFE088; font-weight: 600; }
+  .lista { margin-top: 22px; display: flex; flex-direction: column; gap: 10px; }
+  .it { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border-radius: 14px; background: linear-gradient(180deg, rgba(212,175,55,.06), rgba(10,14,23,.85)); border: 1px solid rgba(212,175,55,.25); }
+  .it .ib { width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: rgba(245,195,68,.08); border: 1px solid rgba(245,195,68,.35); color: #FFE088; box-shadow: 0 0 10px rgba(245,195,68,.3); }
+  .it b { display: block; font-size: 13px; } .it small { display: block; font-size: 11.5px; color: #94a3b8; line-height: 16px; margin-top: 2px; }
+  .abajo { margin-top: auto; padding-top: 22px; display: flex; flex-direction: column; gap: 10px; }
+  .crear { position: relative; overflow: hidden; height: 52px; border-radius: 14px; background: linear-gradient(90deg, #DFB743, #F2CE5E, #C99E2A); color: #2a2100; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 6px 26px rgba(245,195,68,.5), 0 0 50px -10px rgba(245,195,68,.6), inset 0 1px 1px rgba(255,255,255,.7); animation: latirB 2.8s ease-in-out infinite; }
+  .crear::after { content: ""; position: absolute; top: 0; left: 0; width: 60%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent); transform: translateX(-150%) skewX(-20deg); animation: brillo 4s ease-in-out infinite; }
+  .crear:disabled { filter: grayscale(.7) brightness(.7); animation: none; }
+  .fino { font-size: 11px; color: #64748b; text-align: center; line-height: 15px; }
+  .barra { height: 6px; border-radius: 9px; background: rgba(255,255,255,.07); overflow: hidden; margin-top: 26px; }
+  .barra i { display: block; height: 100%; width: 4%; background: linear-gradient(90deg, #c99e2a, #f2ce5e); box-shadow: 0 0 12px rgba(242,202,80,.6); transition: width .6s ease; }
+  .pasos { margin-top: 24px; display: flex; flex-direction: column; gap: 15px; }
+  .ps { display: flex; gap: 12px; align-items: center; font-size: 13.5px; color: #94a3b8; }
+  .ps .e { width: 24px; height: 24px; border-radius: 50%; border: 2px solid rgba(255,255,255,.15); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: transparent; }
+  .ps.ok { color: #e8eaf0; } .ps.ok .e { background: #34d399; border-color: #34d399; color: #053; box-shadow: 0 0 10px rgba(52,211,153,.6); }
+  .ps.va { color: #FFE088; } .ps.va .e { border-color: rgba(242,202,80,.25); border-top-color: #F5C344; animation: girar .9s linear infinite; }
+  .drive { margin-top: 22px; padding: 12px; border-radius: 14px; border: 1px dashed rgba(61,225,252,.4); background: rgba(61,225,252,.05); font-size: 12px; color: #cbd5e1; line-height: 17px; }
+  .drive b { color: #3de1fc; }
+  .err { margin-top: 18px; padding: 12px; border-radius: 14px; border: 1px solid rgba(248,113,113,.45); background: rgba(248,113,113,.07); color: #fecaca; font-size: 12.5px; line-height: 18px; }
+  .oculto { display: none !important; }
+  @property --ang { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+  @keyframes angulo { to { --ang: 360deg; } }
+  @keyframes oroFluye { to { background-position: -250% 0; } }
+  @keyframes brillo { 0%, 55% { transform: translateX(-150%) skewX(-20deg); } 100% { transform: translateX(260%) skewX(-20deg); } }
+  @keyframes latirB { 50% { box-shadow: 0 8px 34px rgba(245,195,68,.7), 0 0 70px -6px rgba(245,195,68,.75), inset 0 1px 1px rgba(255,255,255,.7); } }
+  @keyframes lineaL { 50% { width: 120px; opacity: .7; } }
+  @keyframes pulso { 50% { opacity: .4; } }
+  @keyframes girar { to { transform: rotate(360deg); } }
+  @keyframes respirar { 50% { opacity: .6; transform: scale(1.08); } }
+  @keyframes subir { 0% { transform: translateY(0) scale(.6); opacity: 0; } 10% { opacity: .9; } 80% { opacity: .5; } 100% { transform: translateY(-110vh) scale(1.1); opacity: 0; } }
+/* Lo propio de la puerta (diseño 191), con los mismos colores y medidas de la App */
+.ic { display: inline-flex; flex-shrink: 0; vertical-align: -3px; }
+.ic svg { display: block; width: 100%; height: 100%; }
+.cabeza { display: flex; align-items: center; gap: 12px; text-align: left; }
+.cabeza .anillo { width: 50px; height: 50px; margin: 0; flex-shrink: 0; border-radius: 15px; }
+.cabeza .anillo span { border-radius: 13px; font-size: 19px; }
+.cabeza b { display: block; font-size: 15px; font-weight: 700; }
+.cabeza small { display: block; margin-top: 2px; font-size: 12px; color: #94a3b8; }
+.vista { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
+.grande { font-size: 25px; line-height: 32px; font-weight: 600; letter-spacing: -.02em; }
+.sub { color: #94a3b8; font-size: 13.5px; line-height: 20px; }
+.et { display: block; margin-bottom: 6px; font-size: 12px; font-weight: 600; color: #e2e8f0; }
+.caja { width: 100%; height: 50px; padding: 0 14px; border-radius: 12px; background: rgba(6,9,15,.85); border: 1px solid #1E2638; color: #fff; font: 500 16px Inter, sans-serif; outline: 0; }
+.caja:focus { border-color: rgba(245,195,68,.7); }
+.crear { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; text-decoration: none; font-size: 15px; font-weight: 700; }
+.crear.apagado { filter: grayscale(.7) brightness(.7); pointer-events: none; }
+.borde { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; padding: 8px 12px; border-radius: 14px; border: 1px solid rgba(212,175,55,.5); background: transparent; color: #FFE088; font: 600 14px Inter, sans-serif; text-decoration: none; text-align: center; }
+.blanco { background: #fff; color: #1f2937; border-color: #fff; }
+.blanco .g { color: #4285F4; font-weight: 800; }
+.enl { color: #F5C344; font-weight: 600; text-decoration: underline; background: none; border: 0; cursor: pointer; font-size: inherit; font-family: inherit; }
+.centro { text-align: center; font-size: 13px; color: #94a3b8; line-height: 22px; }
+.aviso { padding: 12px 14px; border-radius: 12px; font-size: 13.5px; line-height: 20px; }
+.aviso b { color: #fff; word-break: break-word; }
+.aviso.si { background: rgba(16,88,56,.32); border: 1px solid rgba(74,222,128,.32); color: #bbf0d0; }
+.aviso.no { background: rgba(120,84,10,.3); border: 1px solid rgba(245,195,68,.32); color: #f5d98a; }
+.aviso.mal { background: rgba(120,20,20,.3); border: 1px solid rgba(248,113,113,.34); color: #fecaca; }
+.aviso.azul { background: rgba(30,50,90,.4); border: 1px solid rgba(125,170,235,.34); color: #cfe0ff; }
+.sello { display: inline-block; margin-bottom: 6px; font: 700 11px "JetBrains Mono", monospace; letter-spacing: .06em; }
+.otro { border: 1px solid rgba(125,170,235,.34); border-radius: 12px; background: rgba(10,14,23,.6); }
+.otro summary { cursor: pointer; padding: 13px 14px; font-size: 14px; font-weight: 700; color: #cfe0ff; }
+.otro .sal { display: grid; grid-template-columns: 28px 1fr; gap: 10px; padding: 0 14px 12px; font-size: 13px; line-height: 19px; color: #cbd5e1; }
+.otro .sal b { color: #fff; word-break: break-word; }
+.otro .n { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(245,195,68,.16); color: #F5C344; font-weight: 700; font-size: 12px; }
+.otro .borde { min-height: 40px; margin-top: 8px; width: auto; display: inline-flex; font-size: 13px; }
+.otro a.borde { display: block; word-break: break-word; line-height: 22px; }
+.linkM { padding: 8px 10px; border-radius: 9px; border: 1px dashed rgba(212,175,55,.5); font: 12px/17px "JetBrains Mono", monospace; word-break: break-all; color: #fff; user-select: all; }
+.instala { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; border: 1px solid rgba(212,175,55,.3); background: rgba(10,14,23,.6); }
+.instala .tx { flex: 1; min-width: 0; font-size: 12px; line-height: 16px; color: #94a3b8; }
+.instala .tx b { display: block; font-size: 13px; color: #fff; }
+.instala .anillo { width: 38px; height: 38px; margin: 0; flex-shrink: 0; border-radius: 11px; }
+.instala .anillo span { border-radius: 9px; font-size: 14px; }
+.instala button { flex-shrink: 0; padding: 8px 14px; border-radius: 10px; background: #F2CE5E; color: #2a2100; font-weight: 700; font-size: 13px; }
+.giro { width: 46px; height: 46px; margin: 60px auto 0; border-radius: 50%; border: 3px solid rgba(245,195,68,.2); border-top-color: #F5C344; animation: girar .9s linear infinite; }
+.capa { padding-bottom: 8px; }
+/* Diseño 207: las 3 pantallas de Google, antes de entrar */
+.perm { padding: 16px; border-radius: 16px; border: 1px solid rgba(212,175,55,.45); background: rgba(10,14,23,.7); text-align: left; }
+.perm-k { display: block; font: 700 11.5px Inter, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #F5C344; }
+.perm-t { display: block; margin-top: 6px; font-size: 17px; color: #fff; }
+.perm-s { margin-top: 2px; font-size: 13.5px; color: #94a3b8; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.paso { display: grid; grid-template-columns: 30px 1fr; gap: 10px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+.paso .n { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(245,195,68,.6); color: #F5C344; font-weight: 700; font-size: 13px; }
+.paso b { color: #fff; font-size: 14.5px; }
+.paso p { margin-top: 2px; font-size: 13.5px; line-height: 19px; color: #94a3b8; }
+.paso em { font-style: normal; font-weight: 700; color: #F5C344; }
+.gbt { display: inline-block; margin-top: 6px; padding: 5px 14px; border-radius: 6px; background: #4285F4; color: #fff; font-size: 13px; font-weight: 700; }
+.gbt.mayus { text-transform: uppercase; letter-spacing: .02em; }
+.para { margin-top: 12px; }
+.para summary { cursor: pointer; color: #F5C344; font-weight: 700; font-size: 13.5px; }
+.para ul { list-style: none; margin-top: 8px; padding: 0; }
+.para li { position: relative; padding: 4px 0 4px 22px; font-size: 13px; line-height: 18px; color: #cbd5e1; }
+.para li::before { content: "✓"; position: absolute; left: 2px; color: #5ee596; font-weight: 700; }
+.para li b { color: #fff; }
+.perm-v { margin-top: 10px; font-size: 13px; line-height: 19px; color: #5ee596; }
+.perm-enl { text-decoration: none; padding: 10px 12px; border: 1px dashed rgba(245,195,68,.5); border-radius: 12px; line-height: 19px; }
+/* Punto 227 (diseño 364): permitir los avisos de SHAP en este celular */
+.av-lista { margin: 0; padding: 12px 0 0 18px; }
+.av-lista li { padding: 2px 0; font-size: 13px; line-height: 19px; color: #cbd5e1; }
+.av-nota { text-align: center; font-size: 12px; color: #94a3b8; }
+.av-tit { display: block; font-size: 17px; color: #fff; font-weight: 700; padding-bottom: 4px; }
+/* Punto 232 (diseño 372; 370c y 370d): comprobar el acceso con Google e instalar */
+body.limpio .cabeza { display: none; }
+.v372 { align-items: center; text-align: center; margin-top: 0; min-height: calc(100vh - 40px); min-height: calc(100dvh - 40px); }
+.v372 .arriba { flex: 1; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding-top: 24px; }
+.v372 .abajo { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; padding-bottom: 8px; }
+.icoSP { position: relative; width: 104px; height: 104px; border-radius: 28px; background: #0E1422; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 90px 40px rgba(212,175,55,.06); flex-shrink: 0; }
+.icoSP i { position: absolute; inset: 9px; border-radius: 50%; border: 1.5px solid rgba(212,175,55,.6); }
+.icoSP i::before { content: ""; position: absolute; inset: 9px; border-radius: 50%; border: 1px dashed rgba(212,175,55,.5); }
+.icoSP i::after { content: ""; position: absolute; top: -4px; left: 50%; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: #F5C344; }
+.icoSP b { position: relative; font: 800 34px Inter, sans-serif; letter-spacing: -.03em; color: #F2CE5E; }
+.icoSP.chico { width: 60px; height: 60px; border-radius: 17px; }
+.icoSP.chico i { inset: 5px; } .icoSP.chico i::before { inset: 5px; } .icoSP.chico b { font-size: 20px; }
+.t372 { font-size: 28px; line-height: 34px; font-weight: 800; letter-spacing: -.02em; color: #fff; }
+.t372 em { font-style: normal; color: #F2CE5E; }
+.s372 { max-width: 330px; color: #94a3b8; font-size: 15px; line-height: 22px; }
+.cuenta { width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; border: 1px solid #1E2638; background: rgba(14,20,34,.85); text-align: left; }
+.cuenta .ini { width: 42px; height: 42px; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #7C3AED; color: #fff; font-weight: 700; font-size: 17px; }
+.cuenta.no .ini { background: #16A34A; }
+.cuenta .tx { flex: 1; min-width: 0; }
+.cuenta .tx b { display: block; color: #fff; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cuenta .tx small { display: block; margin-top: 2px; color: #94a3b8; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cuenta .ok { color: #4ADE80; flex-shrink: 0; }
+.pasos3 { width: 100%; padding: 4px 14px; border-radius: 16px; border: 1px solid #1E2638; background: rgba(14,20,34,.85); text-align: left; }
+.pasos3 .p { display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.06); font-size: 14.5px; line-height: 20px; color: #e2e8f0; }
+.pasos3 .p:last-child { border-bottom: 0; }
+.pasos3 .p b { color: #fff; }
+.pasos3 .n { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(245,195,68,.14); color: #F5C344; font-weight: 700; font-size: 13px; }
+.pasos3 .k { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; padding: 0 4px; margin: 0 3px; border-radius: 7px; background: #1B2436; color: #60A5FA; font-weight: 700; vertical-align: middle; }
+.gHueco { width: 100%; min-height: 52px; display: flex; justify-content: center; }
+.btnG { width: 100%; min-height: 52px; display: flex; align-items: center; justify-content: center; gap: 10px; border: 0; border-radius: 999px; background: #fff; color: #1f2937; font: 700 16px Inter, sans-serif; cursor: pointer; }
+.btnG svg { width: 20px; height: 20px; }
+.btnG[disabled] { cursor: default; }
+.btnOro { width: 100%; min-height: 52px; border: 0; border-radius: 16px; background: #F2CE5E; color: #2a2100; font: 700 16px Inter, sans-serif; cursor: pointer; }
+.enl2 { padding: 4px; border: 0; background: none; color: #cbd5e1; font: 500 14px Inter, sans-serif; text-decoration: underline; cursor: pointer; }
+.nota372 { font-size: 13px; line-height: 19px; color: #94a3b8; }
+.rojo372 { width: 100%; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(248,113,113,.4); background: rgba(120,20,20,.18); color: #fecaca; font-size: 14px; line-height: 20px; text-align: left; }
+.v372 .aviso { width: 100%; text-align: left; }
+/* Diseño 383 (aprobado el 20/12/2026): «Protegimos tu cuenta», la página del botón «No fui yo · proteger mi cuenta» del correo */
+.pr { text-align: center; }
+.pr .ico { width: 104px; height: 104px; margin: 34px auto 0; border-radius: 24px; display: block; box-shadow: 0 0 60px rgba(242,206,94,.12); }
+.pr h1 { margin-top: 22px; font-size: 32px; line-height: 38px; font-weight: 800; letter-spacing: -.02em; color: #fff; }
+.pr h1 em { font-style: normal; color: #F2CE5E; }
+.pr .cta { margin-top: 18px; display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 18px; border: 1px solid #1E2638; background: rgba(14,20,34,.85); text-align: left; }
+.pr .ini { width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; background: #7c3aed; color: #fff; font: 800 19px Inter, sans-serif; display: flex; align-items: center; justify-content: center; }
+.pr .cta .tx { flex: 1; min-width: 0; }
+.pr .cta b { display: block; color: #fff; font-size: 16px; }
+.pr .cta small { display: block; margin-top: 1px; color: #94a3b8; font-size: 14px; overflow: hidden; text-overflow: ellipsis; }
+.pr .cta svg { width: 24px; height: 24px; color: #F2CE5E; flex-shrink: 0; }
+.pr ul { list-style: none; margin: 22px 0 0; padding: 0; text-align: left; }
+.pr li { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #1E2638; font-size: 15.5px; line-height: 22px; color: #e2e8f0; }
+.pr li svg { width: 18px; height: 18px; margin-top: 2px; color: #22c55e; flex-shrink: 0; }
+.pr li b { color: #fff; }
+.pr .k { margin: 22px 0 8px; text-align: left; font: 700 13px/18px "JetBrains Mono", ui-monospace, monospace; letter-spacing: .18em; color: #F2CE5E; }
+.pr ol { margin: 0; padding: 0 0 0 0; list-style: none; text-align: left; font-size: 15px; line-height: 22px; color: #cbd5e1; }
+.pr ol li { display: block; border: 0; padding: 3px 0; font-size: 15px; color: #cbd5e1; }
+.pr ol li b { color: #fff; }
+.pr .bt { display: flex; align-items: center; justify-content: center; margin-top: 28px; min-height: 54px; border-radius: 16px; background: #F2CE5E; color: #2a2100; font: 700 16px Inter, sans-serif; text-decoration: none; }
+.pr .ir { display: inline-block; margin-top: 14px; color: #e2e8f0; font-size: 15px; text-decoration: underline; }
+.pr .msg { margin-top: 20px; font-size: 15.5px; line-height: 23px; color: #cbd5e1; }
+.pr .rueda { width: 34px; height: 34px; margin: 26px auto 0; border-radius: 50%; border: 3px solid rgba(242,206,94,.25); border-top-color: #F2CE5E; animation: prGira 1s linear infinite; }
+@keyframes prGira { to { transform: rotate(360deg); } }
+.oculto { display: none !important; }
+</style>
+</head>
+<body>
+<div class="esp">
+  <div class="fondo"><div class="rayos"></div><div class="halo"></div></div>
+  <div class="capa pr">
+    <img class="ico" src="/iconos/icono-192.png" alt="SP">
+
+    <div id="vEspera">
+      <h1>Protegiendo tu <em>cuenta</em></h1>
+      <div class="rueda" aria-hidden="true"></div>
+    </div>
+
+    <div id="vListo" class="oculto">
+      <h1>Protegimos tu <em>cuenta</em></h1>
+      <div class="cta"><span class="ini" id="ini">S</span><span class="tx"><b id="nom">Tu cuenta</b><small id="mail"></small></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Cerramos SP en <b>todos</b> tus equipos.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>El PIN que pusieron <b>ya no sirve</b>.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Por 7 días, el PIN solo se recupera desde <b>tu celular de siempre</b>.</span></li>
+      </ul>
+      <div class="k">PARA VOLVER A ENTRAR</div>
+      <ol>
+        <li><b>1.</b> Cambia la contraseña de tu cuenta de Google.</li>
+        <li><b>2.</b> En tu celular de siempre, abre SP y toca «Olvidé mi PIN». El código llega a tu Gmail.</li>
+      </ol>
+    </div>
+
+    <div id="vNo" class="oculto">
+      <h1>Este botón ya <em>no sirve</em></h1>
+      <p class="msg">El botón del correo sirve una sola vez y por 7 días. Si alguien cambió tu PIN, cambia la contraseña de tu cuenta de Google y, en tu celular de siempre, abre SP y toca «Olvidé mi PIN».</p>
+    </div>
+
+    <div id="vError" class="oculto">
+      <h1>No pudimos <em>conectar</em></h1>
+      <p class="msg" id="errTx">Revisa tu internet e inténtalo otra vez.</p>
+      <a class="bt" href="#" id="otraVez">Intentar otra vez</a>
+    </div>
+
+    <div id="abajo" class="oculto">
+      <a class="bt" href="https://myaccount.google.com/signinoptions/password" target="_blank" rel="noopener" id="btGoogle">Cambiar mi contraseña de Google</a>
+      <a class="ir" href="/">Ir a SP</a>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  "use strict";
+  var WEB = "https://script.google.com/macros/s/AKfycbyDY7e6pd_-rVcpRUT7Uzsd-2z3gxoo5sZZxbMxWU5VzJvTRqtM34zCwa3QulXBTQ_jfA/exec";
+  var $ = function (i) { return document.getElementById(i); };
+  var ver = function (id) { ["vEspera", "vListo", "vNo", "vError"].forEach(function (v) { $(v).classList.toggle("oculto", v !== id); }); $("abajo").classList.toggle("oculto", id === "vEspera" || id === "vError"); };
+  // La llave va después de «#»: el navegador no la manda a ningún servidor al abrir la página. Detrás del punto, el nombre
+  // para saludar (lo puso el correo; SP no lo guarda).
+  var h = String(location.hash || "").replace(/^#/, ""), partes = h.split("."), llave = partes[0] || "", nombre = "";
+  try { if (partes[1]) nombre = decodeURIComponent(escape(atob(partes[1].replace(/-/g, "+").replace(/_/g, "/")))); } catch (e) { nombre = ""; }
+  nombre = String(nombre).replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ .'-]/g, "").trim().slice(0, 30);
+  // (sin la llave en la barra: si recarga o comparte la página, no vuelve a mandarla)
+  try { history.replaceState(null, "", location.pathname); } catch (e) {}
+  var proteger = function () {
+    if (!/^[0-9a-f]{48}$/.test(llave)) return ver("vNo");
+    ver("vEspera");
+    fetch(WEB, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ accion: "fuera", d: { que: "proteger", llave: llave } }) })
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (!r || r.ok !== true) { $("errTx").textContent = r && r.error ? String(r.error) : "Revisa tu internet e inténtalo otra vez."; return ver("vError"); }
+        if (r.hecho !== true) return ver("vNo");
+        llave = "";
+        $("nom").textContent = nombre || "Tu cuenta";
+        $("ini").textContent = (nombre || "S").charAt(0).toUpperCase();
+        $("mail").textContent = String(r.correo || "");
+        ver("vListo");
+      })
+      .catch(function () { ver("vError"); });
+  };
+  $("otraVez").addEventListener("click", function (e) { e.preventDefault(); proteger(); });
+  proteger();
+})();
+</script>
+</body>
+</html>
